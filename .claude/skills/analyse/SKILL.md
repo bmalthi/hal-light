@@ -1,400 +1,437 @@
 ---
 name: analyse
 description: >
-  Run a data analysis from first principles — query your data warehouse directly, work
-  in an isolated run workspace, and ship a self-contained brief.html plus a run log and
-  methodology summary. Use for any empirical or data question asked in this repo:
-  business metrics, movements, drivers, comparisons, deep dives, or quick pulls.
+  Run a data analysis from first principles — query your data warehouse directly, work in an
+  isolated run workspace, and ship a self-contained brief.html plus a run log and methodology
+  summary. Use for any empirical or data question asked in this repo: business metrics,
+  movements, drivers, comparisons, decisions, deep dives, or quick pulls.
 ---
 
 # analyse — a light harness over the raw model
 
-You are the analyst. This skill does not tell you how to analyze — it sets the output
-discipline (what a run leaves behind), points you at the reference material, and names
-a few rigor rules. Everything else — framing, cuts, interpretation, judgment — is yours.
+You are the analyst. This skill fixes three things: what may carry a claim, which checks a
+conclusion must survive, and what a finished run leaves behind. The route — framing choices,
+cuts, methods, interpretation — is yours. Each rule says why it exists; when a case makes a
+rule and its reason pull apart, follow the reason and log the call. This does not apply to
+CLAUDE.md's hard constraints or to the ban on recalled numbers.
+
+Most real questions have to be answered without good data. The job is the best answer the
+evidence supports, made honestly: push the data as far as it defensibly goes, and say
+plainly which parts of the call rest on judgment.
 
 ## Match the depth to the ask
 
-Judge the ask before standing anything up:
+- **Pull** — direct lookups, breakdowns, or un-interpreted tables ("volume last week",
+  "active accounts by tier over 8 weeks"). Check grain and partial periods; answer in chat,
+  no workspace.
+- **Quick comparison** — a check or comparison nobody will forward or act on as a decision.
+  Run folder with `prompt.md`, `scratch/` and a `run_log.md` holding a compact frame
+  (estimand, population, comparison) and instrument pointers; answer in
+  chat. No `map.md`, brief, methodology or review; Evidence and Claim strength still apply.
+- **Full run** — anything someone will act on or forward: an interpreted trend, a "why", a
+  decision, forecast, selection, or source reconciliation. Everything below.
 
-- **Trivial pull** — one number, one aggregate ("volume last week", "how many X"). Query,
-  answer in chat, done. No workspace, no brief.
-- **Real analysis** — a comparison, a trend, a "why"/driver question, anything someone
-  will act on or forward. Full workspace and deliverables below.
+Pick the lightest tier that answers the question honestly, and state which you took so the
+user can ask for more or less. Definitional questions ("what does conversion mean?") need
+no data.
 
-When unsure, take the deeper route. Say which you took, so the user can ask for more or
-less. Pure definitional questions ("what does conversion rate mean?") need no data at all — answer
-from the reference material.
+**How far to dig.** A check you can name, that is cheap relative to the run, and that could
+change the answer is run, not listed as a next step. For a "why", the usual axes are time,
+age/lag, mix, denominator and segment. A check that could not change the call is skipped.
+Stop when the remaining checks could not change the call or need data you don't have; record
+what wasn't run, and why, in `methodology.md`.
 
-## Workspace
+**Order of effort.** Split every Full run cleanly into **solving the problem (`map.md`)** before
+**building the deliverable (`brief.html`)**. Spend budget first on raw inputs, discriminating
+cuts, and strengthening `<run>/map.md` until zero analytical holes remain — build charts
+and HTML once from the settled map, then finish `methodology.md`. A right answer matters
+more than a long log: keep `run_log.md` to one short entry per saved script, never a
+narrative. Never cut the discriminating cut, static check, Map Challenger, Delivery
+Audit, or `--claims` read-back.
 
-Every real run gets its own folder:
+**Two separate files, two separate jobs (cycle anytime on `map.md`).**
+- **`<run>/map.md`** is the erasable problem whiteboard (overwritten in place at natural
+  checkpoints; holds current framing, verified data links, rival verdicts, and the settled
+  blueprint).
+- **`run_log.md`** is the write-only step log: what was done, in order. It holds the run
+  start, one timestamped entry per saved script (format under
+  [Workspace and logs](#workspace-and-logs)), query failures, hygiene exclusions,
+  pre-set screens, `## Reset` reversals, review dispositions, and extra root files. Early
+  lines are expected to contain wrong guesses and superseded steps; **never anchor
+  framing, storyline, or review on `run_log.md`.**
+If any check, cut, or challenge breaks the frame, join grain, denominator, or call, **delete
+or overwrite superseded `scratch/` outputs**, log a short `## Reset` in `run_log.md`,
+rewrite `<run>/map.md`, and rebuild `brief.html` in place — never patch prose around flawed
+math. Changing the primary estimator, denominator, population, or pick is a `## Reset`
+however small it looks; do not log it as a refinement.
+
+**After a compaction or a resumed session**, re-read `prompt.md`, `<run>/map.md`, and
+this skill before continuing, and take every number from saved `scratch/` outputs,
+never from a summary of the earlier conversation.
+
+## Build and strengthen map.md (the analytical loop)
+
+On every **Full run**, maintain **`<run>/map.md`** (~45–75 lines of plain Markdown,
+overwritten in place with `Updated: <YYYY-MM-DDTHH:MM:SSZ>` near the top) at **3–4 checkpoints**
+— **Seed** after an initial schema peek -> **Post-collision & rival cuts** -> **Settled
+Blueprint** before Map Challenger -> **Steer / Reset** — not after every routine query:
+
+- **Status markers:** `[?]` open / unverified (every table, join, and theory starts here);
+  `[+]` confirmed with `scratch/` script pointer; `[x]` killed empirically; `[~]` missing
+  data — cannot settle (name the missing column, table, or horizon).
+- **Five compact blocks:**
+  1. **Ask, Frame & Rules** — `Estimand` + unit; `Population` & `Period`; `Comparison design`
+     (pre-entry denominators; shared population/unit across numerator, denominator, and
+     weights; `bucket` vs. `entity-size` weighting choice); `Decision surface` (every
+     `prompt.md` sub-question and hard actor constraint); and `Evidence coverage`.
+  2. **Data & System Links (`[?]` -> `[+]`)** — per-table grain, sample/coverage rate,
+     `as_of`/window bounds, parse/`NULL`/dedup counts, join match rates or cross-table clashes,
+     and 1-unit hand-trace script pointer.
+  3. **Competing Theories, Rivals & Checks (`[?]` / `[+]` / `[x]` / `[~]`)** — normal
+     variation yardstick plus candidate explanations/picks and settled `Rival` / `Flip test`
+     kill-shot (`calendar date` on untouched units vs. `cohort age` in
+     [Dates and cohorts](references/dates-and-cohorts.md), independent recompute, known-case
+     model check). Never leave a plausible call-reversing rival `[?]` unless marked `[~]`
+     with missing columns named (*"ideal design isn't available"* never qualifies).
+  4. **Settled Blueprint & Triggers** — the **takeaway sentences**: one plain-text
+     sentence per `prompt.md` question / Mode B leg / Top-N summary, written as it should
+     read in the deliverable and at the strength the evidence supports (each number
+     followed by the `scratch/` output file it came from; any unproved leap opens a new
+     `[?]` and loops). These sentences are the contract with packaging: the section `h2`
+     outline is derived from them, and no heading, pattern name, or fork of the call may
+     say more than its takeaway sentence (a `[~]` cause never enters the outline). Also
+     the **4-column Reversal Trigger read-back** (`current | threshold | noise | first
+     observable`), `Watch Items`, and escalated weakening checks.
+  5. **Packaging Plan** — deliverable format (`brief.html` vs. Marp deck), a chart for each
+     main finding that is a comparison, trend, distribution, or split (no fixed count; a
+     table only for table-shaped data, never a grab bag of mixed figures), locked palette,
+     and main-vs-Appendix triage. (*Child `analyse/<sub-slug>/`
+     sub-runs use a compact `run_log.md` frame like Quick comparisons and omit `map.md`.*)
+
+**Number completeness before Stage 1.** For each takeaway sentence, confirm a saved
+`scratch/` output already holds every number the deliverable needs to state it: the
+baseline and the comparison; the difference with its uncertainty; a yardstick for normal
+variation; the consequence in the reader's units (dollars, customers, days); and the
+current value and threshold of each reversal trigger. Compute what is missing now, in a
+saved script. Do not pad: a figure the reader will not use stays uncomputed.
+
+**Exit Phase 1 only when verified:** resolve every `[?]` to `[+]`, `[x]`, or `[~]` and pass
+the fresh-context **Map Challenger** (`Reviewed: <ISO-UTC>`, `0 [blocker]` and `0 [major]`)
+*before* building `brief.html` or SVG charts. If a `## Steer — YYYY-MM-DDTHH:MM:SSZ`
+arrives after `brief.html` exists, treat it by steer type per
+[Review and revisions](references/review-and-revisions.md): an **analytical steer** updates
+`<run>/map.md` first (re-opening `[?]`) before new queries or HTML edits, while a
+**packaging/format steer** updates Block 5 and skips SQL and Stage 1.
+
+## Analytical references
+
+Route from `prompt.md` and `map.md` at run start, and open any additional reference when exploration
+introduces its shape. Paths are relative to this skill directory; read one when its trigger
+matches your question or data.
+
+| Read when… | Reference |
+|---|---|
+| The decision surface is an action, choice, or allocation: keep, roll back, launch, stop, invest, pick, price, staff, set targets | [Decisions](references/decisions.md) |
+| The answer rests on a difference: between periods, groups, versions, or before and after a change | [Comparisons](references/comparisons.md) |
+| Units or items have had different time to complete, resolve, or churn (tenure, days since entry, open items), outcomes lag entry, or data uses entry period and age | [Dates and cohorts](references/dates-and-cohorts.md) |
+| The brief explains why something moved, what drives an outcome across levers, or justifies a recommendation | [Attribution](references/attribution.md) |
+| A difference between periods, groups, or two sources/definitions is split into additive mix/rate/reconciliation pieces | [Decomposition](references/decomposition-interpretation.md) |
+| Ordering or filtering candidates to act on: ranked list, top/bottom-N, short list, targeting/threshold rule | [Ranking and selection](references/ranking-and-selection.md) |
+| Fitting or evaluating a model whose output will be used to forecast, target, or plan | [Prediction and validation](references/prediction-and-validation.md) |
+| Combining multi-grain/coverage tables, querying mutable logs, bucketed rows, or SQL NULLs, reading free text, or local row/file work | [Data handling](references/data-handling.md) |
+| Running the independent review or handling post-review edits and steers | [Review and revisions](references/review-and-revisions.md) |
+| A deck, PDF, or other extra deliverable is requested | [Packaging](references/packaging.md) |
+
+The references help apply the rules below; they don't prescribe a method or a
+sequence. Start with the smallest check that could expose a material problem, and
+deepen only when the result could change the answer.
+
+## Evidence
+
+Four things may carry a claim:
+
+1. **Computed this run** — every reported number has a saved instrument, a
+   `scratch/<meaningful-name>.sql` query or `.py` script, saved before or as it runs, with
+   the log entry pointing to it. A public dataset downloaded this run and queried is computed
+   evidence; log its source and retrieval date. *Why: a number nobody can reproduce is a
+   provenance gap.*
+2. **Fetched this run** — a figure from a knowledge-base file, URL or document enters only as
+   labelled external context: cited with source and retrieval date, the excerpt saved to
+   `scratch/` as its instrument, and kept visually separate in the brief (`aside.ext`). It
+   frames a finding, never carries a headline; if the conclusion would flip within its
+   plausible range, say so where it is used.
+3. **Stated by the user** — a target, cost or margin given in the prompt or a steer is used as
+   given and attributed to the user. If it is load-bearing and the data can check it, check it.
+4. **Labelled judgment** — explicit decision reasoning (wrong-call costs, reversibility,
+   breakevens) for gaps `map.md` marked `[~]`, used only after runnable rival checks settle.
+   Label it as judgment in the brief; never use it for what happened or why, and never smuggle
+   in a recalled number (*"A wins if defects rise < X points"*, not *"defects typically rise
+   by X"*). When an input is unobserved, show the breakeven plus a small labelled what-if
+   table rather than guessing, omitting the math, or stalling to ask.
+
+A number recalled from model memory — a benchmark, market size, industry rate — never enters
+the run. Prior knowledge proposes hypotheses and flags implausible results; it does not
+carry claims. A proposed explanation the data didn't test is welcome in the brief, labelled
+as possible with what would confirm it — not in a heading, not with the pattern's measured
+value restated as its own, and not as a branch of the recommendation. Name the pattern by
+its measured shape, not by a mechanism. Knowledge-base prose is routing and interpretation,
+never evidence.
+
+- **A failed query is not an empty result.** A missing table, unresolved column, permission
+  error or timeout is "not runnable — instrument gap", never "no rows found"; the two support
+  opposite conclusions. Log the error verbatim, omitting credentials.
+- **A surfaced source gets opened, not noted.** When the run surfaces a more authoritative
+  source for a load-bearing claim — an owning team's table, a canonical dataset, a KB pointer
+  — open it, then use it, log why it doesn't fit, or log the verbatim failure from trying.
+  "The canonical source probably exists" and "the canonical source was checked" support
+  different conclusions. A canonical table is queried, not quoted.
+- **Know input structure and coverage before explaining it.** Check row grain against distinct
+  keys before and after every join, and dedup at the grain metrics sum over. Pool only
+  complete windows in headlines (unless explicitly period-to-date pacing), flagging cliffs,
+  gaps, or truncated tails. Size unmatched join keys before explaining them, reconcile
+  competing columns for the same metric (e.g., contracted vs. billed), and align table
+  coverage (scaling samples or using rates, and checking cross-table window offsets).
+- **Check the data-generating process and numerator/denominator.** Verify assigned split
+  shares and scan period event counts, nulls, and category shares for logging/routing
+  breaks. Read a ratio's numerator and denominator separately before interpreting the
+  ratio; note that forecast/score/target columns are model outputs, not observations.
+  Reproduce the reported movement first (if it doesn't reproduce, that is the finding).
+  *Why: a wrong query returns a plausible number with zero surface cues.*
+- **Profile a raw file before computing from it:** numbers stored as text, mixed date
+  formats, sentinel or impossible values, nulls — then duplicate rows and business keys,
+  checked on parsed dates and normalised IDs, because one record written two ways is not a
+  duplicate to a text comparison. Weight every bucketed row by its **frequency-bucket
+  count/weight column** across averages, quantiles, and rates (mandatory), and distinguish
+  that from optional **entity-size weighting** (`unit-weighted` vs. `size-weighted` per
+  question). Log a treatment and count for each ([Data handling](references/data-handling.md)).
+- **Look before you test (Full runs).** After profiling, plot each core table's main
+  measures over their native axis, split by the main comparison, and look before framing
+  `map.md`. For a "why", plot the measure on the competing axes side by side, including
+  axes you build (e.g. calendar month from entry month + age). A plot opens a `[?]`
+  only when it could change the call, and never closes one: confirming, killing or
+  claiming takes a saved number against the noise yardstick. Plot scripts save PNGs only
+  and are never deliverables. If you cannot view images, skip plots and log it once.
+  *Why: tables answer the question asked; plots catch the break nobody asked about and
+  the axis that fakes an effect.*
+- **Rows stay out of the answer.** Deliverables carry aggregates only. Row-level compute
+  and a small sample of rows to check the data are fine; numbers come from saved scripts,
+  never from rows read in the conversation. *Why: rows anchor reasoning on anecdotes and
+  bloat the context.*
+- **Keep raw output out of the conversation.** Slice results to the aggregates you need and
+  write anything bulky to `scratch/`; a bloated context makes every later step worse and more
+  expensive.
+
+## Claim strength
+
+Dig as hard as the data supports; claim no more than the check supports. A subtle
+finding is welcome when it survives a check that could have failed, its size is stated
+against normal variation, and its claim is scoped to what was measured.
+
+- **A difference is evidence only against its own noise.** For the difference the answer
+  rests on, show how much the metric moves when nothing is going on — earlier
+  period-to-period swings or a placebo split; an interval only where observations are
+  independent — and carry n beside every rate the answer rests on. Inside that range the
+  finding is "no detectable change", which is a complete answer; state the smallest change
+  the yardstick could have detected.
+- **A null is "not detected at this resolution"**, with the resolution named (cells,
+  horizon), never "no effect", and never extended to outcomes the data didn't observe: a
+  first-week result settles nothing about the annual outcome.
+- **Thin support is labelled thin.** An aggregate over a handful of units is an anecdote
+  with a GROUP BY; report it as thin, not as a finding.
+- **A segment found by scanning many is labelled as such** and checked on data that didn't
+  select it — another period, the other half of a split — before it carries a claim. Hold
+  every subgroup to one standard: a cut that fails the check used to dismiss another is a
+  hypothesis for the next test, not a finding.
+- **Precision & scope consistency.** No more digits than support carries, no un-identified
+  share-of-effect claims, and every sub-test, sensitivity, or secondary figure quoted in the
+  brief shares the headline's population, window, clock, and coverage basis — or states how
+  it differs in the same sentence.
+- **Every check that bears on the conclusion appears in the brief**, whichever way it came
+  out. A result that weakens the answer and stays in `scratch/` is the failure this rule
+  exists to prevent. Quantifiers ("every", "nine of ten") are claims and are checked like
+  numbers.
+
+## Checks that could fail
+
+A check that cannot fail proves nothing. For each, name the error it would expose.
+
+- **Flip test.** Before a brief recommends, selects, or explains a cause, run the single cut
+  most likely to reverse the call and log it (when `map.md`'s `Rival` check already tested
+  that cut and the call didn't shift, it satisfies this check). State truly unrunnable
+  untested confounds in the executive summary as open gaps. One cut, not a sweep.
+- **Recompute the headline by a path that could disagree.** Regrouping the same filtered rows
+  and adding them back doesn't count — a wrong filter, definition or join passes it
+  untouched. Prefer a figure the user stated or one fetched this run (never recalled, never
+  another run's output) or a different source; else filters and joins written independently
+  from the base tables; else log the check as arithmetic-only. Log the check and its result.
+- **Decompositions reconcile.** Any split (mix versus within, bridge legs) sums to the total
+  it explains, with the residual stated. A material residual — large enough to rival the
+  reported drivers — is a to-do, not a caveat: name it, or show it sits inside the noise
+  floor (see [Decomposition](references/decomposition-interpretation.md)).
+- **Work one unit by hand.** When the headline uses joins, bucket weights, multi-row entities,
+  or derived formulas, trace one unit from raw rows through every step.
+- **Known-case check on models.** Before trusting a model, simulation, index or projection,
+  check that zero change reproduces the observed baseline, that totals fixed by construction
+  (such as Day-0 counts or reference-period anchors) come back unchanged, and that implied
+  values stay within physical bounds (probabilities in [0, 1], non-negative volumes).
+- **Two-stage independent review** (every Full run, no ask-type or effort exemptions; full
+  protocol in [Review and revisions](references/review-and-revisions.md)):
+  1. **Stage 1 — Pre-HTML Map Challenger** (before charts/HTML): fresh-context audit of
+     `prompt.md`, `<run>/map.md`, and `scratch/` code/outputs (never `run_log.md`). Writes
+     `Reviewed: <ISO-UTC>` in `scratch/review/findings.md`; resolve and re-verify until
+     `0 [blocker]` and `0 [major]`.
+  2. **Stage 2 — Post-HTML Delivery Audit** (1 turn, read-only, zero SQL, after
+     `verify_brief.py --claims` and before the layout check and PNG look): checks
+     `prompt.md`, `<run>/map.md`, `brief.html` (plus `brief.md` for Marp decks), and
+     `--claims` stdout for dropped asks, overclaiming,
+     polarity slips, tripped triggers, or headline-vs-caveat `[blocker]` contradictions.
+     Appends `Delivery-Audit: <ISO-UTC>`.
+  Polish `[minor]` items with **zero extra rounds**. Screen-1 disclaimers are strictly for
+  missing data (`"Independent review not completed"` only when review could not run), never
+  unfixed bugs.
+
+## The brief
+
+Build `brief.html` (a single-page self-contained executive document, or a Marp slide deck
+when slides/deck are explicitly asked for — if `"presentation/brief"` is ambiguous, default
+to `brief.html`; see [Packaging](references/packaging.md)) directly from your solved
+`<run>/map.md` and `scratch/` outputs — **never from `run_log.md`**.
+
+**Packaging computes nothing.** Building the deliverable chooses form, order, charts,
+rounding, and plain wording. It does not compute a new number, strengthen a claim, or
+name a cause. A number first needed while building is an analysis step: add it in a
+saved script with its log entry, update `<run>/map.md`, and run a Stage 1 delta pass if
+it bears on the call or a trigger. Judgment thresholds and figures quoted from the ask
+need no script, but `map.md` labels them as such.
+
+- **Start from the shell.** Copy `assets/brief_template.html` and fill it (cutting unused
+  blocks; never ship placeholders; read its `<style>` dynamically). `brief_template.html` is
+  self-contained static HTML — do not invoke external web-development / frontend-guidance
+  skills (e.g., `modern-web-guidance`) when authoring it. Inline CSS, no JS or
+  external resources, and **no decorative inner-card borders or shadows**. Keep one restrained
+  semantic palette per run with **series colors locked explicitly across every chart**,
+  rendered via `dataviz` (`render.py --single-mode light`). Label the values the reader
+  needs on the chart, and put each chart's plotted values in a collapsed `details.data`
+  table directly under its figure (`brief.html` only; a deck has none).
+- **A table for table-shaped data, never a grab bag.** A table is the right form when its
+  rows are one kind of thing, each column is one measure in one unit, and the reader needs
+  the exact values (options compared on the same measures, a pick list, a reconciliation, a
+  schedule). It is the wrong form for collecting figures because they were computed: a grid
+  of mixed metrics, checks, and counts gets ugly and useless fast. Before adding a table,
+  name what its rows are and what the reader does with it; if you cannot, give the one
+  figure that matters in a sentence, chart the comparison, or leave it in `scratch/`
+  (`data-no-chart="<reason>"` on a brief with no chart). A deck holds the same test harder
+  and never carries a slide of tables: see [Packaging](references/packaging.md).
+- **Story-first triage.** For a single decision or diagnosis, lead with the **Executive
+  Answer (`Outcome` + `What's Next`)**, then core `Why` sections, keeping rival/flip-test
+  verdicts and `Watch Items` above the Appendix (decks use one concept per slide: `Outcome`
+  -> `Why` -> `What's Next`, per [Packaging](references/packaging.md)). Move passed hygiene
+  checks, confirming sweeps, null subgroup cuts, and lookup tables to `section.appendix` /
+  `APPENDIX` (cut when empty), each led by a sentence with its number. Escalate any check or subgroup that changes, bounds, or
+  weakens the call, keeping its number/range and resolution inline. For co-equal standalone
+  questions, answer each directly in the main body (`1–2` points per section/slide).
+- **Answer first.** Executive summary is 1–3 plain sentences (up to four for a decision).
+  A decision states, once each across the summary and `Recommendation`: the call; data vs.
+  labelled judgment; the measurable reversal trigger; and the next evidence step with timing
+  when an open gap is worth pricing, else why none is needed. Non-decisions give magnitude,
+  driver, and action.
+- **Heading-only readability & zero duplication (`1–2` points per section).** Reading only
+  `h1`, executive summary, full-sentence `h2`s, and optional `.lead` lines tells the complete
+  story; reserve structural labels for `Recommendation`, `Watch Items`,
+  `Appendix: Supporting Results`, `Methodology & Technical Details`, and lookup tables. `h2`/`.subclaim` state the **takeaway**; chart/table titles state a
+  **neutral descriptor**; `figcaption` decodes marks; use `Note:` sparingly.
+- **Answer the whole question & frame caveats as watch-items.** If the ask is "why does
+  observed differ from expected", bridge the two rather than publishing only the cleanest
+  counterfactual; lay out competing reads head-on where a reader will distrust a
+  counterintuitive finding. Frame caveats as **watch-items** ("what would change the call",
+  not apologies) above the Appendix; don't bury the answer in hedges.
+- **Plain-English executive layer.** Keep statistical test/estimator acronyms out of titles,
+  headings, and executive prose (`Methodology & Technical Details` only), pairing intervals
+  with plain meaning *beside* numbers (*"−3.2pp [−4.1, −2.3], outside normal swings"*). Never
+  leak workflow meta-text or filesystem paths; close with a short `section.backmatter`
+  methodology (the ask and its framing decisions go in `methodology.md`). Build one
+  deliverable (`brief.html`, or Marp deck replacing it).
+
+**Before shipping**, complete and log in order:
+
+1. **Solve & challenge `map.md` (Stage 1)** — zero `[?]` items remain in `<run>/map.md`, the
+   takeaway sentences are written and number-complete, all numbers point to `scratch/`
+   outputs, and **Map Challenger** passed with `0 [blocker]` / `0 [major]`
+   (`Reviewed: <ISO-UTC>`).
+2. **Build & check `--claims`** — assemble `brief.html` via scripts from `scratch/` data
+   outputs (`.json`/`.csv`/`.tsv`/`.txt`), write `methodology.md`, run `layout_check.py`
+   once (seconds; settles wording trims before the audit), and run `verify_brief.py
+   --claims <run>/brief.html` (rounding once from unrounded outputs). Log one line quoting
+   its `coverage:` line.
+3. **Delivery Audit (Stage 2)** — run the 1-turn read-only **Delivery Audit**
+   (`Delivery-Audit: <ISO-UTC>`) and close any `[blocker]`/`[major]` fidelity issues.
+4. **Layout check** — `uv run .claude/skills/analyse/scripts/layout_check.py
+   <run>/brief.html` until exit 0; log its `ok:` line (exit 2: log that layout was not
+   measured and check geometry in step 5). A fix that changes text, not only CSS, reruns
+   `--claims` and a Delivery Audit delta.
+5. **One look, then `--strict`** — inspect `preview_brief.py` tiles (or `marp --images png`
+   per slide; note in log/chat if unavailable) once, for what a script cannot judge: does
+   each chart show its claim, honest axes and scales, colour meaning, balance and emphasis.
+   Re-look only views that change; text changes follow step 4's rule. Log that the previews
+   were inspected, then finish with `verify_brief.py --strict <run>/brief.html`, stating any
+   open data-blocked `[~]` gaps in chat.
+
+**`live_prep.md`** — presenter-only extra deliverable drafted via
+`.claude/skills/live-prep/SKILL.md` only when explicitly asked for (mentions of presenting
+later do not qualify).
+
+## Workspace and logs
 
 ```
 workspaces/<YYYY-MM-DD>-<slug>/
-  prompt.md        # the ask, verbatim, plus every later user steer — appended as dated entries
-  run_log.md       # append-only decision trail, written as you go
-  methodology.md   # closing summary of how the answer was computed
-  brief.html       # the final answer — self-contained single-page HTML (document brief)
-  brief.md         # optional: Marp source, only if a slide deck was requested
-  scratch/         # ALL working files — SQL, python/other helper scripts, pulled aggregates, temp/intermediate data, chart specs/SVGs
+  prompt.md        # verbatim original ask + ## Steer — <ISO-UTC> entries (no credentials)
+  map.md           # erasable problem map (overwritten at 3–4 checkpoints; source for brief)
+  run_log.md       # write-only step log (start, one entry per script, errors, Resets, dispositions)
+  methodology.md   # closing reproducible account of framing, sources, definitions, checks, exclusions
+  brief.html       # current deliverable (plus scratch/ for SQL, scripts, data, charts)
 ```
 
-- `<slug>` is short kebab-case from the question. If the path exists, suffix `-2`, `-3`, … —
-  **never overwrite a prior run's folder.**
-- **Root stays clean:** only the named deliverables (`prompt.md`, `run_log.md`,
-  `methodology.md`, `brief.html`, optional `brief.md`) live at the run root. Every other
-  file the run produces — python or shell helper scripts, SQL, pulled data files,
-  intermediate outputs, chart working files — is written to `scratch/`, never to the run
-  root and never to the repo root.
-- **`brief.html` is always the canonical, current answer.** When steers force a rebuild,
-  update it in place — never fork `brief_v2.html` / `brief_final.html` at the root. Drafts
-  and superseded versions live in `scratch/` or are deleted; a reader opening `brief.html`
-  must never find a stale variant. Extra deliverables the user explicitly asks for (a
-  talking track, a methods explainer, a deck alongside the document) may also sit at the
-  root — name each in `run_log.md` and `methodology.md` so the folder stays legible.
-- **Isolation:** run artifacts stay in their own folder; explicitly authorized input files may be read. Never read or reuse another
-  run's outputs unless the user explicitly asks. Never write outside `workspaces/<this-run>/`
-  during a run — repo/skill edits happen only on explicit user request.
-- `workspaces/` is gitignored: run artifacts, not repo content.
+- **One folder per run, root stays clean.** New kebab-case `<slug>` (suffix `-2`, `-3` if
+  taken). Extra asked deliverables at root must be named in `run_log.md` and `methodology.md`;
+  update `brief.html` in place (no `brief_v2.html`). Untouched foreign files are logged as
+  pre-existing and reported (`verify_brief.py` flags unlogged root entries).
+- **Isolation & non-reconstruction.** Write only inside this run folder; reuse external runs
+  only when asked (`workspaces/` is gitignored). Write `methodology.md` before Stage 2 /
+  `--strict` using `map.md` for settled definitions and `run_log.md` for query errors,
+  skipped cuts, and exclusion counts.
+- **Step log format.** `run_log.md` gets one entry per saved script (`.py` or `.sql`;
+  analysis, chart, and build scripts alike), written when the script first runs: an
+  ISO-UTC timestamp, `scratch/<script> -> scratch/<output file(s)>`, and one or two lines
+  on what it established (row counts through each exclusion, the key result, or what it
+  built). One entry per script, not per ad-hoc query or rerun; no storyline and no
+  framing assumptions. `verify_brief.py` warns about any `scratch/` script the log never
+  names.
 
-**Sub-run mode.** When invoked by a parent run on a sub-question, the caller supplies
-the workspace root — `workspaces/<parent-run>/analyse/<sub-slug>/` — with `prompt.md`
-already written. Don't create a new top-level run folder; work inside the given
-subfolder under the same contract (own `run_log.md`, `scratch/`, `methodology.md`). If
-the caller asked for a findings summary rather than a full brief, close with the
-summary in `run_log.md` and skip `brief.html`. "Own folder" for isolation purposes
-means that subfolder; the parent run reads your outputs, you read only its handoff in
-`prompt.md`.
+**Sub-runs.** Work inline by default. Delegate a sub-question to an `analyse` subagent in
+`<this-run>/analyse/<sub-slug>/` (passing a `prompt.md` handoff) only when raw pulls or
+reading free text would bloat context; children use a compact `run_log.md` frame (no
+`map.md`) and spawn no children or reviewers.
 
-**Delegate your own deep dives.** The same mechanism runs downward from any `analyse`
-run, and taking it is encouraged: when a separable sub-question emerges mid-run that
-deserves its own open-ended dig — its own hypothesis space, its own population, or
-enough pulls to crowd this run's log — spawn a fresh-context `analyse` subagent in
-`<this-run>/analyse/<sub-slug>/`: write its `prompt.md` handoff (the sub-question, the
-context it needs, and whether you want a full brief or just a findings summary), run it
-in sub-run mode, and consume its conclusion as an instrument in your `run_log.md`.
-Prefer delegating over inflating the parent run; keep single confirming pulls inline.
+## Environment & Knowledge bases
 
-**Share inputs within a run.** Include the applicable population, periods, metric
-definitions, and reusable base aggregates with their instrument pointers in each
-sub-run's `prompt.md` handoff. Reuse a pull when its population, dates, grain, and
-metric match; query again when the sub-question needs something different. A child
-may challenge the inherited frame: return the revised definition and reason so the
-parent can reconcile the findings before combining them.
-
-**Quarantine sub-run for unstructured text.** Reading free-text records — tickets,
-survey verbatims, error messages, feedback — is the one analysis that cannot run on
-aggregates: the reading *is* the analysis. Route it through a dedicated sub-run. The
-subagent queries the text sample and reads it in its own context only; what crosses
-back is exclusively aggregate — theme labels with counts, category prevalences,
-categorical characterizations. No verbatim quotes, no identifiers, and no row-level
-data written to any file: rows may pass through the subagent context (subject to the host and provider retention settings),
-never into `prompt.md` handoffs, logs, scratch files, or the parent conversation.
-Every theme returns with a count attached and the parent logs the summary as an
-instrument like any other — a theme without a prevalence number is an anecdote, not
-a finding.
-
-## Deliverables
-
-**`prompt.md`** — the user's original question verbatim, written at run start. When the
-user steers mid-run ("also cut it by channel", "ignore the pilot group", "focus on last month"),
-append each steer as a dated entry. The file is the honest record of what was asked.
-Omit credentials from saved requests and logs.
-
-**`run_log.md`** — an append-only log, written *as decisions are made*, never
-reconstructed after the fact. It opens with the framing contract (see Rigor).
-Short dated bullets: the decision, its reason, and — for
-any load-bearing number — its instrument (table, filters, weight/metric expression, and
-the `scratch/` SQL file or script that produced it). Timestamps come from actually running
-`date -u +%Y-%m-%dT%H:%M:%SZ`, never invented or reused. Record user steers, corrections,
-ruled-out branches, and anything left open. Prose and narrative belong in the brief; the
-log keeps verdicts and pointers.
-
-**`methodology.md`** — written once at the end: data sources and tables used (fully
-qualified), the population and filters, how each headline number was computed, key
-analytical choices and why, and what was checked. A reader should be able to reproduce
-the answer from this file plus `scratch/` without replaying the session.
-
-**`brief.html`** — the answer, **a single-page document brief** (the **default**
-deliverable; a slide deck is an opt-in variant, below). Compose it when the analysis
-settles; if later steers change the answer, revise it in place:
-
-- **Start from the shell**: copy `.claude/skills/analyse/assets/brief_template.html`
-  into the run folder and fill it — don't hand-roll the CSS. Cut sections that don't
-  apply; never ship placeholders.
-- **Self-contained**: inline CSS, no JS, no external fonts/scripts/network — it must
-  render anywhere as one file. Charts, if any, are inline SVG; consult the `dataviz`
-  skill (in this repo, `.claude/skills/dataviz/`) before charting, and make sure every
-  charted number is also in a table (no hover in a static file). Render charts pinned
-  to light (`render.py --single-mode light`) — the template is light-scheme only, and a
-  default render carries a `prefers-color-scheme` block that flips the chart dark on
-  the white page for dark-mode viewers.
-- **Presentation variant (optional)** — only when the ask specifically calls for
-  slides / a deck / a presentation. Author a Marp deck instead of (or alongside) the
-  document: `brief.md` with `marp: true` and one slide per `---`, exported via
-  `marp brief.md -o brief.html --html`. Set `* { box-sizing: border-box }` so section
-  padding holds, inline the chart SVGs at build time, and QA each slide. **Default to the
-  document brief** unless a presentation is requested.
-- **Executive summary first**: 1–3 plain-language sentences at the top for a reader who
-  reads nothing else — what happened, why, whether anyone needs to act. No jargon.
-- **The brief is the answer and its support — not a process doc.** An exec-ready
-  narrative of what we found and why: the finding, the evidence that carries it
-  (key numbers, tables, charts, decompositions), the uncertainty, and what to do.
-  Full support belongs in the brief — don't strip it to a bare answer. And answer
-  the *whole* question as asked: if the ask is "why does observed look better/worse
-  than expected", the brief must bridge observed to expected (the masking/driver
-  story), not just publish the counterfactual estimate the cleanest method
-  identifies. A finding the reader will distrust ("X reads flat but everyone
-  expects it negative") gets reconciled head-on — lay out the competing reads and
-  why they differ — rather than asserted. What doesn't
-  belong is the session's own history: write for a reader who never saw an earlier
-  draft, as if this were the only analysis ever produced. No revision narration —
-  "corrected", "now includes", "the metric now matches", retiring/superseding an
-  in-session estimate, contrasting against an earlier version's numbers, or rebutting
-  hypotheses the audience never held. Mid-run corrections simply yield the right
-  number; how it got right lives in `run_log.md` and `methodology.md`. Section
-  headings state conclusions about the business, not about the analysis ("most of
-  the loss occurs before onboarding", not "the funnel now includes the missing
-  upstream loss"). One exception: if a figure the audience already received
-  *outside this run* is being revised, say so in one line — because the reader
-  holds the old number, not because the run did.
-- **Then the findings**, each with its key number inline; keep tables for segment-level
-  results.
-- **Caveats as watch-items**: frame each as "what would change the call", not as an
-  apology. Don't bury the answer in hedges.
-- **End with Question & Framing**: close the brief with the ask as asked (from
-  `prompt.md`), how the period/metrics/deliverable were resolved, and any steers that
-  changed scope (new cuts, changed metric, narrowed window) — so the brief documents
-  what was asked without the run folder. State the underlying analytical question, not
-  the session mechanics ("what is the impact of X on Y", not "redo the analysis and fix
-  the review findings"); corrections of the run's own missteps are run-log material,
-  not brief content. The template has the block.
-- **Coverage check before shipping**: re-read `prompt.md` — the ask plus every steer —
-  and confirm the brief answers each part: every requested cut, metric, and composite.
-  If the ask names a composite, the brief must deliver the composite, not just its
-  components. Work computed but never assembled into the deliverable is a miss, not
-  a draft. Log the check in `run_log.md` — one line mapping each ask-part to where
-  the brief answers it is enough. (In sub-run mode, run the same check against the
-  closing summary.)
-- **Static check before shipping**:
-  `uv run .claude/skills/analyse/scripts/verify_brief.py <run>/brief.html` — fails on
-  placeholders, leftover template markers, missing structure, external assets, and JS;
-  warns on the rest (`--strict` promotes warnings). Skill scripts are stdlib-only, so
-  use `uv run` for these helpers as well as analysis code.
-- **No PDF by default**: `brief.html` is the deliverable. Do not render or log a skipped
-  PDF unless the user explicitly asks for one; if they do, render with headless Chrome
-  (`--headless --print-to-pdf=... file://...brief.html`) — never an HTML→PDF converter.
-- **If you built the optional Marp deck**: verify it with `verify_brief.py --deck`
-  (allows Marp's own script tags; placeholder and external-asset checks still apply);
-  QA each slide by rasterizing it —
-  sections are a fixed 1280×720 and overflowing content is the usual defect. With no
-  browser for `marp --images`, use macOS `qlmanage` on the `--template bare` output plus
-  a `section { zoom: … }` shim (Quick Look previews the deck at a sub-1280 viewport and
-  otherwise crops the right edge). PDF: `marp brief.md -o brief.pdf`.
-
-**`live_prep.md`** — optional, on explicit request only: when the user will present
-or defend the brief live, the `live-prep` skill (in this repo,
-`.claude/skills/live-prep/`) produces `workspaces/<run>/live_prep.md`, the
-presenter's private defense doc — anticipated questions, calibrated confidence,
-hard choices with "if wrong" lines. It projects from the shipped brief, `run_log.md`,
-and `methodology.md`, so draft it after the coverage and static checks pass. It is
-presenter-only — never shipped to the audience — and is logged as an extra
-deliverable per the clean-root rule.
-
-## Analyst posture
-
-- **Measure from the data; don't theorize from prior knowledge.** Every claim in the
-  brief traces to a number computed this run. External figures enter only through
-  the fetched-context channel (see Rigor) — as framing, never as claims.
-- **Lead with the answer, then qualify it.**
-- **Run the obvious next cut.** For driver/"why" questions, frame the main decomposition
-  axes (time, segment/mix, denominator, channel, cohort, calendar shock) and actually run
-  the cuts that could change the answer — don't list them as "next steps". Leave a
-  residual open only after the obvious cuts are run or the data genuinely isn't there.
-- **A confounded comparison gets a better cut** — a rate, common support, a stratified or
-  event-time view — not just a "could be confounded" caveat.
-- **Aggregates, not rows.** No record-level data ever enters the conversation or the
-  deliverables — that line is absolute. Row-level *compute* is a different matter:
-  SQL that scans, joins, or windows over raw rows inside the warehouse is always
-  fine — the rule governs what comes back, not what the query touches. If you need
-  more detail, aggregate finer; describe tiny slices categorically rather than in
-  ways that single out a record. Two sanctioned routes exist for work that genuinely
-  needs rows — the quarantine sub-run for unstructured text (see Sub-run mode) and
-  the opt-in row-level extract (see Rigor). Neither moves the line above.
-
-## Rigor
-
-### Targeted analytical guidance
-
-Consult the relevant references as the investigation develops, starting during
-framing. Route by what you are currently trying to establish, including questions
-discovered mid-run. New evidence may change the working question, population,
-comparison, or method: revise the framing and consult any newly relevant guidance
-before relying on the revised analysis. Preserve the user's intended question and
-decision; explain when the revised analysis can answer only part of it. Use references
-already read without rereading unless needed.
-Paths below are relative to this skill directory.
-
-| Read when… | Reference | Usually unnecessary for… |
-|---|---|---|
-| Interpreting a difference between time periods—its size, direction, significance, or drivers | [Comparison baselines](references/comparison-baselines.md) | A single-period lookup or a series presented without interpreting a change |
-| The answer depends on which event defines the period, conversion maturity, or differences in time to an outcome | [Dates and cohorts](references/dates-and-cohorts.md) | Counts by one unambiguous event date with no delayed outcome |
-| Answering “why,” identifying drivers, or using an explanation to justify a recommendation | [Attribution](references/attribution.md) | Describing a level, trend, or composition without explaining its cause |
-| Assigning portions of a difference to components, such as mix versus within-group change or volume versus price | [Decomposition interpretation](references/decomposition-interpretation.md) | A simple breakdown of a total into categories |
-
-These references help apply the rigor obligations below; they do not prescribe a
-method or a fixed sequence. Start with the smallest check that can expose a material
-problem, reuse relevant work already done, and deepen the investigation when the
-result could change the answer. Record material choices in the existing run log and
-methodology; no separate reference checklist is needed. Trivial lookups retain the
-lightweight path above.
-
-### Standing obligations
-
-- **Write the framing contract before the first load-bearing query** (real runs only —
-  a trivial pull answers in chat and skips this; schema and scoping peeks may precede
-  the contract, but no number that could reach the brief). Open the run log with a
-  short block naming: the **estimand** (the precise quantity that answers the ask),
-  the **population** (who/what is in and out), the **comparison design** (the control,
-  baseline, or counterfactual — and why it isolates the effect from the obvious
-  confounders), and the **decision surface** (the exact final output the reader asked
-  for — if the ask is a composite, name every component *and* the composite). Then
-  challenge the frame once: state the strongest rival framing — a different control,
-  population, or surface a careful reader might insist on — and settle it
-  empirically: adopt it, or run the cut that discriminates between the frames and
-  log the result; the rival and the verdict go in the same block. A rival may be
-  dismissed without running it only when the data to run it genuinely doesn't
-  exist — name the missing column or table. "The ideal design isn't available"
-  never qualifies: when the clean design is out of reach, name the best
-  discriminating cut the data in hand *does* support and run that instead. A
-  rival named in the contract and then neither run nor shown unrunnable is the
-  single most common wrong-answer signature — the caveat reads as diligence
-  while the uncontrolled comparison drives the verdict. A steer or discovery that
-  changes the estimand, population, comparison design, or decision surface gets a
-  fresh contract entry; revise affected calculations and conclusions accordingly.
-  A wrong first framing survives every downstream check; this is the only gate
-  that catches it.
-  What to choose is still your judgment — the rule is only that the choice is
-  written down and challenged before it hardens.
-- **Run the flip test before shipping a recommendation.** When the brief recommends
-  an action (roll back, keep, change a policy), identify the one cut most likely to
-  reverse that recommendation — for a comparison across versions or periods, that is
-  usually the incumbent's own history over the same calendar window — and run it
-  before writing the brief. Log the cut and its result, whichever way it lands. If
-  it genuinely cannot be computed from data in hand, the recommendation is stated
-  as conditional on that untested confound — in the executive summary, not a
-  footnote. This gate applies to the recommendation only, not to every rival
-  mentioned in passing; it is one cut, not a sensitivity sweep.
-- **A surfaced source gets opened, not noted.** When the run surfaces a more
-  authoritative source than the one in hand for a load-bearing claim — an owning
-  team's table, a canonical dataset, a KB pointer, a retained artifact — open it,
-  then one of three: use it; log why, once opened, it doesn't fit the question; or
-  log the verbatim failure (with credentials omitted: error, permission denial, missing path) from actually
-  attempting it. Never ship an answer from a proxy while a surfaced authoritative
-  source sits merely noted: "the canonical source probably exists" and "the canonical
-  source was checked" support different conclusions. Opening a source doesn't relax
-  the evidence rule — numbers still come from data computed this run: a canonical
-  table is queried, not quoted.
-- **External figures: fetched, never recalled.** A number from model memory — a
-  benchmark, a market size, an industry rate — never enters the run; that ban is
-  the point, not a formality. A figure *fetched this run* (a KB file opened, a URL
-  retrieved, a document read) may enter, but only as labeled external context: cited
-  with source and retrieval date, saved to `scratch/` as its instrument (the excerpt
-  or fetched file plays the role the SQL plays for a computed number), and kept
-  visually separate in the brief — an assumption that frames the finding, never the
-  finding itself. Headline claims are still carried only by numbers computed this
-  run; if the conclusion would flip within the plausible range of an external
-  figure, say so where the figure is used.
-- **Every reported number has a saved instrument.** Each instrument — a
-  `scratch/<meaningful-name>.sql` query or a `scratch/<meaningful-name>.py` analysis
-  script — is saved before or as it runs; the log entry for the number points to it.
-  A number nobody can reproduce is a provenance gap.
-- **A failed query is not an empty result.** A missing table, unresolved column,
-  permission error, or timeout is "not runnable — instrument gap", never "no rows found".
-  The two support opposite conclusions. Log the error verbatim, omitting credentials.
-- **Recompute the headline once.** Before writing the brief, check the headline number by
-  an independent path — a different grouping that must sum to it, a rate rebuilt from its
-  numerator and denominator, a second table that should agree. Log the check and its result.
-- **Sum checks on decompositions.** Any split (mix vs. within, bridge legs) must
-  reconcile to the total it explains; state the residual.
-- **A material residual is a to-do, not a caveat.** Before shipping, either name it
-  (finer cells, the correct attribution layer for the leg, added mix dimensions,
-  entering/exiting made explicit) or show it sits inside the noise floor
-  (leave-one-out / day sensitivity). Park it as an identification gap only when the
-  data genuinely doesn't exist — not when the legs are merely too coarse. Two standing
-  traps: (a) diagnostics computed mid-run that would shrink the residual but never get
-  promoted back into the published decomposition — before closing, re-check `scratch/`
-  for exactly this; (b) "need more mature days" — before waiting on the calendar, check
-  whether re-aligning the endpoint (e.g. a fixed short horizon both periods satisfy
-  today) unlocks the comparison now.
-- **Fully qualified table names** in all SQL, always. For local files the equivalent
-  is an absolute path in the reader (e.g. `read_csv_auto('/abs/path/drives.csv')`) —
-  never a relative path that depends on the working directory.
-- **Warehouse writes stay session-scoped.** Temp tables and other session-scoped
-  objects are fine when a multi-stage query wants one — log the DDL like any
-  instrument. Persistent warehouse objects (tables, views, materializations) are
-  repo-edit-grade: only on explicit user request.
-- **All analysis Python runs through `uv run`** (project env, default libraries
-  preinstalled) — never system Python, never `--break-system-packages`. The mechanics
-  are in `INSTALLATION.md`; read it at run start, not after something fails.
-- **Local files are a first-class source.** When the data is CSV/Parquet on disk rather
-  than a warehouse, DuckDB is the query engine and every rule above still applies:
-  absolute paths play the role of qualification, every load-bearing query is a saved
-  instrument, and aggregates-only still governs what enters the conversation. A
-  public dataset downloaded this run and queried like any local file is run-computed
-  evidence, not external context — log the source and retrieval date next to the
-  pull, then treat it like any other table.
-- **Row-level extracts are opt-in, per run.** The default stands: no record-level
-  data in `scratch/`. When a method genuinely requires unit-level local compute —
-  matching, unit-level modeling, survival analysis, record-level resampling — ask,
-  and proceed only on the user's explicit OK for that run. Then: pull only the
-  columns the method needs, drop or hash direct identifiers, and open the run-log
-  entry with the aggregate-insufficiency case — why no finer aggregation answers the
-  question (if one does, use it instead). The extract is consumed only by scripts
-  whose printed output is aggregate: never `head`/`cat` it, never echo rows into the
-  conversation, never quote it in a deliverable. Delete the extract at run close —
-  the pull SQL stays in `scratch/` as the reproducible instrument, so nothing
-  row-level survives the run at rest.
-- **Keep raw responses out of the conversation.** Slice query output to the needed
-  aggregates (e.g. with `jq`) and write anything bulky to `scratch/` — a bloated
-  context makes every later step, and every prompt-cache miss, more expensive.
-  For long-running queries, use the warehouse's asynchronous API, record the query ID
-  alongside the saved SQL, work on independent tasks, and poll according to the
-  provider's documented limits.
-- **DuckDB for local work (optional).** When an analysis needs joins, reshaping, or
-  iteration that would be slow as repeated warehouse round-trips, pull the needed
-  *aggregates* once into `scratch/` (CSV/Parquet) and work them locally with `duckdb`.
-  Keep the pull SQL and the local SQL both in `scratch/`. Don't reach for this on simple
-  pulls — the warehouse is fine.
-
-## Reference material
-
-Any live internal knowledge bases you maintain — e.g. a sibling repo checkout, a wiki
-export, or domain playbooks. Read them for table choice, required filters, encoding
-gotchas, business interpretation, and narrative style — **KB prose is routing and
-interpretation, never evidence**; claims come only from data computed this run. (A
-figure quoted in KB prose may appear in a brief only via the external-figures
-channel in Rigor — labeled context, never a finding.)
-
-Configure your own roots here as you adopt them, e.g.:
-
-| Domain | Root | Start at |
-|---|---|---|
-| *(example)* Some domain KB | `../<your-kb-repo>/<domain>/kb/` | `orientation.md`, then `rules/<topic>.md`; escalate to `reference/<topic>.md` for mechanism/schema |
-
-*No KB roots are configured yet — the row above is a template. Until one is added,
-note the gap in the log and work from first principles.*
-
-For a table whose filters or units aren't obvious, check the KB **before** computing —
-shared tables often need a type filter, rate columns may be decimal fractions, a
-category field may be a string bucket, and cohort-date choice matters. The KB holds
-the current list; don't trust memory over it. If a KB root is missing, note the gap
-in the log and continue from first principles.
+- **Fully qualified table names** in SQL; local paths in readers (`read_csv('/abs/path.csv')`).
+- **Warehouse writes:** temp tables fine; persistent warehouse objects only on explicit
+  request. A local DuckDB file in `scratch/` is fine when a logged script builds it. Save
+  tabular/JSON outputs to `.json`/`.csv`/`.tsv`/`.txt` in `scratch/` so `--claims` can
+  trace them (it ignores `scratch/data/`, which is for input copies, plus chart specs and
+  its own saved output). Save headline results as JSON under keys named for what they
+  measure: `--claims` prints the file and key behind each number it matches. All Python
+  runs through `uv run` per `INSTALLATION.md`; the locked stack is DuckDB, pandas, NumPy,
+  SciPy, scikit-learn, tabulate, and matplotlib (exploratory PNGs, `Agg` backend;
+  `seaborn` and `statsmodels` are not installed — prefer the stack rather than fetching
+  packages over the network).
+- **Knowledge bases:** Read any configured domain KBs (table choice, filters, units) before
+  querying unfamiliar tables; until configured, note the gap in `run_log.md`.
 
 ## Done when
 
-The run folder holds all four deliverables with `brief.html` as the current answer (no
-stale variants at the root), every load-bearing number in the brief traces through
-`run_log.md` to a `scratch/` instrument, the coverage check is logged, and the user got
-the answer in chat with a pointer to the brief.
+`map.md` settled with zero `[?]` items; required files cleanly populated (`scratch/` holding
+scripts and results); headline numbers trace to `scratch/` outputs and survive checks;
+coverage, `--claims`, Stage 1 + Stage 2 review, layout check, one look, and final `--strict` gates passed
+cleanly; and chat delivers the answer, any open `[~]` data-blocked gaps, and a pointer to
+`brief.html`.

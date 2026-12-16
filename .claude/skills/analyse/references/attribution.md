@@ -1,5 +1,10 @@
 # Attribution
 
+> **If you read nothing else:** separate what moved, the mechanism, and the trigger;
+> test the one link whose failure would change the conclusion; and remember that
+> coincident timing supports a cause without establishing it — check units the
+> proposed cause didn't touch over the same dates.
+
 Reason from how the outcome is produced. Distinguish what moved, how a change could
 propagate, and what initiated it, without extending the explanation beyond the
 evidence.
