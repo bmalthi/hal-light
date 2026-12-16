@@ -37,13 +37,6 @@ scratch/         Saved SQL, Python scripts, intermediate data, and chart specs
 
 If you need to present the findings live, the optional **live-prep** skill generates private speaker notes from the finished analysis. It flags likely pushback, key assumptions, and next steps, separating what is directly backed by the data from what requires deeper methodological caveats.
 
-## Examples
-
-* **[Telecom churn and retention targeting](examples/iranian-telecom-churn-local/workspace/brief.md)** · [question](examples/iranian-telecom-churn-local/question/BRIEF.md) · [full workspace](examples/iranian-telecom-churn-local/workspace/).
-* **[Seoul bike-sharing demand and fleet planning](examples/seoul-bike-sharing-demand/workspace/brief.md)** · [question](examples/seoul-bike-sharing-demand/question/BRIEF.md) · [full workspace](examples/seoul-bike-sharing-demand/workspace/).
-
-The Markdown editions include the full report text, charts, and tables and render directly on GitHub. For the original report layout, download a `brief.html` file and open it in your browser. These Markdown copies are provided for the examples; the analysis skill's standard deliverable remains `brief.html`.
-
 ## Why "Light"?
 
 Earlier iterations [architecture and trade-offs](design/architecture.md) enforced the analytical workflow through strict code contracts and an orchestration engine. In practice, that rigidity restricted what the agent could explore more than it improved accuracy. As frontier models got better at reasoning, giving the agent open-ended tool use with clear methodological rules worked better than a rigid pipeline.
@@ -80,11 +73,10 @@ In Codex, you can also invoke `$analyse`, `$dataviz`, or `$live-prep` directly.
 | `.agents/skills/` | Symlinks for Codex skill discovery |
 | `design/` | [How HAL became Light](design/architecture.md) (architecture and trade-offs) |
 | `tests/` | Offline behavior and security regression tests |
-| `examples/` | Example questions, datasets, and committed analysis workspaces |
 
 `CLAUDE.md` routes analysis requests; `AGENTS.md` points to it; `pyproject.toml` and `uv.lock` define the environment. Generated output and personal Claude settings are git-ignored. See [CHANGELOG.md](CHANGELOG.md) for release notes and [NOTICE](NOTICE) for attributions.
 
-Root `workspaces/` stays git-ignored; analysis workspaces under `examples/` are committed.
+Root `workspaces/` stays git-ignored.
 
 ## License
 

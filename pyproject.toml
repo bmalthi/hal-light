@@ -27,8 +27,6 @@ dev = ["pypdfium2>=5.11.0", "ruff>=0.16.6,<1"]
 [tool.ruff]
 target-version = "py312"
 extend-include = [".claude/skills/**/*.py"]
-# Examples preserve recorded analysis artifacts rather than maintained source code.
-extend-exclude = ["examples"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
