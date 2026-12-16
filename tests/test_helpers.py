@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -84,6 +85,192 @@ class HelperTests(unittest.TestCase):
                     with self.subTest(form=spec["form"], field=field, value=bad):
                         with self.assertRaises(ValueError):
                             renderer.render_chart(spec)
+
+    def axis_labels(self, svg, anchor="end", size="10"):
+        """Value-axis tick labels, in document order."""
+        tree = ET.fromstring(svg)
+        return [
+            node.text
+            for node in tree.iter("{http://www.w3.org/2000/svg}text")
+            if node.attrib.get("text-anchor") == anchor
+            and node.attrib.get("font-size") == size
+            and node.attrib.get("fill") == "var(--ink-muted)"
+        ]
+
+    def test_bar_axis_uses_round_ticks_from_a_zero_baseline(self):
+        spec = copy.deepcopy(SPECS[0])
+        self.assertEqual(
+            self.axis_labels(renderer.render_chart(spec)), ["0", "50", "100"]
+        )
+        spec["series"][0]["values"] = [158, 97, 163, 121]
+        labels = self.axis_labels(renderer.render_chart(spec))
+        self.assertEqual(labels, ["0", "50", "100", "150"])
+        lo, hi = renderer._domain([158, 97, 163, 121], include_zero=True)
+        self.assertEqual(lo, 0)
+        self.assertGreater(hi, 163)
+
+    def test_signed_bars_keep_room_on_both_sides_of_zero(self):
+        lo, hi = renderer._domain([-20, 35], include_zero=True)
+        self.assertLess(lo, -20)
+        self.assertGreater(hi, 35)
+        lo, hi = renderer._domain([-20, -5], include_zero=True)
+        self.assertLess(lo, -20)
+        self.assertEqual(hi, 0)
+        lo, hi = renderer._domain([0, 0], include_zero=True)
+        self.assertLess(lo, hi)
+
+    def test_ticks_are_round_and_labels_never_repeat(self):
+        self.assertEqual(renderer._nice_ticks(0, 176, 4), [0, 50, 100, 150])
+        self.assertEqual(renderer._nice_ticks(0.58, 0.77, 4), [0.6, 0.65, 0.7, 0.75])
+        self.assertEqual(renderer._nice_ticks(-13, 173, 4), [0, 50, 100, 150])
+        whole = renderer._nice_ticks(0, 1.9, 4, "{:.0f}".format)
+        self.assertEqual(whole, [0, 1])
+        for lo, hi in ((0, 8.4), (3, 1e6), (-0.004, 0.011), (87.6, 122.4)):
+            ticks = renderer._nice_ticks(lo, hi, 4)
+            with self.subTest(lo=lo, hi=hi):
+                self.assertGreaterEqual(len(ticks), 3)
+                self.assertLessEqual(len(ticks), 7)
+                self.assertTrue(all(lo <= t <= hi for t in ticks))
+
+    def test_explicit_domain_is_kept_and_gets_round_ticks(self):
+        spec = copy.deepcopy(SPECS[0])
+        spec["y_domain"] = [0, 180]
+        svg = renderer.render_chart(spec)
+        self.assertEqual(self.axis_labels(svg), ["0", "50", "100", "150"])
+
+    def test_combo_right_axis_is_round_and_shares_the_gridlines(self):
+        spec = copy.deepcopy(SPECS[4])
+        svg = renderer.render_chart(spec)
+        left = self.axis_labels(svg, "end")
+        right = self.axis_labels(svg, "start")
+        self.assertEqual(left, ["0", "50", "100", "150"])
+        self.assertEqual(right, ["50%", "60%", "70%", "80%"])
+        tree = ET.fromstring(svg)
+        heights = {}
+        for node in tree.iter("{http://www.w3.org/2000/svg}text"):
+            if node.text in left + right:
+                heights.setdefault(node.attrib["text-anchor"], []).append(
+                    node.attrib["y"]
+                )
+        self.assertEqual(heights["end"], heights["start"])
+        spec["line_y_domain"] = [0.5, 0.9]
+        fixed = self.axis_labels(renderer.render_chart(spec), "start")
+        self.assertEqual(fixed, ["50%", "60%", "70%", "80%", "90%"])
+
+    def test_combo_line_points_and_labels_sit_on_their_bars(self):
+        svg = renderer.render_chart(copy.deepcopy(SPECS[4]))
+        tree = ET.fromstring(svg)
+        ns = "{http://www.w3.org/2000/svg}"
+        points = [float(node.attrib["cx"]) for node in tree.iter(ns + "circle")]
+        labels = [
+            float(node.attrib["x"])
+            for node in tree.iter(ns + "text")
+            if (node.text or "").startswith("Week")
+        ]
+        bars = []
+        for node in tree.iter(ns + "path"):
+            if node.attrib.get("fill") == "var(--mark-muted)":
+                xs = [float(x) for x in re.findall(r"(-?[\d.]+),", node.attrib["d"])]
+                bars.append((min(xs) + max(xs)) / 2)
+        self.assertEqual(len(points), 3)
+        for point, label, bar in zip(points, labels, bars, strict=True):
+            self.assertAlmostEqual(point, label, places=1)
+            self.assertAlmostEqual(point, bar, delta=0.2)
+
+    def test_text_that_cannot_fit_is_warned_about(self):
+        for spec in SPECS:
+            with self.subTest(form=spec["form"]):
+                self.assertEqual(renderer.layout_warnings(spec), [])
+        bar = copy.deepcopy(SPECS[0])
+        bar["subtitle"] = "word " * 30
+        bar["categories"] = ["A category label far too long for its slot"] * 4
+        messages = " ".join(renderer.layout_warnings(bar))
+        self.assertIn("subtitle needs", messages)
+        self.assertIn("axis label", messages)
+        rows = copy.deepcopy(SPECS[2])
+        rows["rows"][0]["label"] = "A row label much wider than the left margin"
+        self.assertIn("pad_l", " ".join(renderer.layout_warnings(rows)))
+        rows["pad_l"] = 320
+        self.assertEqual(renderer.layout_warnings(rows), [])
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "spec.json"
+            source.write_text(json.dumps(bar))
+            result = subprocess.run(
+                [sys.executable, str(RENDER), str(source)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("warning: chart 'weekly-tasks': subtitle", result.stderr)
+
+    def test_axis_titles_are_drawn_only_when_set(self):
+        ns = "{http://www.w3.org/2000/svg}"
+        cases = (
+            (0, ("x_title", "y_title")),
+            (1, ("x_title", "y_title")),
+            (3, ("y_title",)),
+            (4, ("x_title", "y_title", "y2_title")),
+        )
+        for index, fields in cases:
+            spec = copy.deepcopy(SPECS[index])
+            plain = ET.fromstring(renderer.render_chart(spec))
+            for field in fields:
+                spec[field] = f"Synthetic {field} <b>"
+            svg = renderer.render_chart(spec)
+            texts = [node.text for node in ET.fromstring(svg).iter(ns + "text")]
+            with self.subTest(form=spec["form"]):
+                self.assertEqual(
+                    len(texts), len(list(plain.iter(ns + "text"))) + len(fields)
+                )
+                for field in fields:
+                    self.assertIn(f"Synthetic {field} <b>", texts)
+
+    def x_labels(self, svg):
+        tree = ET.fromstring(svg)
+        return [
+            node.text
+            for node in tree.iter("{http://www.w3.org/2000/svg}text")
+            if node.attrib.get("text-anchor") == "middle"
+            and node.attrib.get("fill") == "var(--ink-muted)"
+        ]
+
+    def test_long_axis_prints_every_label_that_fits_else_an_even_stride(self):
+        spec = copy.deepcopy(SPECS[1])
+        spec["series"][0]["values"] = list(range(13))
+        spec["x"] = [f"M{i}" for i in range(1, 14)]
+        self.assertEqual(self.x_labels(renderer.render_chart(spec)), spec["x"])
+        spec["x"] = [f"2023-{i:02d} cohort" for i in range(1, 14)]
+        printed = self.x_labels(renderer.render_chart(spec))
+        positions = [spec["x"].index(label) for label in printed]
+        steps = {b - a for a, b in zip(positions, positions[1:])}
+        self.assertEqual(len(steps), 1)
+        self.assertGreater(steps.pop(), 1)
+        self.assertEqual((positions[0], positions[-1]), (0, 12))
+        spec["series"][0]["values"] = list(range(14))
+        spec["x"] = [f"2023-{i:02d} cohort" for i in range(1, 15)]
+        printed = self.x_labels(renderer.render_chart(spec))
+        self.assertEqual(printed[-1], spec["x"][-1])
+        self.assertLess(len(printed), 14)
+
+    def test_uneven_numeric_x_values_are_warned_about(self):
+        spec = copy.deepcopy(SPECS[1])
+        spec["x"] = ["$1", "$2", "$5"]
+        self.assertIn("uneven steps", " ".join(renderer.layout_warnings(spec)))
+        spec["x"] = ["2022", "2023", "2024"]
+        self.assertEqual(renderer.layout_warnings(spec), [])
+
+    def test_whole_ticks_drop_decimals_and_fractional_ticks_keep_them(self):
+        tick_format = renderer._effective_tick_format
+        self.assertEqual(tick_format("{:.1f}", [0, 5, 10]), "{:.0f}")
+        self.assertEqual(tick_format("${:,.1f}", [0, 1000, 2000]), "${:,.0f}")
+        self.assertEqual(tick_format("{:.1%}", [0, 0.02, 0.04]), "{:.0%}")
+        self.assertEqual(tick_format("{:.1f}", [0, 0.5, 1]), "{:.1f}")
+        self.assertEqual(tick_format("{:.0f}", [0, 0.5, 1]), "{:.1f}")
+        spec = copy.deepcopy(SPECS[0])
+        spec["value_format"] = "{:.1f}"
+        svg = renderer.render_chart(spec)
+        self.assertEqual(self.axis_labels(svg), ["0", "50", "100"])
+        self.assertIn(">130.0<", svg)
 
     def test_series_length_mismatch_fails(self):
         spec = copy.deepcopy(SPECS[0])
@@ -222,6 +409,132 @@ class HelperTests(unittest.TestCase):
             [ramp[0], ramp[2], ramp[1]], "light", "#fcfcfb"
         )
         self.assertFalse(ok, report)
+
+    def test_narrow_span_widens_tick_precision_instead_of_repeating(self):
+        spec = copy.deepcopy(SPECS[1])
+        spec["value_format"] = "{:.1f}"
+        spec["series"][0]["values"] = [0.97, 0.985, 1.0]
+        svg = renderer.render_chart(spec)
+        labels = self.axis_labels(svg, size="10.5")
+        self.assertEqual(labels, ["0.97", "0.98", "0.99", "1.00"])
+        self.assertNotIn("1.0", labels)
+
+    def test_waterfall_keeps_zero_baseline_unless_reaching_zero_or_negative(self):
+        spec = {
+            "id": "wf-above-zero",
+            "form": "waterfall",
+            "title": "Waterfall above zero",
+            "start_label": "Start",
+            "start_value": 70,
+            "steps": [{"label": "A", "delta": -6}, {"label": "B", "delta": -2}],
+            "end_label": "End",
+            "value_format": "{:.0f}",
+        }
+        svg = renderer.render_chart(spec)
+        ticks = self.axis_labels(svg)
+        self.assertEqual(ticks[0], "0")
+        self.assertTrue(all(not t.startswith("-") for t in ticks))
+
+        reaches_zero = {
+            **spec,
+            "id": "wf-zero",
+            "start_value": 20,
+            "steps": [{"label": "A", "delta": -20}],
+        }
+        svg_zero = renderer.render_chart(reaches_zero)
+        ns = "{http://www.w3.org/2000/svg}"
+
+        def baseline_y(svg_str):
+            tree = ET.fromstring(svg_str)
+            for line in tree.iter(ns + "line"):
+                if line.attrib.get(
+                    "stroke"
+                ) == "var(--baseline)" and not line.attrib.get("stroke-dasharray"):
+                    return float(line.attrib["y1"])
+            self.fail("missing baseline")
+
+        # Default waterfall H=360, PAD_B=46 -> bottom of plot is y=314.0.
+        self.assertEqual(baseline_y(svg), 314.0)
+        self.assertLess(baseline_y(svg_zero), 314.0)
+
+    def test_line_end_labels_decollide_when_ending_at_same_value(self):
+        spec = {
+            "id": "tied-end",
+            "form": "line",
+            "title": "Tied final values",
+            "x": ["W1", "W2", "W3"],
+            "series": [
+                {"name": "Alpha", "values": [10, 20, 30]},
+                {"name": "Beta", "values": [15, 25, 30]},
+            ],
+        }
+        svg = renderer.render_chart(spec)
+        tree = ET.fromstring(svg)
+        ys = {
+            node.text: float(node.attrib["y"])
+            for node in tree.iter("{http://www.w3.org/2000/svg}text")
+            if node.text in ("Alpha", "Beta")
+        }
+        self.assertEqual(set(ys), {"Alpha", "Beta"})
+        self.assertGreaterEqual(abs(ys["Beta"] - ys["Alpha"]), 12.0)
+
+    def test_bar_long_legend_wraps_rows_within_viewbox(self):
+        spec = copy.deepcopy(SPECS[0])
+        spec["series"] = [
+            {
+                "name": f"Long Category Segment Label {i}",
+                "values": [50 + i * 3, 70 + i * 3, 90 + i * 3, 110 + i * 3],
+            }
+            for i in range(6)
+        ]
+        svg = renderer.render_chart(spec)
+        tree = ET.fromstring(svg)
+        ns = "{http://www.w3.org/2000/svg}"
+        _, _, vw, _ = (float(v) for v in tree.attrib["viewBox"].split())
+        legend_ys = set()
+        for node in tree.iter(ns + "text"):
+            if (node.text or "").startswith("Long Category Segment Label "):
+                legend_ys.add(float(node.attrib["y"]))
+                self.assertLessEqual(float(node.attrib["x"]), vw)
+        self.assertGreaterEqual(len(legend_ys), 2)
+
+    def test_palette_allow_neutral_allows_single_muted_reference_only(self):
+        with_neutral = ["#2a78d6", "#eb6834", "#898781"]
+        two_greys = ["#2a78d6", "#898781", "#767676"]
+
+        self.assertFalse(palette.validate(with_neutral, "light", "#fcfcfb")[1])
+        report, ok = palette.validate(
+            with_neutral, "light", "#fcfcfb", allow_neutral=True
+        )
+        self.assertTrue(ok, report)
+        self.assertFalse(
+            palette.validate(two_greys, "light", "#fcfcfb", allow_neutral=True)[1]
+        )
+
+        ok_cli = subprocess.run(
+            [
+                sys.executable,
+                palette.__file__,
+                ",".join(with_neutral),
+                "--allow-neutral",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(ok_cli.returncode, 0, ok_cli.stdout + ok_cli.stderr)
+
+        bad_cli = subprocess.run(
+            [
+                sys.executable,
+                palette.__file__,
+                ",".join(with_neutral),
+                "--ordinal",
+                "--allow-neutral",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(bad_cli.returncode, 2)
 
 
 if __name__ == "__main__":

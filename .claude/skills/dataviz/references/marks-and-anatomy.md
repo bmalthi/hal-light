@@ -1,7 +1,8 @@
 # Marks & anatomy
 
-For static briefs, put values and explanations in visible labels and the data
-table. Hover and tooltip guidance applies only to interactive outputs.
+For static briefs, put values and explanations in visible labels and keep the
+plotted values in the collapsed data table under the chart; "table view" below
+means that table. Hover and tooltip guidance applies only to interactive outputs.
 
 The quiet, considered look is a few fixed specs plus two pieces of negative space.
 The data is the only thing allowed to be loud.
@@ -32,9 +33,9 @@ mechanism; a stroke adds data-weight ink that isn't data.
 
 ## Labels & legend
 
-A **legend is always present for two or more series** - the dependable identity
-channel; never make the reader rely on color-matching alone. Direct labels then ride
-the marks to *supplement* it. **A single series needs no legend box**: there is only
+**Name two or more series directly on their marks**, so the reader never has to match
+colors against a key. Add a legend when direct labels will not fit (many series,
+grouped or stacked bars). **A single series needs no legend box**: there is only
 one color, so the chart's title or subtitle already says what is plotted. A box with
 one swatch restates the title and costs space.
 

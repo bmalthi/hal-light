@@ -2,8 +2,9 @@
 
 **Scope: live HTML surfaces (dashboards, apps) only.** A static analysis brief
 (the analyse skill's `brief.html`) ships no JS and has no hover layer — there,
-the relief channel is direct labels plus every charted number in a table, and
-this file does not apply. Read on only when building an interactive page.
+the relief channel is direct labels plus the chart's plotted values in a
+collapsed data table under it, and this file does not apply. Read on only when
+building an interactive page.
 
 On a live surface, an HTML chart is interactive by default — the hover layer is
 part of the deliverable, not an upgrade. Omitting it is the exception (a bare

@@ -9,7 +9,8 @@ fix it before shipping. The examples below are illustrative.
 Why it misleads: the alignment of the two scales is arbitrary, so the chart invents a
 correlation that isn't in the data. For example, two unrelated synthetic series can appear correlated when their axis ranges are chosen independently.
 ✅ Do instead: two charts, small multiples, or index both series to a common base
-(=100 at t0) on **one** axis.
+(=100 at t0) on **one** axis. The one exception is `render.py`'s `combo`: volume bars
+with a rate line, each axis titled (`y_title`, `y2_title`).
 
 **❌ Recolor-on-filter.** Assigning colors by current rank, so filtering out a series
 repaints the survivors.
@@ -56,7 +57,7 @@ chart misses its point.
 ✅ A bar, or the numbers. Part-to-whole at a glance only, ≤ 6 segments.
 
 **❌ More than ~7 color classes carrying meaning.**
-✅ A table, or table + chart. Past ~7 bins, adjacent classes blur.
+✅ Direct-labelled bars in one hue, or small multiples. Past ~7 bins, adjacent classes blur.
 
 ## Marks & chrome
 
@@ -70,7 +71,7 @@ for small marks and accents, never large blocks.
 ✅ Gridlines and axes are solid hairlines, one shade off the surface.
 
 **❌ A number on every data point.** A value beside every dot or segment is chaos and goes unread.
-✅ A legend is always present for ≥ 2 series; direct-label *selectively* (the endpoint, the extreme, the one series that matters) and let the axis + tooltip carry the rest.
+✅ Direct-label *selectively* (the endpoint, the extreme, the one series that matters) and let the axis + tooltip carry the rest.
 
 **❌ A border drawn around marks to separate them.**
 ✅ A 2px surface gap between fills (stacked segments and adjacent bars alike) and a 2px surface ring (on overlapping markers).
@@ -113,5 +114,5 @@ the table view; keyboard focus shows the same as hover.
 **❌ Skeleton flash on refetch.**
 ✅ Hold the previous render at reduced opacity — no layout jump.
 
-**❌ No table view / color-only encoding on a continuous scale.**
-✅ Every chart has a table-view twin (the WCAG-clean equivalent).
+**❌ Color-only encoding on a continuous scale.**
+✅ Values stay readable another way: visible direct labels or a table of the values.

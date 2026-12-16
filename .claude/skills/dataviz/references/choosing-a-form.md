@@ -12,7 +12,7 @@ right form is not a chart.
 | The one number a dashboard leads with | **Hero figure** (>=48px, sans) | - |
 | A single ratio against a limit | **Meter** (same-ramp track) | A pie of 2 slices |
 | One whole split into <= 6 parts, read at a glance, standing alone | **Tall segmented bar** (to compare the parts instead -> *Part-to-whole - which bar* below) | A donut or a pie |
-| More than ~7 classes that all carry meaning | A **table** (or table + chart) | More colors |
+| More than ~7 classes that all carry meaning | **Direct-labelled bars** in one hue, or small multiples; exact values go in the chart's collapsed data table | More colors |
 
 If a chart *is* right, pick the type by the job:
 
@@ -66,6 +66,6 @@ Specs for the two segmented bars -> *Figures* in `marks-and-anatomy.md`.
 | 5-6 | soft cap; legend or small multiples |
 | 7-8 | token ceiling; past it, fold the tail into "Other," facet into small multiples, or use composite encoding (hue × shape) |
 
-When there are too many series, prefer facets, emphasis or a table. Do not assume
+When there are too many series, prefer facets or emphasis. Do not assume
 that adding another hue makes another distinguishable series; validate every
 custom palette and retain direct labels or another non-color encoding.
