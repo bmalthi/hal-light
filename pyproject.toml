@@ -14,6 +14,7 @@ dependencies = [
     "scipy>=1.14",
     "scikit-learn>=1.5",
     "tabulate>=0.10.0",
+    "matplotlib>=3.11.2",
 ]
 
 [project.urls]
@@ -30,4 +31,11 @@ extend-include = [".claude/skills/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+# Run folders are analysis artifacts, not workspace members. Without this,
+# `uv init` inside workspaces/<run>/ registers that folder as a member here, and one bad
+# member (e.g. a nested workspace) breaks `uv run` for the whole repo.
+[tool.uv.workspace]
+members = []
+exclude = ["workspaces/*"]
 
