@@ -6,35 +6,74 @@
   — an unscoped `max-width` query also fires when printing to a narrow page and will
   collapse multi-column layouts in the PDF. For a faithful PDF use headless Chrome
   (`--headless --print-to-pdf=... file://...brief.html`); plain Cmd-P / Ctrl-P
-  also works because of the print rules at the end of this <style>.
+  also works because of the print rules at the end of the stylesheet.
+
+  Building the brief from a script: take the stylesheet from this file rather than
+  retyping it, and drop this comment. (Markup is never written out literally inside
+  the comments here, so a simple search for the style element finds the real one.)
+
+  Editorial classes & tokens:
+    .lead         optional 1-line quantified subtitle directly under an h2 action heading
+                  (baseline -> comparison, delta, uncertainty interval)
+    .subclaim     analytical-accent sub-claim lead-in introducing a chart or table
+    .tbl-title    neutral table descriptor (metric, dimension, unit — never the takeaway)
+    section.appendix
+                  optional Appendix: Supporting Results block for passed hygiene checks,
+                  confirming sweeps, null subgroup cuts, and dense reference tables (cut
+                  when empty)
+    section.backmatter
+                  short closing Methodology & Technical Details block
+
+  details.data    the collapsed data table under a chart: its plotted values, closed by
+                  default (no JS). Every chart gets one. Also a good home for backup
+                  detail that would otherwise clutter the page.
+  A table left open on the page is for exact values that are the point (options compared
+  on the same measures, a pick list, a reconciliation): every row the same kind of thing,
+  every column one measure in one unit, never a grab bag of unrelated figures.
+
+  Opt-in table classes, all on top of table.bridge (light booktabs horizontal rules only):
+    th.r / td.r   right-aligned figures with tabular digits (put it on the header too)
+    .striped      optional subtle alternating row tint on tbody rows
+    .compact      14px, for 5-7 columns
+    .tight        12.5px and narrower padding, for 8 to 10 columns; beyond that split
+                  the table, turn it on its side, or wrap it in .scroll
+    .across       items across the top, measures down the side; fixed column widths
+    tr.total      rule above a total row;  tr.pick  tint the rows being recommended
+  Elsewhere: .nw keeps a code or figure on one line, .sub is small muted text inside
+  a cell, .note is a muted caveat line (included only when genuinely needed), .scroll
+  wraps a table that may be wider than a phone, and aside.ext is the box for external context.
 
   This page is light-scheme only, on purpose (it prints, mails, and archives as a
-  document). Charts inlined into it must therefore be pinned to light: render via
-  dataviz's `render.py --single-mode light` (or set "single_mode": "light" per spec)
-  so no prefers-color-scheme block flips a chart dark on a white page.
+  document). Charts inlined into it must be pinned to light via dataviz's
+  render.py --single-mode light (or "single_mode": "light" per spec) so no
+  prefers-color-scheme block flips a chart dark on a white page, with recurring
+  series colors locked explicitly across every chart.
 
-  The page-chrome tokens below (accent/good/bad/warn) are the DOCUMENT's palette —
-  intentionally separate from the dataviz chart tokens (palette.md), which live
-  inside each chart's own <style>. Don't "reconcile" them: page chrome styles prose
-  and callouts; chart marks keep the validated dataviz palette.
+  The page-chrome tokens below (accent/structural/good/bad/warn) are the DOCUMENT's
+  palette — intentionally separate from the dataviz chart tokens (palette.md), which
+  live inside each chart's own style block. Keep --structural strictly for non-data
+  chrome (kicker, rule-bar, appendix divider); chart marks keep the validated dataviz
+  palette.
 
-  data-claim: optional slug on a finding section tying it to its instrument
-  (e.g. data-claim="scratch/04_main_metrics.py"). Fill it or delete the attribute.
+  data-no-chart: optional non-empty reason on main.page or body when a brief is pure
+  tables and intentionally omits inline charts (downgrades no-chart warning to a note).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><!-- SUBJECT --> - brief</title>
+<title><!-- SUBJECT --></title>
 <style>
   :root {
-    --ink: #1a1a1a;
-    --muted: #5f6b7a;
-    --accent: #1f6feb;
-    --accent-soft: #f5f8ff;
-    --rule: #e3e8ee;
+    --ink: #222222;
+    --muted: #5c6470;
+    --accent: #2b6cb0;
+    --accent-soft: #f4f7fc;
+    --structural: #b54b2c;
+    --rule: #e4e7ec;
+    --row-alt: #f8f9fa;
     --page: #ffffff;
-    --canvas: #f0f2f5;
+    --canvas: #f7f6f2;
     --good: #1d7a3a;
     --good-soft: #f6fbf6;
     --good-rule: #cfe8cf;
@@ -54,51 +93,108 @@
     margin: 32px auto;
     background: var(--page);
     padding: 46px 56px 52px;
-    border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
   }
   .kicker {
-    color: var(--accent);
-    font-size: 12px;
+    color: var(--structural);
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: .12em;
+    letter-spacing: .08em;
     text-transform: uppercase;
   }
   h1 {
-    margin: 6px 0 4px;
-    font-size: 25px;
-    line-height: 1.25;
+    margin: 6px 0 6px;
+    font-size: 26px;
+    line-height: 1.22;
+    letter-spacing: -.01em;
   }
   .byline {
-    margin: 0 0 22px;
+    margin: 0 0 10px;
     color: var(--muted);
     font-size: 13.5px;
   }
+  .rule-bar {
+    width: 64px;
+    height: 3px;
+    background: var(--structural);
+    margin: 10px 0 18px;
+  }
   .bottomline {
-    margin: 0 0 22px;
+    margin: 0 0 24px;
     padding: 14px 18px;
     background: var(--accent-soft);
     border-left: 4px solid var(--accent);
-    border-radius: 0 6px 6px 0;
+    border-radius: 0;
   }
   .bottomline b { color: #000; }
   h2 {
-    margin: 24px 0 11px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 14px;
+    margin: 28px 0 6px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.3;
     font-weight: 700;
-    letter-spacing: .04em;
+    letter-spacing: -.01em;
+  }
+  .lead {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  h3,
+  .subclaim {
+    margin: 16px 0 4px;
+    color: var(--accent);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tbl-title {
+    margin: 12px 0 4px;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .appendix {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix > h2 {
+    margin: 0 0 14px;
+    color: var(--structural);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
     text-transform: uppercase;
   }
-  h3 {
-    margin: 22px 0 5px;
-    color: var(--accent);
-    font-size: 12px;
+  .appendix .finding h3,
+  .appendix > h3 {
+    margin: 22px 0 6px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .backmatter {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix + .backmatter {
+    margin-top: 32px;
+    border-top: 1.5px solid var(--rule);
+  }
+  .backmatter > h2 {
+    margin: 22px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
+  }
+  .backmatter > h2:first-child {
+    margin-top: 0;
   }
   p { margin: 0 0 12px; }
   ul { margin: 0 0 12px; padding-left: 20px; }
@@ -112,51 +208,111 @@
     color: var(--warn);
     border-bottom: 1px dotted var(--warn-rule);
   }
-  .finding { margin: 0 0 6px; }
+  .finding { margin: 0 0 10px; }
   .fig {
-    margin: 10px 0 16px;
+    margin: 12px 0 16px;
     text-align: center;
   }
   .fig svg,
   .fig img {
     max-width: 100%;
     height: auto;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+    --surface: #ffffff;
   }
   .fig figcaption {
-    margin-top: 5px;
+    margin-top: 6px;
     color: var(--muted);
     font-size: 12.5px;
+    text-align: left;
   }
   table.bridge {
     width: 100%;
-    margin: 10px 0 12px;
+    margin: 8px 0 14px;
     border-collapse: collapse;
-    font-size: 15.5px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    font-size: 15px;
   }
   table.bridge th,
   table.bridge td {
-    padding: 7px 10px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--rule);
     text-align: left;
     vertical-align: top;
   }
-  table.bridge th {
-    color: var(--muted);
-    font-size: 13px;
+  table.bridge thead th,
+  table.bridge tr:first-child:not(:has(td)) th {
+    border-bottom: 1.2px solid var(--ink);
+    color: var(--ink);
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: .03em;
-    text-transform: uppercase;
   }
+  table.bridge tbody tr:last-child td,
+  table.bridge tr:last-child td {
+    border-bottom: 0;
+  }
+  table.bridge.striped tbody tr:nth-child(even):not(.pick) td {
+    background: var(--row-alt);
+  }
+  /* ── Table helpers: opt-in classes on top of table.bridge ─────────────────── */
+  table.bridge th.r,
+  table.bridge td.r {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  table.bridge.compact { font-size: 14px; }
+  table.bridge.tight { font-size: 12.5px; }
+  table.bridge.tight th { font-size: 10.5px; letter-spacing: 0; }
+  table.bridge.tight th,
+  table.bridge.tight td { padding: 6px 4px; }
+  /* items across the top, measures down the side: fixed widths stop one long cell
+     from pushing the table past its box */
+  table.bridge.across { table-layout: fixed; }
+  table.bridge.across th:first-child,
+  table.bridge.across td:first-child { width: 30%; }
+  table.bridge tr.total td {
+    border-top: 1.5px solid var(--ink);
+    font-weight: 700;
+  }
+  table.bridge tr.pick td { background: var(--accent-soft); }
+  /* collapsed data table under a chart: closed by default, opens without JS */
+  details.data { margin: -6px 0 16px; }
+  details.data > summary {
+    color: var(--muted);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  details.data[open] > summary { margin-bottom: 6px; }
+  details.data table.bridge { font-size: 13.5px; }
+  .nw { white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .note {
+    margin: -4px 0 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .scroll { overflow-x: auto; }
+  /* external context: a figure fetched this run that frames a finding. Dashed and
+     grey so it never reads as one of the run's own results. */
+  .ext {
+    margin: 8px 0 14px;
+    padding: 10px 14px;
+    background: #fafafa;
+    border: 1px dashed #c9d1da;
+    font-size: 15px;
+  }
+  .ext .src { color: var(--muted); font-size: 12.5px; }
   .up { color: var(--good); font-weight: 700; }
   .down { color: var(--bad); font-weight: 700; }
   .rec {
-    margin: 8px 0 16px;
+    margin: 12px 0 18px;
     padding: 14px 18px;
     background: var(--good-soft);
-    border: 1px solid var(--good-rule);
-    border-radius: 6px;
+    border: 0;
+    border-left: 4px solid var(--good);
+    border-radius: 0;
   }
   .rec h2 {
     margin-top: 0;
@@ -168,17 +324,13 @@
     font-size: 14.5px;
     line-height: 1.55;
   }
-  .foot {
-    margin-top: 20px;
-    color: #9aa4b1;
-    font-size: 12.5px;
-  }
   em { color: #000; }
   code {
     padding: 1px 4px;
     background: #f6f8fa;
     border-radius: 4px;
     font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
   }
   @media screen and (max-width: 680px) {
     body { font-size: 16px; }
@@ -186,7 +338,10 @@
     table.bridge { font-size: 14px; }
     table.bridge th,
     table.bridge td { padding: 7px 6px; }
+    table.bridge.tight th,
+    table.bridge.tight td { padding: 5px 3px; }
     .num { white-space: normal; }
+    .finding, .rec, .method { overflow-x: auto; }
   }
   /* ── Print / PDF ──────────────────────────────────────────────────────────
      The on-screen "card" is a screen affordance; on paper the sheet IS the card.
@@ -209,7 +364,8 @@
     }
     /* never split a finding, chart, table row, or callout across a page fold */
     .finding, .fig, figure, table.bridge, tr, img, svg,
-    .rec, .bottomline { break-inside: avoid; page-break-inside: avoid; }
+    .rec, .bottomline, .ext { break-inside: avoid; page-break-inside: avoid; }
+    .scroll { overflow: visible; }
     /* don't strand a heading at the foot of a page */
     h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
     /* opt-in hard page break: <div class="new-page"></div> */
@@ -220,68 +376,83 @@
 <body>
 <main class="page">
 
-  <div class="kicker"><!-- DOMAIN / RUN TYPE --></div>
-  <h1><!-- HEADLINE: the answer in plain words --></h1>
+  <div class="kicker"><!-- Optional short topic label; cut the line if it adds nothing --></div>
+  <h1><!-- HEADLINE: executive answer in plain words --></h1>
   <div class="byline"><!-- scope, window, date --></div>
+  <div class="rule-bar"></div>
 
   <section class="bottomline">
-    <!-- The call in 1-2 plain sentences. Bold the decision words. Include the one
-         decision number only when it changes the call. -->
+    <!-- The answer in 1-3 plain sentences (up to four for a decision), leading with the
+         headline figure or call. Bold the takeaway or action words. -->
   </section>
 
-  <section class="finding" data-claim="">
-    <h2><!-- Finding heading: conclusion, not method --></h2>
-    <p><!-- Plain-English conclusion with <span class="num">one key number</span>. --></p>
+  <section class="finding">
+    <h2><!-- Full-sentence action heading: the section's "so what" in plain English --></h2>
+    <p class="lead"><!-- Optional 1-line headline quantification: baseline -> comparison, delta, interval. Cut if unneeded. --></p>
+    <p><!-- Concise supporting explanation (1-2 points max per section). --></p>
     <figure class="fig">
-      <!-- Inline SVG or img goes here when the finding needs a visual. -->
-      <figcaption><!-- One-line takeaway, not a legend dump. --></figcaption>
+      <!-- Inline light-mode SVG chart (neutral descriptive title, never echoing h2). -->
+      <figcaption><!-- Optional 1-line visual decoder (e.g. gray band = +-1 SD; dashed line = target). Never repeat h2; cut if unneeded. --></figcaption>
     </figure>
+    <details class="data">
+      <summary>Chart data</summary>
+      <table class="bridge compact">
+        <tr><th><!-- category or period column --></th><th class="r"><!-- plotted measure, with unit --></th></tr>
+        <tr><td><!-- one row per plotted point --></td><td class="r"><!-- plotted value --></td></tr>
+      </table>
+    </details>
+    <p class="note"><!-- Optional Note: methodological caveat or exclusion, only when genuinely required; cut otherwise. --></p>
   </section>
 
-  <section class="finding" data-claim="">
-    <h2><!-- Optional bridge / decomposition heading --></h2>
-    <table class="bridge">
-      <tr><th>Factor</th><th>Change</th><th>What it means</th></tr>
-      <tr><td><!-- factor --></td><td class="up"><!-- +x --></td><td><!-- conclusion --></td></tr>
-      <tr><td><!-- factor --></td><td class="down"><!-- -x --></td><td><!-- conclusion --></td></tr>
-    </table>
+  <section class="finding">
+    <h2><!-- Further finding: full-sentence action heading, same shape as the section above --></h2>
+    <p class="lead"><!-- Optional quantified baseline -> comparison line --></p>
+    <!-- Evidence as in the section above: a chart with its collapsed details.data table, or a
+         sentence when one carries the figures. A table left open on the page (a .tbl-title line,
+         then table.bridge) is for exact values that are the point; keep every row the same kind
+         of thing and every column one measure, never a grab bag of unrelated figures. -->
+    <aside class="ext">
+      <!-- External context, only when a figure fetched this run frames the finding:
+           the figure and what it is used for. Cut the block when there is none. -->
+      <div class="src"><!-- source name, link, retrieval date --></div>
+    </aside>
   </section>
 
   <section class="rec">
+    <!-- Cut section.rec when no action is warranted -->
     <h2>Recommendation</h2>
-    <p><!-- The call and the trade-off. --></p>
+    <p><!-- Plain sentences or a short list, saying nothing the bottom line already said. For a
+         decision, whatever of these the bottom line left out: what the data settles and what is
+         labelled judgment, the measurable trigger that would reverse the call, and what to check
+         next and when (or why nothing more is needed). A table only when options are compared on
+         the same measures. --></p>
   </section>
 
   <h2>Watch Items</h2>
   <ul>
-    <li><!-- What could change the call or what to monitor. --></li>
+    <li><!-- Concrete conditions that would change the call or require monitoring (cut if covered in Recommendation). --></li>
   </ul>
 
-  <h2>Methodology</h2>
-  <div class="method">
-    <p><!-- Sources, scope, window, filters, and metric definitions. --></p>
-    <p><!-- Tests/checks/confounds/derivations needed to verify or rerun. --></p>
-  </div>
+  <section class="appendix">
+    <!-- Cut section.appendix when there are no backup results or dense lookup tables -->
+    <h2>Appendix: Supporting Results</h2>
 
-  <h2>Question &amp; Framing</h2>
-  <div class="method">
-    <!-- The run's own scoping, lifted from prompt.md — so the brief documents what
-         was asked and how it was read. Cut this block only for a run with no
-         meaningful framing to show. -->
-    <p><b>As asked:</b> <!-- the user's question, verbatim or lightly condensed, from prompt.md --></p>
-    <table class="bridge">
-      <thead><tr><th>Framing decision</th><th>Resolved as</th></tr></thead>
-      <tr><td>Period</td><td><!-- resolved window(s), pinned/default, any partial-window flag --></td></tr>
-      <tr><td>Metrics</td><td><!-- named metric(s) --></td></tr>
-      <tr><td>Deliverable</td><td><!-- form, incl. any named reporting segmentation --></td></tr>
-    </table>
-    <p><b>Key steers applied (from the request):</b></p>
-    <ul>
-      <li><!-- each dated steer from prompt.md that shaped the analysis; omit the block if none --></li>
-    </ul>
-  </div>
+    <section class="finding">
+      <h3><!-- Action heading for passed hygiene check, confirming sweep, or null subgroup cut --></h3>
+      <p class="lead"><!-- Optional quantified range / p-value with plain-English meaning beside the number --></p>
+      <!-- Lead with one sentence carrying the number. Add a validation chart or a supporting
+           table (collapsed in details.data when it is only backup detail) when it adds
+           something the sentence cannot. -->
+    </section>
+  </section>
 
-  <div class="foot"><!-- 1-3 run-level limits; point to run_log.md for full ledger. --></div>
+  <section class="backmatter">
+    <h2>Methodology &amp; Technical Details</h2>
+    <div class="method">
+      <p><!-- Sources (table or file basenames only — never local /Users/... paths), scope, window, filters, metric definitions, and any part of the ask this data could not answer. --></p>
+      <p><!-- Technical tests, estimator names, model specs, and checks run. --></p>
+    </div>
+  </section>
 
 </main>
 </body>
