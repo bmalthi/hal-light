@@ -46,6 +46,8 @@ import sys
 # -- thresholds ----------------------------------------------------------------
 BAND = {"light": (0.43, 0.77), "dark": (0.48, 0.67)}  # OKLCH L
 CHROMA_FLOOR = 0.10  # OKLCH C
+NEUTRAL_MAX_C = 0.04
+NEUTRAL_BAND = {"light": (0.40, 0.83), "dark": (0.40, 0.72)}
 # Delta E is Euclidean distance in OKLab ×100. The CVD thresholds are calibrated to
 # the Machado-Oliveira-Fernandes (2009) severity-1.0 simulation below - the sim
 # model is part of the standard, not an implementation detail (swapping in e.g.
@@ -223,43 +225,59 @@ def _jn(v):
 
 
 # -- checks ----------------------------------------------------------------------
-def validate(palette, mode, surface, pairs="adjacent"):
+def validate(palette, mode, surface, pairs="adjacent", allow_neutral=False):
     lo, hi = BAND[mode]
+    nlo, nhi = NEUTRAL_BAND[mode]
     report, ok = [], True
+    neutrals = (
+        [c for c in palette if oklch(c)[1] <= NEUTRAL_MAX_C] if allow_neutral else []
+    )
 
     # 2. lightness band
-    offband = [
-        (c, _jn(round(oklch(c)[0], 3)))
-        for c in palette
-        if not (lo <= oklch(c)[0] <= hi)
-    ]
+    offband = []
+    for c in palette:
+        L, C = oklch(c)
+        c_lo, c_hi = (nlo, nhi) if (allow_neutral and C <= NEUTRAL_MAX_C) else (lo, hi)
+        if not (c_lo <= L <= c_hi):
+            offband.append((c, _jn(round(L, 3))))
     if offband:
         ok = False
-    report.append(
-        (
-            "Lightness band",
-            not offband,
-            f"all {len(palette)} inside L {lo}\u2013{hi}"
-            if not offband
-            else f"outside band: {json.dumps(offband, separators=(',', ':'))}",
-        )
+    band_detail = (
+        f"all {len(palette)} inside L {lo}\u2013{hi}"
+        + (f" (neutral L {nlo}\u2013{nhi})" if neutrals else "")
+        if not offband
+        else f"outside band: {json.dumps(offband, separators=(',', ':'))}"
     )
+    report.append(("Lightness band", not offband, band_detail))
 
     # 3. chroma floor
-    lowc = [
-        (c, _jn(round(oklch(c)[1], 3))) for c in palette if oklch(c)[1] < CHROMA_FLOOR
-    ]
-    if lowc:
+    if allow_neutral and len(neutrals) > 1:
         ok = False
-    report.append(
-        (
-            "Chroma floor",
-            not lowc,
-            f"all {len(palette)} >= {CHROMA_FLOOR}"
-            if not lowc
-            else f"below floor (reads gray): {json.dumps(lowc, separators=(',', ':'))}",
+        chroma_state = False
+        chroma_detail = (
+            f"at most one neutral reference slot (C <= {NEUTRAL_MAX_C}) is allowed; "
+            f"found {len(neutrals)}: {json.dumps([(c, _jn(round(oklch(c)[1], 3))) for c in neutrals], separators=(',', ':'))}"
         )
-    )
+    else:
+        lowc = [
+            (c, _jn(round(oklch(c)[1], 3)))
+            for c in palette
+            if oklch(c)[1] < CHROMA_FLOOR
+            and not (allow_neutral and oklch(c)[1] <= NEUTRAL_MAX_C)
+        ]
+        if lowc:
+            ok = False
+        chroma_state = not lowc
+        chroma_detail = (
+            (
+                f"all chromatic >= {CHROMA_FLOOR} (1 neutral exempt)"
+                if neutrals
+                else f"all {len(palette)} >= {CHROMA_FLOOR}"
+            )
+            if not lowc
+            else f"below floor (reads gray): {json.dumps(lowc, separators=(',', ':'))}"
+        )
+    report.append(("Chroma floor", chroma_state, chroma_detail))
 
     # 4. CVD separation. Which pairs can sit side by side depends on the chart:
     #    adjacent only for ordered stacks/bars (assignment never skips a slot); ALL pairs
@@ -461,6 +479,12 @@ def main():
         help="ordered categories (funnel, tiers, buckets) \u2014 validate as a "
         "one-hue ramp instead of the categorical checks.",
     )
+    ap.add_argument(
+        "--allow-neutral",
+        action="store_true",
+        help="allow at most one muted neutral reference slot (OKLCH C <= 0.04) "
+        "alongside categorical hues.",
+    )
     measures = ap.add_mutually_exclusive_group()
     measures.add_argument(
         "--contrast",
@@ -476,7 +500,13 @@ def main():
     )
     a = ap.parse_args()
     if a.contrast or a.apca:
-        if a.palette or a.ordinal or a.surface or a.pairs != "adjacent":
+        if (
+            a.palette
+            or a.ordinal
+            or a.allow_neutral
+            or a.surface
+            or a.pairs != "adjacent"
+        ):
             ap.error("text-contrast checks take only TEXT and BACKGROUND colors")
         text, background = map(strip_ws, a.contrast or a.apca)
         if not all(is_hex_color(c) for c in (text, background)):
@@ -494,6 +524,8 @@ def main():
                 f"large text (3:1) {'PASS' if ratio >= 3.0 else 'FAIL'}"
             )
         return 0
+    if a.ordinal and a.allow_neutral:
+        ap.error("--allow-neutral cannot be combined with --ordinal")
     palette = split_colors(a.palette)
     if not palette:
         ap.error(
@@ -510,7 +542,7 @@ def main():
     report, ok = (
         validate_ordinal(palette, a.mode, surface)
         if a.ordinal
-        else validate(palette, a.mode, surface, a.pairs)
+        else validate(palette, a.mode, surface, a.pairs, allow_neutral=a.allow_neutral)
     )
     glyph = {
         True: "PASS",

@@ -12,12 +12,14 @@ HAL Light runs inside your existing agent environment using three skills (`analy
 
 Instead of locking the agent into rigid code contracts, the skills set rules for how the agent conducts and documents its work:
 
-* **Challenge the comparison first.** Before computing headline numbers, the agent has to define the estimand, population, and baseline. It looks for the strongest alternative framing and tests it. If a comparison is confounded, it is instructed to normalize rates, align time periods, or compare equivalent cohorts rather than reporting raw differences.
-* **Try to break the recommendation.** Before recommending an action, the agent runs the check most likely to reverse its conclusion. If key data is missing, the recommendation is marked conditional in the summary. For driver analyses, it has to check obvious cuts and material unexplained gaps before writing them off as open questions.
-* **Keep every number reproducible.** Every reported figure must come from a saved query or script executed during the run (external context is cited and labeled separately). Headline numbers are recomputed independently, decompositions must reconcile to totals, and failed queries are logged as gaps rather than treated as zero.
+* **Challenge the comparison first.** Before computing headline numbers, the agent has to define the estimand, population, baseline, and which parts of the decision the data can actually settle. It names the rival explanation that would reverse the call and tests it. If a comparison is confounded, it is instructed to normalize rates, align time periods, or compare equivalent cohorts rather than reporting raw differences.
+* **Make the call, honestly.** Most decisions are made without good data. The brief still makes the call: data carries what it can settle, and labelled judgment (the cost of each wrong call, reversibility, where the decision turns) carries the rest, with the trigger that would reverse it and the next step that buys the missing evidence.
+* **Claim no more than the check supports.** Differences are sized against normal variation, a null is "not detected at this resolution" rather than "no effect", and precision follows the support.
+* **Try to break the recommendation.** Before recommending, selecting, or explaining a cause, the agent runs the check most likely to reverse its conclusion. If key data is missing, the recommendation is marked conditional in the summary. For driver analyses, it has to check obvious cuts and material unexplained gaps before writing them off as open questions.
+* **Keep every number reproducible.** Every reported figure must come from a saved query or script executed during the run (external context is cited and labeled separately). Headline numbers are recomputed by a path that could disagree, decompositions must reconcile to totals, and failed queries are logged as gaps rather than treated as zero.
 * **Leave an audit trail.** A finished analysis has to be reviewable without reading the chat history. The agent logs its decisions as it goes, records filters and limitations, and saves all working scripts.
 
-The `analyse` skill consults short [analytical references](.claude/skills/analyse/references/) when relevant: comparison baselines, event dates and conversion maturity, causal attribution, and decomposition interpretation. As evidence changes the investigation, the agent can revise its framing and consult newly relevant guidance while preserving the user's intended question. These references help identify misleading comparisons and explanations; method selection remains open.
+The `analyse` skill consults short [analytical references](.claude/skills/analyse/references/) when the question or data calls for them: decisions under thin evidence, comparisons, event dates and cohorts, causal attribution, decomposition, ranking and selection, prediction and validation, data handling, independent review and revisions, and packaging. As evidence changes the investigation, the agent can revise its framing and consult newly relevant guidance while preserving the user's intended question. These references help identify misleading comparisons and explanations; method selection remains open.
 
 Note that these are prompt-level instructions, not hard programmatic guardrails. The HTML linter catches broken formatting and missing elements, but you still need to review the agent's methodology and SQL.
 
@@ -26,23 +28,17 @@ Note that these are prompt-level instructions, not hard programmatic guardrails.
 Simple one-number questions can stay in chat. For deeper work, HAL Light writes everything to a dedicated folder per run (`workspaces/<date>-<question>/`, git-ignored by default):
 
 ```text
-brief.html       Self-contained report (findings, SVG charts, tables, caveats)
+brief.html       Self-contained report (findings, SVG charts, tables, watch-items)
 prompt.md        Your original question and follow-up requests
+map.md           Settled problem map (framing, data checks, rival verdicts, takeaways)
 methodology.md   Population definitions, filters, methods, and limitations
-run_log.md       Step-by-step decisions and validation checks from the run
-scratch/         Saved SQL, Python scripts, intermediate data, and chart specs
+run_log.md       Chronological step log with pointers to every saved script
+scratch/         Saved SQL, Python scripts, intermediate outputs, review notes, and chart specs
 ```
 
-`brief.html` puts the conclusion up front, followed by supporting evidence, charts, and data tables (every charted value is also rendered in a table). Because it's a single HTML file with inline SVG, you can share it directly without hosting anything. Ask follow-up questions in the same session and the agent will update `brief.html` and append to the logs.
+`brief.html` puts the conclusion up front, followed by supporting evidence, charts (each backed by a collapsed `<details>` data table), and tables where exact figures are the point. Because it's a single HTML file with inline SVG and no JavaScript, you can share it directly without hosting anything. Ask follow-up questions in the same session and the agent updates `map.md` and `brief.html` in place and appends to the logs.
 
 If you need to present the findings live, the optional **live-prep** skill generates private speaker notes from the finished analysis. It flags likely pushback, key assumptions, and next steps, separating what is directly backed by the data from what requires deeper methodological caveats.
-
-## Examples
-
-* **[Telecom churn and retention targeting](examples/iranian-telecom-churn-local/workspace/brief.md)** · [question](examples/iranian-telecom-churn-local/question/BRIEF.md) · [full workspace](examples/iranian-telecom-churn-local/workspace/).
-* **[Seoul bike-sharing demand and fleet planning](examples/seoul-bike-sharing-demand/workspace/brief.md)** · [question](examples/seoul-bike-sharing-demand/question/BRIEF.md) · [full workspace](examples/seoul-bike-sharing-demand/workspace/).
-
-The Markdown editions include the full report text, charts, and tables and render directly on GitHub. For the original report layout, download a `brief.html` file and open it in your browser. These Markdown copies are provided for the examples; the analysis skill's standard deliverable remains `brief.html`.
 
 ## Why "Light"?
 
@@ -80,11 +76,10 @@ In Codex, you can also invoke `$analyse`, `$dataviz`, or `$live-prep` directly.
 | `.agents/skills/` | Symlinks for Codex skill discovery |
 | `design/` | [How HAL became Light](design/architecture.md) (architecture and trade-offs) |
 | `tests/` | Offline behavior and security regression tests |
-| `examples/` | Example questions, datasets, and committed analysis workspaces |
 
 `CLAUDE.md` routes analysis requests; `AGENTS.md` points to it; `pyproject.toml` and `uv.lock` define the environment. Generated output and personal Claude settings are git-ignored. See [CHANGELOG.md](CHANGELOG.md) for release notes and [NOTICE](NOTICE) for attributions.
 
-Root `workspaces/` stays git-ignored; analysis workspaces under `examples/` are committed.
+Root `workspaces/` stays git-ignored.
 
 ## License
 

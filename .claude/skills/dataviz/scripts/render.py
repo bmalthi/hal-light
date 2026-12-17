@@ -50,7 +50,7 @@ from pathlib import Path
 SURFACE = {"light": "#fcfcfb", "dark": "#1a1a19"}
 TEXT_PRIMARY = {"light": "#0b0b0b", "dark": "#f0efec"}
 TEXT_SECONDARY = {"light": "#52514e", "dark": "#c3c2b7"}
-MUTED = "#898781"  # axis/tick ink — same both modes
+MUTED = {"light": "#72706b", "dark": "#898781"}  # axis/tick ink, 4.5:1 on its surface
 GRID = {"light": "#e1e0d9", "dark": "#2c2c2a"}
 BASELINE = {
     "light": "#c3c2b7",
@@ -110,7 +110,13 @@ def fmt_value(v, value_format, unit=""):
     return esc(f"{s}{unit}")
 
 
-def _domain(values, explicit=None, include_zero=False, pad_frac=0.08):
+def _domain(values, explicit=None, include_zero=False, pad_frac=0.08, zero_floor=True):
+    """Value-axis extent: the data range padded by pad_frac at each end.
+
+    With include_zero, an end that sits exactly on zero is the bar baseline and is
+    not padded (zero_floor), so non-negative bars never get an axis that runs below
+    zero. Pass zero_floor=False when marks or labels need room past the baseline.
+    """
     if explicit:
         return explicit[0], explicit[1]
     lo, hi = min(values), max(values)
@@ -119,8 +125,184 @@ def _domain(values, explicit=None, include_zero=False, pad_frac=0.08):
     span = hi - lo
     if span == 0:
         span = abs(hi) or 1
+        if include_zero:  # every value is zero: give the axis a unit of height
+            hi = span
     pad = span * pad_frac
-    return lo - pad, hi + pad
+    snap = include_zero and zero_floor
+    if not (snap and lo == 0):
+        lo -= pad
+    if not (snap and hi == 0):
+        hi += pad
+    return lo, hi
+
+
+def _nice_step(raw):
+    """Nearest 1-2-5 x 10^k step to raw (raw > 0)."""
+    base = 10.0 ** math.floor(math.log10(raw))
+    err = raw / base
+    if err >= math.sqrt(50):
+        return 10 * base
+    if err >= math.sqrt(10):
+        return 5 * base
+    if err >= math.sqrt(2):
+        return 2 * base
+    return base
+
+
+def _next_nice_step(step):
+    """The next larger step in the 1-2-5 sequence."""
+    base = 10.0 ** math.floor(math.log10(step) + 1e-9)
+    lead = round(step / base)
+    return {1: 2 * base, 2: 5 * base, 5: 10 * base}.get(lead, 10 * base)
+
+
+def _clean(v):
+    """Drop binary float noise (3 * 0.1 -> 0.3) so tick labels format cleanly."""
+    return float(f"{v:.12g}")
+
+
+def _ticks_in(lo, hi, step):
+    eps = step * 1e-9
+    first = math.ceil((lo - eps) / step)
+    last = math.floor((hi + eps) / step)
+    return [_clean(k * step) for k in range(first, last + 1)]
+
+
+def _nice_ticks(lo, hi, target=4, label=None):
+    """Round tick values inside [lo, hi], about target intervals apart.
+
+    Ticks are multiples of a 1-2-5 step, so gridlines read 0/50/100/150 rather than
+    the domain cut into equal parts. `label` formats a tick for display; when two
+    ticks would print the same text (a step finer than the value format shows), the
+    step is widened until every label is distinct.
+    """
+    span = hi - lo
+    if not (math.isfinite(span) and span > 0):
+        return [lo]
+    step = _nice_step(span / max(int(target), 1))
+    fallback = None
+    for _ in range(12):
+        ticks = _ticks_in(lo, hi, step)
+        if len(ticks) < 2:
+            break
+        if label is None or len({label(t) for t in ticks}) == len(ticks):
+            return ticks
+        fallback = fallback or ticks
+        step = _next_nice_step(step)
+    return fallback or _ticks_in(lo, hi, _nice_step(span / 2)) or [lo, hi]
+
+
+_PRECISION_RE = re.compile(r"(\{:[^}]*?\.)(\d+)([f%])\}")
+
+
+def _effective_tick_format(vf, ticks, unit=""):
+    """Tick-label format: vf with more decimals when distinct ticks would print
+    alike, and with none when every tick is whole (0%, 2%, not 0.0%, 2.0%).
+    Value labels keep vf as given."""
+    m = _PRECISION_RE.search(vf)
+    if m and int(m.group(2)) > 0:
+        field = vf[m.start() : m.end()]
+        zeros = "." + "0" * int(m.group(2)) + ("%" if m.group(3) == "%" else "")
+        shown = [field.format(t) for t in ticks]
+        # distinct labels that all end in zeros are whole values, not rounded ones
+        if len(set(shown)) == len(ticks) and all(s.endswith(zeros) for s in shown):
+            return vf[: m.start(2)] + "0" + vf[m.end(2) :]
+    if (
+        len(ticks) >= 2
+        and len(set(ticks)) == len(ticks)
+        and len({fmt_value(t, vf, unit) for t in ticks}) < len(ticks)
+    ):
+        m = re.fullmatch(r"(\{:(?:[^}]*?\.)?)(\d+)([f%])\}", vf)
+        if m:
+            for p in range(int(m.group(2)) + 1, 7):
+                cand = f"{m.group(1)}{p}{m.group(3)}}}"
+                if len({fmt_value(t, cand, unit) for t in ticks}) == len(ticks):
+                    return cand
+    return vf
+
+
+def _decollide_y(targets, lo_y, hi_y, min_gap=13.0):
+    """Separate vertical label targets within [lo_y, hi_y] by at least min_gap."""
+    if len(targets) <= 1:
+        return list(targets)
+    order = sorted(range(len(targets)), key=lambda i: (targets[i], i))
+    ys = [float(targets[i]) for i in order]
+    for k in range(1, len(ys)):
+        if ys[k] < ys[k - 1] + min_gap:
+            ys[k] = ys[k - 1] + min_gap
+    if ys[-1] > hi_y:
+        ys[-1] = hi_y
+        for k in range(len(ys) - 2, -1, -1):
+            if ys[k] > ys[k + 1] - min_gap:
+                ys[k] = ys[k + 1] - min_gap
+    if ys[0] < lo_y:
+        ys[0] = lo_y
+        for k in range(1, len(ys)):
+            if ys[k] < ys[k - 1] + min_gap:
+                ys[k] = ys[k - 1] + min_gap
+    out = [0.0] * len(targets)
+    for idx, y in zip(order, ys):
+        out[idx] = y
+    return out
+
+
+def _layout_legend(items, pad_l, max_x):
+    """Wrap (name, color) legend items into rows fitting within [pad_l, max_x]."""
+    rows = []
+    row = []
+    lx = pad_l
+    for name, color in items:
+        item_w = 20 + 6.2 * len(name) + 14
+        if lx + item_w > max_x and lx > pad_l:
+            rows.append(row)
+            row = []
+            lx = pad_l
+        row.append((lx, name, color))
+        lx += item_w
+    if row:
+        rows.append(row)
+    return rows
+
+
+def _render_legend(legend_rows, base_ly):
+    """Emit SVG elements for wrapped legend rows."""
+    out = []
+    for r, row in enumerate(legend_rows):
+        ly = base_ly - 16 * (len(legend_rows) - 1 - r)
+        for lx, name, color in row:
+            out.append(
+                f'<rect x="{lx}" y="{ly - 9}" width="10" height="10" rx="2" fill="{color}"/>'
+            )
+            out.append(
+                f'<text x="{lx + 14}" y="{ly}" fill="var(--ink-secondary)" font-size="10.5">{esc(name)}</text>'
+            )
+    return out
+
+
+def _aligned_axis(values, grid_fracs, pad_frac=0.08, label=None):
+    """Second (right) axis whose round ticks land on the first axis's gridlines.
+
+    grid_fracs are the gridline positions as fractions of plot height (0 = bottom),
+    evenly spaced. Returns (lo, hi, ticks) with ticks[i] at grid_fracs[i], or None
+    when there are too few gridlines to align to.
+    """
+    if len(grid_fracs) < 2:
+        return None
+    f0 = grid_fracs[0]
+    df = grid_fracs[1] - grid_fracs[0]
+    if df <= 0:
+        return None
+    dlo, dhi = _domain(values, pad_frac=pad_frac)
+    below, above = f0 / df, (1 - f0) / df  # steps from the first gridline to each edge
+    step = _nice_step((dhi - dlo) * df)
+    for _ in range(24):
+        first = math.floor((dlo + below * step) / step + 1e-9) * step
+        if first + above * step >= dhi - step * 1e-9:
+            ticks = [_clean(first + i * step) for i in range(len(grid_fracs))]
+            if label is None or len({label(t) for t in ticks}) == len(ticks):
+                return first - below * step, first + above * step, ticks
+        step = _next_nice_step(step)
+    return None
 
 
 class _Palette:
@@ -174,7 +356,7 @@ class _Palette:
                 f"<style>\n"
                 f"  .{class_name} {{\n"
                 f"    --surface: {SURFACE[single_mode]}; --ink-primary: {TEXT_PRIMARY[single_mode]};\n"
-                f"    --ink-secondary: {TEXT_SECONDARY[single_mode]}; --ink-muted: {MUTED};\n"
+                f"    --ink-secondary: {TEXT_SECONDARY[single_mode]}; --ink-muted: {MUTED[single_mode]};\n"
                 f"    --grid: {GRID[single_mode]}; --baseline: {BASELINE[single_mode]};\n"
                 f"{extra}\n"
                 f"  }}\n"
@@ -185,14 +367,14 @@ class _Palette:
             f"<style>\n"
             f"  .{class_name} {{\n"
             f"    --surface: {SURFACE['light']}; --ink-primary: {TEXT_PRIMARY['light']};\n"
-            f"    --ink-secondary: {TEXT_SECONDARY['light']}; --ink-muted: {MUTED};\n"
+            f"    --ink-secondary: {TEXT_SECONDARY['light']}; --ink-muted: {MUTED['light']};\n"
             f"    --grid: {GRID['light']}; --baseline: {BASELINE['light']};\n"
             f"{light_extra}\n"
             f"  }}\n"
             f"  @media (prefers-color-scheme: dark) {{\n"
             f"    .{class_name} {{\n"
             f"      --surface: {SURFACE['dark']}; --ink-primary: {TEXT_PRIMARY['dark']};\n"
-            f"      --ink-secondary: {TEXT_SECONDARY['dark']};\n"
+            f"      --ink-secondary: {TEXT_SECONDARY['dark']}; --ink-muted: {MUTED['dark']};\n"
             f"      --grid: {GRID['dark']}; --baseline: {BASELINE['dark']};\n"
             f"{dark_extra}\n"
             f"    }}\n"
@@ -222,6 +404,37 @@ def _title_block(pad_l, title, subtitle):
             f'<text x="{pad_l}" y="37" fill="var(--ink-secondary)" font-size="12">{esc(subtitle)}</text>'
         )
     return "".join(out)
+
+
+_AXIS_TITLE_PAD = 16
+
+
+def _axis_title(text, x, y, rotate=0):
+    """An axis title, drawn when the spec sets `x_title`, `y_title`, or (combo right
+    axis) `y2_title`. Title each numeric axis with its measure and unit. Title a
+    category or date axis only when its labels leave open what they are."""
+    if not text:
+        return ""
+    turn = f' transform="rotate({rotate} {x:.1f} {y:.1f})"' if rotate else ""
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}"{turn} fill="var(--ink-secondary)" '
+        f'font-size="10.5" text-anchor="middle">{esc(text)}</text>'
+    )
+
+
+def _x_tick_idxs(labels, slot, always_upto):
+    """Which x labels to print. Short axes print all of them. Longer ones print
+    all that fit their slot, otherwise every k-th so printed steps are even. The
+    last point is always printed; the first is too when a nearby stride allows."""
+    n = len(labels)
+    if n <= always_upto:
+        return range(n)
+    need = max(len(str(label)) for label in labels) * _LABEL_PX + 8
+    least = max(1, math.ceil(need / slot)) if slot > 0 else n
+    for stride in range(least, min(2 * least, n)):
+        if (n - 1) % stride == 0:
+            return range(0, n, stride)
+    return range((n - 1) % least, n, least)
 
 
 def _rounded_bar_path(x, y_top, w, h, round_end, r=4):
@@ -268,7 +481,6 @@ def _render_line(spec):
     pal = _Palette()
     cid = f"viz-{_slug(spec['id'])}"
     W = spec.get("width", 680)
-    H = spec.get("height", 330)
     x_labels = spec["x"]
     n = len(x_labels)
     series = spec["series"]
@@ -281,8 +493,27 @@ def _render_line(spec):
         else [s["name"] for s in series if s.get("label", "end") == "end"]
     )
     default_pad_r = max([108] + [24 + len(nm) * 6.2 for nm in end_labeled])
-    PAD_L, PAD_R, PAD_T = 52, spec.get("pad_r", default_pad_r), 46
-    PAD_B = 40 + (20 if many_series else 0)
+    x_title, y_title = spec.get("x_title"), spec.get("y_title")
+    x_title_h = _AXIS_TITLE_PAD if x_title else 0
+    TITLE_L = 52
+    PAD_L = TITLE_L + (_AXIS_TITLE_PAD if y_title else 0)
+    PAD_R, PAD_T = spec.get("pad_r", default_pad_r), 46
+    resolved = [
+        pal.color(s.get("color") or DEFAULT_SLOT_ORDER[si % len(DEFAULT_SLOT_ORDER)])
+        for si, s in enumerate(series)
+    ]
+    legend_rows = (
+        _layout_legend(
+            [(s["name"], resolved[si]) for si, s in enumerate(series)],
+            PAD_L,
+            W - PAD_R,
+        )
+        if many_series
+        else []
+    )
+    extra_h = 16 * (len(legend_rows) - 1) if legend_rows else 0
+    PAD_B = 40 + (20 if many_series else 0) + extra_h + x_title_h
+    H = spec.get("height", 330 + extra_h + x_title_h)
     unit = spec.get("unit", "")
     vf = spec.get("value_format", "{:.1f}")
     y_ticks = spec.get("y_ticks", 4)
@@ -300,25 +531,23 @@ def _render_line(spec):
         return PAD_T + plot_h * (1 - (v - lo) / (hi - lo))
 
     body = []
-    for t in range(y_ticks + 1):
-        val = lo + (hi - lo) * t / y_ticks
+    ticks = _nice_ticks(lo, hi, y_ticks, lambda v: fmt_value(v, vf, unit))
+    tick_vf = _effective_tick_format(vf, ticks, unit)
+    for val in ticks:
         y = Y(val)
         body.append(
             f'<line x1="{PAD_L}" y1="{y:.1f}" x2="{PAD_L + plot_w}" y2="{y:.1f}" stroke="var(--grid)" stroke-width="1"/>'
         )
         body.append(
-            f'<text x="{PAD_L - 8}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10.5" text-anchor="end">{fmt_value(val, vf, unit)}</text>'
+            f'<text x="{PAD_L - 8}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10.5" text-anchor="end">{fmt_value(val, tick_vf, unit)}</text>'
         )
 
-    tick_idxs = (
-        range(n)
-        if n <= 8
-        else sorted(set([0, n - 1] + [round(n * f) for f in (0.25, 0.5, 0.75)]))
-    )
-    for i in tick_idxs:
+    for i in _x_tick_idxs(x_labels, plot_w / max(n - 1, 1), 8):
         body.append(
             f'<text x="{X(i):.1f}" y="{H - PAD_B + 18:.1f}" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">{esc(x_labels[i])}</text>'
         )
+    body.append(_axis_title(x_title, PAD_L + plot_w / 2, H - PAD_B + 34))
+    body.append(_axis_title(y_title, TITLE_L - 38, PAD_T + plot_h / 2, -90))
 
     for a in annotations:
         kind = a["kind"]
@@ -346,19 +575,22 @@ def _render_line(spec):
                 f'<line x1="{PAD_L}" y1="{y:.1f}" x2="{PAD_L + plot_w}" y2="{y:.1f}" stroke="var(--baseline)" stroke-width="1" stroke-dasharray="3,3"/>'
             )
             if a.get("label"):
+                if any(abs(Y(s["values"][-1]) - y) < 18 for s in series) and all(
+                    abs(Y(s["values"][0]) - y) >= 18 for s in series
+                ):
+                    hx, anchor = PAD_L + 4, "start"
+                else:
+                    hx, anchor = PAD_L + plot_w, "end"
+                ly = y + 12 if y - 6 < PAD_T + 8 else y - 6
                 body.append(
-                    f'<text x="{PAD_L + plot_w:.1f}" y="{y - 6:.1f}" fill="var(--ink-secondary)" font-size="10.5" text-anchor="end">{esc(a["label"])}</text>'
+                    f'<text x="{hx:.1f}" y="{ly:.1f}" fill="var(--ink-secondary)" font-size="10.5" text-anchor="{anchor}">{esc(a["label"])}</text>'
                 )
         elif kind != "point":
             raise ValueError(
                 f"unknown annotation kind {kind!r} — use band/vline/hline/point"
             )
 
-    resolved = []
-    for si, s in enumerate(series):
-        color_key = s.get("color") or DEFAULT_SLOT_ORDER[si % len(DEFAULT_SLOT_ORDER)]
-        resolved.append(pal.color(color_key))
-
+    end_labels = []
     for si, s in enumerate(series):
         color = resolved[si]
         vals = s["values"]
@@ -400,9 +632,7 @@ def _render_line(spec):
         dy = s.get("dy", 0)
         if label_mode == "end" and not many_series:
             lx, ly = pts_all[-1]
-            body.append(
-                f'<text x="{lx + 8:.1f}" y="{ly + 3.5 + dy:.1f}" fill="var(--ink-secondary)" font-size="11" font-weight="600">{esc(s["name"])}</text>'
-            )
+            end_labels.append((si, s["name"], lx, ly + 3.5 + dy))
         elif label_mode == "points":
             for i, (x, y) in enumerate(pts_all):
                 body.append(
@@ -411,6 +641,13 @@ def _render_line(spec):
         elif label_mode not in ("end", "none"):
             raise ValueError(
                 f"series {s.get('name')!r} has unknown label mode {label_mode!r} — use end/points/none"
+            )
+
+    if end_labels:
+        ys = _decollide_y([item[3] for item in end_labels], PAD_T - 2, H - 6, 13.0)
+        for (_, name, lx, _), ly in zip(end_labels, ys):
+            body.append(
+                f'<text x="{lx + 8:.1f}" y="{ly:.1f}" fill="var(--ink-secondary)" font-size="11" font-weight="600">{esc(name)}</text>'
             )
 
     for a in annotations:
@@ -425,17 +662,9 @@ def _render_line(spec):
             )
 
     if many_series:
-        lx, ly = PAD_L, H - 6
-        for s, color in zip(series, resolved):
-            body.append(
-                f'<rect x="{lx}" y="{ly - 9}" width="10" height="10" rx="2" fill="{color}"/>'
-            )
-            body.append(
-                f'<text x="{lx + 14}" y="{ly}" fill="var(--ink-secondary)" font-size="10.5">{esc(s["name"])}</text>'
-            )
-            lx += 20 + 6.2 * len(s["name"]) + 14
+        body.extend(_render_legend(legend_rows, H - 6))
 
-    title_block = _title_block(PAD_L, spec["title"], spec.get("subtitle"))
+    title_block = _title_block(TITLE_L, spec["title"], spec.get("subtitle"))
     return _svg_wrap(
         cid,
         W,
@@ -463,9 +692,27 @@ def _render_bar(spec):
     value_labels = spec.get("value_labels", True)
     legend = n_ser > 1
     W = spec.get("width", 640)
-    PAD_L, PAD_R, PAD_T = 48, 20, 46
-    PAD_B = 40 + (24 if legend else 0)
-    H = spec.get("height", 300 + (24 if legend else 0))
+    x_title, y_title = spec.get("x_title"), spec.get("y_title")
+    x_title_h = _AXIS_TITLE_PAD if x_title else 0
+    TITLE_L = 48
+    PAD_L = TITLE_L + (_AXIS_TITLE_PAD if y_title else 0)
+    PAD_R, PAD_T = 20, 46
+    resolved = [
+        pal.color(s.get("color") or DEFAULT_SLOT_ORDER[i % len(DEFAULT_SLOT_ORDER)])
+        for i, s in enumerate(series)
+    ]
+    legend_rows = (
+        _layout_legend(
+            [(s["name"], resolved[i]) for i, s in enumerate(series)],
+            PAD_L,
+            W - PAD_R,
+        )
+        if legend
+        else []
+    )
+    extra_h = 16 * (len(legend_rows) - 1) if legend_rows else 0
+    PAD_B = 40 + (24 if legend else 0) + extra_h + x_title_h
+    H = spec.get("height", 300 + (24 if legend else 0) + extra_h + x_title_h)
     plot_w = W - PAD_L - PAD_R
     plot_h = H - PAD_T - PAD_B
 
@@ -489,14 +736,15 @@ def _render_bar(spec):
 
     zero_y = Y(0)
     body = []
-    for t in range(5):
-        val = lo + (hi - lo) * t / 4
+    ticks = _nice_ticks(lo, hi, 4, lambda v: fmt_value(v, vf, unit))
+    tick_vf = _effective_tick_format(vf, ticks, unit)
+    for val in ticks:
         y = Y(val)
         body.append(
             f'<line x1="{PAD_L}" y1="{y:.1f}" x2="{PAD_L + plot_w}" y2="{y:.1f}" stroke="var(--grid)" stroke-width="1"/>'
         )
         body.append(
-            f'<text x="{PAD_L - 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="end">{fmt_value(val, vf, unit)}</text>'
+            f'<text x="{PAD_L - 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="end">{fmt_value(val, tick_vf, unit)}</text>'
         )
     body.append(
         f'<line x1="{PAD_L}" y1="{zero_y:.1f}" x2="{PAD_L + plot_w}" y2="{zero_y:.1f}" stroke="var(--baseline)" stroke-width="1.5"/>'
@@ -509,15 +757,12 @@ def _render_bar(spec):
             f'<line x1="{PAD_L}" y1="{ry:.1f}" x2="{PAD_L + plot_w}" y2="{ry:.1f}" stroke="var(--baseline)" stroke-width="1" stroke-dasharray="3,3"/>'
         )
         if ref.get("label"):
+            ly = ry + 12 if ry - 6 < PAD_T + 8 else ry - 6
             body.append(
-                f'<text x="{PAD_L + plot_w:.1f}" y="{ry - 6:.1f}" fill="var(--ink-secondary)" font-size="10.5" text-anchor="end">{esc(ref["label"])}</text>'
+                f'<text x="{PAD_L + plot_w:.1f}" y="{ly:.1f}" fill="var(--ink-secondary)" font-size="10.5" text-anchor="end">{esc(ref["label"])}</text>'
             )
 
     group_w = plot_w / n_cat
-    resolved = [
-        pal.color(s.get("color") or DEFAULT_SLOT_ORDER[i % len(DEFAULT_SLOT_ORDER)])
-        for i, s in enumerate(series)
-    ]
 
     if stacking == "grouped":
         bw = min(24, (group_w * 0.8) / n_ser)
@@ -571,18 +816,12 @@ def _render_bar(spec):
                 f'<text x="{cx:.1f}" y="{PAD_T + plot_h + 16:.1f}" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">{esc(cat)}</text>'
             )
 
+    body.append(_axis_title(x_title, PAD_L + plot_w / 2, PAD_T + plot_h + 32))
+    body.append(_axis_title(y_title, TITLE_L - 34, PAD_T + plot_h / 2, -90))
     if legend:
-        lx, ly = PAD_L, H - 10
-        for s, color in zip(series, resolved):
-            body.append(
-                f'<rect x="{lx}" y="{ly - 9}" width="10" height="10" rx="2" fill="{color}"/>'
-            )
-            body.append(
-                f'<text x="{lx + 14}" y="{ly}" fill="var(--ink-secondary)" font-size="10.5">{esc(s["name"])}</text>'
-            )
-            lx += 20 + 6.2 * len(s["name"]) + 14
+        body.extend(_render_legend(legend_rows, H - 10))
 
-    title_block = _title_block(PAD_L, spec["title"], spec.get("subtitle"))
+    title_block = _title_block(TITLE_L, spec["title"], spec.get("subtitle"))
     return _svg_wrap(
         cid,
         W,
@@ -710,11 +949,25 @@ def _render_waterfall(spec):
     n = len(bars)
     W = spec.get("width", max(680, 90 * n))
     H = spec.get("height", 360)
-    PAD_L, PAD_R, PAD_T, PAD_B = 48, 20, 46, 46
+    y_title = spec.get("y_title")
+    TITLE_L = 48
+    PAD_L = TITLE_L + (_AXIS_TITLE_PAD if y_title else 0)
+    PAD_R, PAD_T, PAD_B = 20, 46, 46
     plot_w = W - PAD_L - PAD_R
     plot_h = H - PAD_T - PAD_B
     all_edges = [b["from"] for b in bars] + [b["to"] for b in bars]
-    lo, hi = _domain(all_edges, include_zero=True)
+    # A falling step prints its label under the bar, so pad below zero when edges
+    # go negative or a falling step comes within 8% of zero; otherwise anchor at 0.
+    max_edge = max(max(all_edges), 1e-9)
+    needs_below_zero = min(all_edges) < 0 or any(
+        min(b["from"], b["to"]) < 0.08 * max_edge for b in bars if b["kind"] == "neg"
+    )
+    lo, hi = _domain(
+        all_edges,
+        spec.get("y_domain"),
+        include_zero=True,
+        zero_floor=not needs_below_zero,
+    )
 
     def Y(v):
         return PAD_T + plot_h * (1 - (v - lo) / (hi - lo))
@@ -724,14 +977,15 @@ def _render_waterfall(spec):
     bw = min(48, group_w * 0.55)
 
     body = []
-    for t in range(5):
-        val = lo + (hi - lo) * t / 4
+    ticks = _nice_ticks(lo, hi, 4, lambda v: fmt_value(v, vf, unit))
+    tick_vf = _effective_tick_format(vf, ticks, unit)
+    for val in ticks:
         y = Y(val)
         body.append(
             f'<line x1="{PAD_L}" y1="{y:.1f}" x2="{PAD_L + plot_w}" y2="{y:.1f}" stroke="var(--grid)" stroke-width="1"/>'
         )
         body.append(
-            f'<text x="{PAD_L - 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="end">{fmt_value(val, vf, unit)}</text>'
+            f'<text x="{PAD_L - 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="end">{fmt_value(val, tick_vf, unit)}</text>'
         )
     body.append(
         f'<line x1="{PAD_L}" y1="{zero_y:.1f}" x2="{PAD_L + plot_w}" y2="{zero_y:.1f}" stroke="var(--baseline)" stroke-width="1.5"/>'
@@ -770,8 +1024,9 @@ def _render_waterfall(spec):
             body.append(
                 f'<line x1="{cx + bw / 2:.1f}" y1="{connector_y:.1f}" x2="{nxt_cx - bw / 2:.1f}" y2="{connector_y:.1f}" stroke="var(--baseline)" stroke-width="1" stroke-dasharray="2,2"/>'
             )
+    body.append(_axis_title(y_title, TITLE_L - 34, PAD_T + plot_h / 2, -90))
 
-    title_block = _title_block(PAD_L, spec["title"], spec.get("subtitle"))
+    title_block = _title_block(TITLE_L, spec["title"], spec.get("subtitle"))
     return _svg_wrap(
         cid,
         W,
@@ -803,8 +1058,25 @@ def _render_combo(spec):
             f"bar_stacking must be 'grouped' or 'stacked', got {bar_stacking!r}"
         )
     W = spec.get("width", 720)
-    H = spec.get("height", 340)
-    PAD_L, PAD_R, PAD_T, PAD_B = 56, 56, 46, 44
+    x_title, y_title, y2_title = (
+        spec.get("x_title"),
+        spec.get("y_title"),
+        spec.get("y2_title"),
+    )
+    x_title_h = _AXIS_TITLE_PAD if x_title else 0
+    TITLE_L = 56
+    PAD_L = TITLE_L + (_AXIS_TITLE_PAD if y_title else 0)
+    PAD_R = 56 + (_AXIS_TITLE_PAD if y2_title else 0)
+    PAD_T = 46
+    bar_colors = [pal.color(s.get("color") or "muted") for s in bar_series]
+    line_color = pal.color(line_series.get("color", "red"))
+    legend_items = [(s["name"], bar_colors[i]) for i, s in enumerate(bar_series)] + [
+        (line_series["name"], line_color)
+    ]
+    legend_rows = _layout_legend(legend_items, PAD_L, W - PAD_R)
+    extra_h = 16 * (len(legend_rows) - 1) if legend_rows else 0
+    PAD_B = 44 + extra_h + x_title_h
+    H = spec.get("height", 340 + extra_h + x_title_h)
     plot_w = W - PAD_L - PAD_R
     plot_h = H - PAD_T - PAD_B
 
@@ -818,34 +1090,52 @@ def _render_combo(spec):
         return PAD_T + plot_h * (1 - (v - bar_lo) / (bar_hi - bar_lo))
 
     zero_y = BY(0)
-    line_lo, line_hi = _domain(line_series["values"], spec.get("line_y_domain"))
-
-    def LY(v):
-        return PAD_T + plot_h * (1 - (v - line_lo) / (line_hi - line_lo))
-
-    def X(i):
-        return PAD_L + (plot_w * i / (n - 1) if n > 1 else 0)
 
     bar_vf = spec.get("bar_value_format", "{:.0f}")
     bar_unit = spec.get("bar_unit", "")
     line_vf = spec.get("line_value_format", "{:.0%}")
     line_unit = spec.get("line_unit", "")
 
+    def line_label(v):
+        return fmt_value(v, line_vf, line_unit)
+
+    bar_ticks = _nice_ticks(bar_lo, bar_hi, 4, lambda v: fmt_value(v, bar_vf, bar_unit))
+    bar_tick_vf = _effective_tick_format(bar_vf, bar_ticks, bar_unit)
+    # The right axis shares the left axis's gridlines: pick its scale so a round
+    # value falls on each one. An explicit line_y_domain is honoured as given and
+    # gets its own round ticks, which then sit between the gridlines.
+    aligned = None
+    if not spec.get("line_y_domain"):
+        fracs = [(t - bar_lo) / (bar_hi - bar_lo) for t in bar_ticks]
+        aligned = _aligned_axis(line_series["values"], fracs, label=line_label)
+    if aligned:
+        line_lo, line_hi, line_ticks = aligned
+    else:
+        line_lo, line_hi = _domain(line_series["values"], spec.get("line_y_domain"))
+        line_ticks = _nice_ticks(line_lo, line_hi, 4, line_label)
+    line_tick_vf = _effective_tick_format(line_vf, line_ticks, line_unit)
+
+    def LY(v):
+        return PAD_T + plot_h * (1 - (v - line_lo) / (line_hi - line_lo))
+
+    def X(i):
+        # Category centre — the same x the bars use, so each line point and each
+        # category label sits on its own bar.
+        return PAD_L + plot_w * (i + 0.5) / n
+
     body = []
-    for t in range(5):
-        val = bar_lo + (bar_hi - bar_lo) * t / 4
+    for val in bar_ticks:
         y = BY(val)
         body.append(
             f'<line x1="{PAD_L}" y1="{y:.1f}" x2="{W - PAD_R}" y2="{y:.1f}" stroke="var(--grid)" stroke-width="1"/>'
         )
         body.append(
-            f'<text x="{PAD_L - 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="end">{fmt_value(val, bar_vf, bar_unit)}</text>'
+            f'<text x="{PAD_L - 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="end">{fmt_value(val, bar_tick_vf, bar_unit)}</text>'
         )
-    for t in range(5):
-        val = line_lo + (line_hi - line_lo) * t / 4
-        y = PAD_T + plot_h * (1 - t / 4)
+    for val in line_ticks:
+        y = LY(val)
         body.append(
-            f'<text x="{W - PAD_R + 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="start">{fmt_value(val, line_vf, line_unit)}</text>'
+            f'<text x="{W - PAD_R + 6}" y="{y + 3.5:.1f}" fill="var(--ink-muted)" font-size="10" text-anchor="start">{fmt_value(val, line_tick_vf, line_unit)}</text>'
         )
     body.append(
         f'<line x1="{PAD_L}" y1="{zero_y:.1f}" x2="{W - PAD_R}" y2="{zero_y:.1f}" stroke="var(--baseline)" stroke-width="1.5"/>'
@@ -853,7 +1143,6 @@ def _render_combo(spec):
 
     group_w = plot_w / n
     bw = min(20, group_w * 0.55)
-    bar_colors = [pal.color(s.get("color") or "muted") for s in bar_series]
     for ci in range(n):
         cx = PAD_L + group_w * (ci + 0.5)
         cum = 0
@@ -880,17 +1169,14 @@ def _render_combo(spec):
             if bar_stacking == "stacked":
                 cum += v
 
-    tick_idxs = (
-        range(n)
-        if n <= 10
-        else sorted(set([0, n - 1] + [round(n * f) for f in (0.25, 0.5, 0.75)]))
-    )
-    for i in tick_idxs:
+    for i in _x_tick_idxs(categories, plot_w / n, 10):
         body.append(
             f'<text x="{X(i):.1f}" y="{PAD_T + plot_h + 16:.1f}" fill="var(--ink-muted)" font-size="9.5" text-anchor="middle">{esc(categories[i])}</text>'
         )
+    body.append(_axis_title(x_title, PAD_L + plot_w / 2, PAD_T + plot_h + 32))
+    body.append(_axis_title(y_title, TITLE_L - 42, PAD_T + plot_h / 2, -90))
+    body.append(_axis_title(y2_title, W - 14, PAD_T + plot_h / 2, 90))
 
-    line_color = pal.color(line_series.get("color", "red"))
     pts = [(X(i), LY(v)) for i, v in enumerate(line_series["values"])]
     path = "M " + " L ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     body.append(
@@ -903,20 +1189,9 @@ def _render_combo(spec):
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{line_color}" stroke="var(--surface)" stroke-width="2"/>'
         )
 
-    legend_items = [(s["name"], bar_colors[i]) for i, s in enumerate(bar_series)] + [
-        (line_series["name"], line_color)
-    ]
-    lx, ly = PAD_L, H - 6
-    for name, color in legend_items:
-        body.append(
-            f'<rect x="{lx}" y="{ly - 9}" width="10" height="10" rx="2" fill="{color}"/>'
-        )
-        body.append(
-            f'<text x="{lx + 14}" y="{ly}" fill="var(--ink-secondary)" font-size="10.5">{esc(name)}</text>'
-        )
-        lx += 20 + 6.2 * len(name) + 14
+    body.extend(_render_legend(legend_rows, H - 6))
 
-    title_block = _title_block(PAD_L, spec["title"], spec.get("subtitle"))
+    title_block = _title_block(TITLE_L, spec["title"], spec.get("subtitle"))
     return _svg_wrap(
         cid,
         W,
@@ -1003,6 +1278,89 @@ def render_chart(spec):
     return _RENDERERS[spec["form"]](spec)
 
 
+# Average glyph advance in px for the system UI font at the sizes used above:
+# measured on rendered charts at about 7.2 (title, 14.5px bold) and 5.8 (subtitle,
+# 12px), then set slightly wide so a near miss warns. No font metrics offline.
+_TITLE_PX, _SUBTITLE_PX, _LABEL_PX = 7.4, 6.0, 5.6
+
+
+def layout_warnings(spec):
+    """Text that probably will not fit: SVG never wraps, it clips or collides.
+
+    Returns a list of messages. Estimates only — the rendered chart is the judge —
+    but they catch the usual cases before anyone has to look: a title or subtitle
+    longer than the chart is wide, hbar row labels wider than the left margin, and
+    category labels wider than their slot.
+    """
+    form = spec["form"]
+    out = []
+    if form == "waterfall":
+        slots = len(spec["steps"]) + 2
+        default_w = max(680, 90 * slots)
+    else:
+        default_w = {"line": 680, "bar": 640, "hbar": 680, "combo": 720}[form]
+    width = spec.get("width", default_w)
+    pad_l = {"line": 52, "bar": 48, "hbar": 16, "waterfall": 48, "combo": 56}[form]
+    for field, per_char in (("title", _TITLE_PX), ("subtitle", _SUBTITLE_PX)):
+        text = str(spec.get(field) or "")
+        need = pad_l + len(text) * per_char
+        if need > width:
+            out.append(
+                f"{field} needs about {need:.0f}px but the chart is {width:g}px wide "
+                "— shorten it or it is cut off at the right edge"
+            )
+    if form == "hbar":
+        margin = spec.get("pad_l", 150)
+        longest = max((len(str(r["label"])) for r in spec["rows"]), default=0)
+        if longest * 6.1 + 12 > margin:
+            out.append(
+                f"longest row label needs about {longest * 6.1 + 12:.0f}px but pad_l "
+                f"is {margin:g} — raise pad_l or shorten the labels"
+            )
+    else:
+        # slot = horizontal room per axis label; every_label = all of them are drawn
+        # (long line and combo axes print only as many as fit, which cannot collide)
+        if form == "line":
+            labels = spec["x"]
+            every_label = len(labels) <= 8
+            slot = (width - 160) / max(len(labels) - 1, 1)
+        elif form == "waterfall":
+            labels = [spec["start_label"], spec["end_label"]]
+            labels += [s["label"] for s in spec["steps"]]
+            every_label = True
+            slot = (width - 68) / slots
+        elif form == "bar":
+            labels = spec["categories"]
+            every_label = True
+            slot = (width - 68) / max(len(labels), 1)
+        else:
+            labels = spec["categories"]
+            every_label = len(labels) <= 10
+            slot = (width - 112) / max(len(labels), 1)
+        longest = max((len(str(label)) for label in labels), default=0)
+        if every_label and longest * _LABEL_PX > slot:
+            out.append(
+                f"longest axis label needs about {longest * _LABEL_PX:.0f}px but each "
+                f"slot is {slot:.0f}px — neighbouring labels will overlap; shorten "
+                "them or widen the chart"
+            )
+    if form == "line":
+        try:
+            xs = [
+                float(str(v).replace(",", "").strip().strip("$€£%")) for v in spec["x"]
+            ]
+        except ValueError:
+            xs = []
+        steps = [b - a for a, b in zip(xs, xs[1:])]
+        if len(steps) >= 2 and max(steps) - min(steps) > 1e-9 * max(map(abs, xs)):
+            out.append(
+                "x values are numbers at uneven steps, but the line form spaces points "
+                "evenly, so slopes are distorted — say so on the chart, or hand-write "
+                "a chart with a true numeric x axis"
+            )
+    return out
+
+
 def _normalize_specs(raw):
     if isinstance(raw, dict) and "form" in raw:
         return [raw]
@@ -1080,6 +1438,8 @@ def main():
         except ValueError as exc:
             print(f"error rendering spec: {exc}", file=sys.stderr)
             return 1
+        for message in layout_warnings(specs[0]):
+            print(f"warning: {message}", file=sys.stderr)
         return 0
 
     out_dir = Path(args.out_dir) if args.out_dir else specs_path.parent
@@ -1121,6 +1481,9 @@ def main():
 
     for cid, path, size in written:
         print(f"wrote {cid} -> {path} ({size} bytes)")
+    for spec in specs:
+        for message in layout_warnings(spec):
+            print(f"warning: chart {spec['id']!r}: {message}", file=sys.stderr)
     return 0
 
 
