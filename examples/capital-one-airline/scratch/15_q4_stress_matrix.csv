@@ -1,0 +1,31 @@
+route,scenario,prof_rt,be_rts,be_yrs
+PHX-SAN,"Upside (0% fare, 75% LF)",31959.0,2817,2.78
+PHX-SAN,"Base (0% fare, 65% LF)",24116.0,3732,3.68
+PHX-SAN,"Mild Compression (-10% fare, 65% LF)",19474.0,4622,4.56
+PHX-SAN,"Low Load Factor (0% fare, 55% LF)",16274.0,5531,5.46
+PHX-SAN,"Moderate Compression (-20% fare, 65% LF)",14831.0,6069,5.99
+PHX-SAN,"Combined Downside (-15% fare, 55% LF)",10381.0,8670,8.56
+HNL-KOA,"Upside (0% fare, 75% LF)",19621.0,4587,3.73
+HNL-KOA,"Base (0% fare, 65% LF)",14560.0,6182,5.03
+HNL-KOA,"Mild Compression (-10% fare, 65% LF)",11726.0,7676,6.25
+HNL-KOA,"Low Load Factor (0% fare, 55% LF)",9500.0,9475,7.71
+HNL-KOA,"Moderate Compression (-20% fare, 65% LF)",8891.0,10123,8.24
+HNL-KOA,"Combined Downside (-15% fare, 55% LF)",5902.0,15250,12.41
+SMF-SNA,"Upside (0% fare, 75% LF)",25656.0,3508,3.93
+SMF-SNA,"Base (0% fare, 65% LF)",18371.0,4900,5.49
+SMF-SNA,"Mild Compression (-10% fare, 65% LF)",14091.0,6388,7.16
+SMF-SNA,"Low Load Factor (0% fare, 55% LF)",11086.0,8119,9.11
+SMF-SNA,"Moderate Compression (-20% fare, 65% LF)",9810.0,9174,10.29
+SMF-SNA,"Combined Downside (-15% fare, 55% LF)",5653.0,15920,17.86
+HNL-OGG,"Upside (0% fare, 75% LF)",16334.0,5511,4.21
+HNL-OGG,"Base (0% fare, 65% LF)",11864.0,7587,5.8
+HNL-OGG,"Mild Compression (-10% fare, 65% LF)",9413.0,9561,7.31
+HNL-OGG,"Low Load Factor (0% fare, 55% LF)",7394.0,12173,9.3
+HNL-OGG,"Moderate Compression (-20% fare, 65% LF)",6963.0,12926,9.88
+HNL-OGG,"Combined Downside (-15% fare, 55% LF)",4284.0,21010,16.05
+MCI-PHX,"Upside (0% fare, 75% LF)",28708.0,3135,5.24
+MCI-PHX,"Base (0% fare, 65% LF)",19428.0,4633,7.74
+MCI-PHX,"Mild Compression (-10% fare, 65% LF)",13851.0,6498,10.86
+MCI-PHX,"Low Load Factor (0% fare, 55% LF)",10148.0,8869,14.82
+MCI-PHX,"Moderate Compression (-20% fare, 65% LF)",8274.0,10878,18.18
+MCI-PHX,"Combined Downside (-15% fare, 55% LF)",3069.0,29324,49.0

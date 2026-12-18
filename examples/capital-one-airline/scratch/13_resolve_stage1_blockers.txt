@@ -1,0 +1,180 @@
+=== 1. MAINLINE TAIL UTILIZATION BY CARRIER & HAUL BAND ===
+           n  med_dist  med_air  med_rt
+carrier                                
+AA       744    1057.0    138.1   141.5
+WN       709     686.5     94.5   226.0
+DL       672    1001.1    131.3   147.5
+UA       545    1149.2    149.3   126.0
+AS       211    1570.2    195.0   131.0
+B6       195    1216.4    157.4   135.5
+NK       125    1040.8    138.1   178.5
+F9        81    1071.5    143.2   165.5
+G4        68     925.1    124.5   154.8
+HA        50    2495.1    314.6    78.5
+
+All tails (n=5032) direct NLS: T=63,495 min (1058.2 hrs), turn=74.2 min/leg
+Mainline  (n=3400) direct NLS: T=52,340 min (872.3 hrs), turn=36.8 min/leg
+
+All-tails NLS evaluated on All tails:
+              n  obs_med  pred_med  err_pct
+haul_band                                  
+<500        908    223.0    227.06     1.82
+500-999    2102    192.5    188.57    -2.04
+1000-1499  1673    141.0    145.44     3.15
+1500-1999   187    120.0    112.61    -6.16
+2000+       162     85.0     85.12     0.14
+
+All-tails NLS evaluated on Mainline tails:
+              n  obs_med  pred_med  err_pct
+haul_band                                  
+<500        102   232.00    219.72    -5.29
+500-999    1276   191.75    187.28    -2.33
+1000-1499  1673   141.00    145.44     3.15
+1500-1999   187   120.00    112.61    -6.16
+2000+       162    85.00     85.12     0.14
+
+Mainline NLS evaluated on Mainline tails:
+              n  obs_med  pred_med  err_pct
+haul_band                                  
+<500        102   232.00    244.52     5.40
+500-999    1276   191.75    198.17     3.35
+1000-1499  1673   141.00    144.73     2.65
+1500-1999   187   120.00    107.05   -10.79
+2000+       162    85.00     78.00    -8.24
+
+=== 2. CLEAN EMPIRICAL TICKET SAMPLING RATE ON PURE POINT-TO-POINT ROUTES ===
+Pure WN:100% or HA:100% routes (>=250 RTs, >=200 pax, n=87):
+count    87.000
+mean      1.492
+std       0.591
+min       0.545
+10%       0.796
+25%       1.000
+50%       1.408
+75%       1.914
+90%       2.221
+max       3.180
+Hawaiian inter-island (HA:100%, pure zero-connecting local islands):
+  route  avg_dist_oneway  rt_equiv_half  tk_rt_equiv_pax  tk_all_to_fl_pct
+HNL-LIH            102.0         1569.0           3124.5              1.52
+LIH-OGG            201.0          309.0            303.5              0.76
+HNL-ITO            216.0         1169.5           2836.0              1.87
+HNL-KOA            163.0         1509.0           1990.0              1.02
+KOA-OGG             84.0          270.0            326.0              0.93
+HNL-OGG            100.0         2397.0           4248.5              1.37
+Top 15 deepest O&D US mainline routes (>=1000 RTs, >=80% mainline):
+  route  rt_equiv_half  tk_rt_equiv_pax  tk_all_to_fl_pct                       carrier_mix
+DTW-MCO         1013.5           4430.0              3.38         DL:54%,NK:35%,F9:9%,WN:1%
+BOS-MCO         1025.0           4404.0              3.31        B6:59%,DL:24%,NK:16%,WN:1%
+EWR-LAX         1057.0           4223.0              3.06                     UA:78%,AS:22%
+MSP-PHX         1124.5           4382.5              3.01        DL:47%,AA:28%,WN:18%,NK:8%
+MCO-PHL         1346.0           5074.5              2.88       AA:44%,F9:20%,WN:18%,NK:18%
+EWR-SFO         1212.0           4204.5              2.67                     UA:81%,AS:19%
+EWR-MCO         1681.0           5835.0              2.66        UA:52%,B6:32%,NK:15%,WN:1%
+JFK-MCO         1171.0           3929.0              2.59              B6:55%,DL:31%,AA:14%
+FLL-LGA         1243.0           4049.0              2.52        B6:35%,DL:35%,NK:28%,WN:2%
+LGA-MIA         1500.0           4862.5              2.50         AA:62%,DL:28%,F9:6%,YX:4%
+MCO-ORD         1313.5           4131.0              2.43        UA:46%,AA:32%,NK:13%,F9:9%
+BOS-LAX         1159.0           3638.0              2.42 AA:33%,B6:29%,UA:16%,DL:14%,AS:8%
+EWR-FLL         1466.0           4602.0              2.42        UA:45%,B6:32%,NK:15%,WN:8%
+LGA-MCO         1010.0           3166.5              2.38   DL:46%,B6:35%,F9:9%,AA:9%,WN:1%
+LAX-ORD         1858.0           5715.0              2.37         UA:43%,AA:43%,NK:9%,AS:5%
+
+=== 3. SYSTEM-WIDE CARRIER FARE CHASM AUDIT (TICKETS.CSV REPORTING_CARRIER) ===
+Bundled P2P (WN/AS/B6/HA) vs Legacy (AA/DL/UA) head-to-head fare gap (>=30 pax each):
+                    n_routes  med_leg_fare  med_p2p_fare  med_gap_pct  q25_gap_pct  q75_gap_pct
+is_fortress_legacy                                                                             
+False                    605         432.9         334.5        -22.2        -31.4        -11.3
+True                      96         511.3         340.4        -32.2        -40.7        -21.8
+
+Empirically measured median bundled-P2P discount on legacy fortress-hub routes (>=70% share, n=96): -32.2%
+
+==================== VIEW 1: DEEP O&D (<=50% AT CONSERVATIVE 2.31% RATE) — RANKED BY POOLED-FARE 1-AC PROFIT (n=15) ====================
+  route      city_a         city_b  avg_dist_oneway  rt_equiv_half  tk_rt_equiv_pax  od_share_nls_151  od_share_nls_231  fare_prim  fare_challenger challenger_fare_src  prof_rt_65  ac_qtr_nls_65  be_yrs_nls_65  prof_rt_chall_65  ac_qtr_chall_nls  be_yrs_chall_nls  otp_rate  cancel_rate                      carrier_mix
+PHX-SAN     Phoenix      San Diego            304.0         1328.0           2060.5              24.1              36.9      357.1            357.1        Observed P2P     24116.0           6.11           3.68           24116.0              6.11              3.68      82.2         2.64                    WN:66%,AA:34%
+ATL-DCA     Atlanta     Washington            547.0         1744.0           2451.0              16.2              24.8      399.2            280.1        Observed P2P     24262.0           4.90           4.59            8786.0              1.78             12.67      82.6         1.80 DL:58%,WN:20%,YX:17%,OH:4%,AA:2%
+HNL-KOA    Honolulu    Kailua/Kona            163.0         1509.0           1990.0              30.3              46.3      218.0            218.0        Observed P2P     14560.0           4.47           5.03           14560.0              4.47              5.03      91.7         0.17                          HA:100%
+SMF-SNA  Sacramento      Santa Ana            404.0          573.0           1569.5              27.9              42.6      329.9            329.3        Observed P2P     18451.0           4.11           5.47           18371.0              4.09              5.49      82.5         0.17                          WN:100%
+ATL-MSP     Atlanta    Minneapolis            907.0         1205.0           1724.5              18.1              27.6      457.7            240.0        Observed P2P     25743.0           4.09           5.51           -2561.0             -0.41               NaN      81.7         0.70              DL:79%,WN:14%,NK:7%
+HNL-OGG    Honolulu        Kahului            100.0         2397.0           4248.5              15.1              23.1      188.5            188.5        Observed P2P     11864.0           3.88           5.80           11864.0              3.88              5.80      91.4         0.08                          HA:100%
+PHX-SNA     Phoenix      Santa Ana            338.0         1010.0           2092.0              23.1              35.3      297.6            252.2        Observed P2P     15370.0           3.78           5.96            9475.0              2.33              9.66      80.6         0.30                    WN:56%,AA:44%
+HNL-ITO    Honolulu           Hilo            216.0         1169.5           2836.0              19.9              30.4      209.3            209.3        Observed P2P     12330.0           3.54           6.36           12330.0              3.54              6.36      91.8         0.04                          HA:100%
+ATL-DTW     Atlanta        Detroit            594.0         1300.5           2046.5              18.4              28.1      355.0            213.5        Observed P2P     18332.0           3.51           6.40             -56.0             -0.01               NaN      83.0         2.03             DL:73%,NK:14%,WN:13%
+ATL-SLC     Atlanta Salt Lake City           1590.0          705.5           1065.0              21.1              32.2      588.6            370.7        Observed P2P     30462.0           3.48           6.46            2146.0              0.25             91.75      83.0         0.14                     DL:94%,F9:6%
+HNL-LIH    Honolulu          Lihue            102.0         1569.0           3124.5              20.7              31.7      175.9            175.9        Observed P2P     10208.0           3.36           6.69           10208.0              3.36              6.69      90.6         0.03                          HA:100%
+ATL-AUS     Atlanta         Austin            813.0          834.5           1128.0              29.8              45.5      387.2            351.1        Observed P2P     18978.0           3.24           6.93           14281.0              2.44              9.22      85.9         1.13                    DL:71%,WN:29%
+IAH-PHL     Houston   Philadelphia           1325.0          520.5            857.5              28.5              43.6      506.2            506.2       Pooled (Comp)     24172.0           3.01           7.47           24172.0              3.01              7.47      84.1         0.29             UA:38%,AA:34%,YV:28%
+MCI-PHX Kansas City        Phoenix           1044.0          506.0           1096.0              26.8              41.0      429.0            429.0        Observed P2P     19428.0           2.91           7.74           19428.0              2.91              7.74      78.7         2.13              WN:65%,AA:34%,YV:1%
+DEN-IAH      Denver        Houston            862.0         1064.5           1948.0              16.8              25.6      387.5            311.7    Implied Hub Disc     17406.0           2.89           7.77            7553.0              1.26             17.92      81.3         1.34         UA:83%,NK:9%,F9:8%,OO:0%
+
+==================== VIEW 2: DEEP O&D (<=50% AT CONSERVATIVE 2.31% RATE) — RANKED BY CHALLENGER-REALIZABLE 1-AC PROFIT (n=15) ====================
+  route      city_a            city_b  avg_dist_oneway  rt_equiv_half  tk_rt_equiv_pax  od_share_nls_151  od_share_nls_231  fare_prim  fare_challenger challenger_fare_src  prof_rt_65  ac_qtr_nls_65  be_yrs_nls_65  prof_rt_chall_65  ac_qtr_chall_nls  be_yrs_chall_nls  otp_rate  cancel_rate               carrier_mix
+PHX-SAN     Phoenix         San Diego            304.0         1328.0           2060.5              24.1              36.9      357.1            357.1        Observed P2P     24116.0           6.11           3.68           24116.0              6.11              3.68      82.2         2.64             WN:66%,AA:34%
+HNL-KOA    Honolulu       Kailua/Kona            163.0         1509.0           1990.0              30.3              46.3      218.0            218.0        Observed P2P     14560.0           4.47           5.03           14560.0              4.47              5.03      91.7         0.17                   HA:100%
+SMF-SNA  Sacramento         Santa Ana            404.0          573.0           1569.5              27.9              42.6      329.9            329.3        Observed P2P     18451.0           4.11           5.47           18371.0              4.09              5.49      82.5         0.17                   WN:100%
+HNL-OGG    Honolulu           Kahului            100.0         2397.0           4248.5              15.1              23.1      188.5            188.5        Observed P2P     11864.0           3.88           5.80           11864.0              3.88              5.80      91.4         0.08                   HA:100%
+HNL-ITO    Honolulu              Hilo            216.0         1169.5           2836.0              19.9              30.4      209.3            209.3        Observed P2P     12330.0           3.54           6.36           12330.0              3.54              6.36      91.8         0.04                   HA:100%
+HNL-LIH    Honolulu             Lihue            102.0         1569.0           3124.5              20.7              31.7      175.9            175.9        Observed P2P     10208.0           3.36           6.69           10208.0              3.36              6.69      90.6         0.03                   HA:100%
+IAH-PHL     Houston      Philadelphia           1325.0          520.5            857.5              28.5              43.6      506.2            506.2       Pooled (Comp)     24172.0           3.01           7.47           24172.0              3.01              7.47      84.1         0.29      UA:38%,AA:34%,YV:28%
+MCI-PHX Kansas City           Phoenix           1044.0          506.0           1096.0              26.8              41.0      429.0            429.0        Observed P2P     19428.0           2.91           7.74           19428.0              2.91              7.74      78.7         2.13       WN:65%,AA:34%,YV:1%
+ATL-DFW     Atlanta Dallas-Fort Worth            731.0         1624.5           2651.5              13.1              20.0      359.9            359.9       Pooled (Comp)     15832.0           2.80           8.04           15832.0              2.80              8.04      79.8         0.95       DL:54%,AA:40%,NK:5%
+OAK-SNA     Oakland         Santa Ana            371.0          651.0           1570.5              28.7              43.9      272.5            272.5        Observed P2P     11824.0           2.71           8.29           11824.0              2.71              8.29      79.0         0.46             WN:100%,OO:0%
+ATL-TPA     Atlanta             Tampa            406.0         1719.0           2555.0              17.6              26.9      269.9            269.9        Observed P2P     11076.0           2.53           8.88           11076.0              2.53              8.88      87.3         1.06       DL:66%,WN:29%,NK:5%
+AUS-PHX      Austin           Phoenix            872.0          700.0           1116.5              29.0              44.4      387.7            372.1        Observed P2P     17233.0           2.84           7.91           15200.0              2.51              8.97      83.4         1.75             WN:51%,AA:49%
+ATL-AUS     Atlanta            Austin            813.0          834.5           1128.0              29.8              45.5      387.2            351.1        Observed P2P     18978.0           3.24           6.93           14281.0              2.44              9.22      85.9         1.13             DL:71%,WN:29%
+CMH-MCO    Columbus           Orlando            802.0          447.5           1465.5              23.2              35.4      359.8            359.8        Observed P2P     14028.0           2.43           9.27           14028.0              2.43              9.27      78.2         2.08 WN:73%,NK:20%,F9:6%,YX:1%
+PHX-SNA     Phoenix         Santa Ana            338.0         1010.0           2092.0              23.1              35.3      297.6            252.2        Observed P2P     15370.0           3.78           5.96            9475.0              2.33              9.66      80.6         0.30             WN:56%,AA:44%
+
+==================== VIEW 3: MODERATE-DEEP O&D (<=65% AT 2.31% RATE) — RANKED BY CHALLENGER-REALIZABLE 1-AC PROFIT (n=15) ====================
+  route      city_a            city_b  avg_dist_oneway  rt_equiv_half  tk_rt_equiv_pax  od_share_nls_151  od_share_nls_231  fare_prim  fare_challenger challenger_fare_src  prof_rt_65  ac_qtr_nls_65  be_yrs_nls_65  prof_rt_chall_65  ac_qtr_chall_nls  be_yrs_chall_nls  otp_rate  cancel_rate          carrier_mix
+PHX-SAN     Phoenix         San Diego            304.0         1328.0           2060.5              24.1              36.9      357.1            357.1        Observed P2P     24116.0           6.11           3.68           24116.0              6.11              3.68      82.2         2.64        WN:66%,AA:34%
+HNL-KOA    Honolulu       Kailua/Kona            163.0         1509.0           1990.0              30.3              46.3      218.0            218.0        Observed P2P     14560.0           4.47           5.03           14560.0              4.47              5.03      91.7         0.17              HA:100%
+SMF-SNA  Sacramento         Santa Ana            404.0          573.0           1569.5              27.9              42.6      329.9            329.3        Observed P2P     18451.0           4.11           5.47           18371.0              4.09              5.49      82.5         0.17              WN:100%
+IAH-PHX     Houston           Phoenix           1009.0          776.0            749.5              39.5              60.4      476.8            476.8       Pooled (Comp)     25869.0           3.90           5.77           25869.0              3.90              5.77      85.1         0.06 UA:54%,AA:23%,YV:23%
+HNL-OGG    Honolulu           Kahului            100.0         2397.0           4248.5              15.1              23.1      188.5            188.5        Observed P2P     11864.0           3.88           5.80           11864.0              3.88              5.80      91.4         0.08              HA:100%
+ATL-RDU     Atlanta    Raleigh/Durham            356.0         1240.5           1185.0              39.6              60.6      423.3            296.2        Observed P2P     32163.0           7.69           2.93           15650.0              3.74              6.01      87.0         0.20        DL:81%,WN:19%
+HNL-ITO    Honolulu              Hilo            216.0         1169.5           2836.0              19.9              30.4      209.3            209.3        Observed P2P     12330.0           3.54           6.36           12330.0              3.54              6.36      91.8         0.04              HA:100%
+CLT-MCO   Charlotte           Orlando            468.0          960.0           1290.5              33.0              50.4      326.9            320.7    Implied Hub Disc     16742.0           3.63           6.20           15933.0              3.45              6.52      79.8         0.05         AA:91%,F9:9%
+HNL-LIH    Honolulu             Lihue            102.0         1569.0           3124.5              20.7              31.7      175.9            175.9        Observed P2P     10208.0           3.36           6.69           10208.0              3.36              6.69      90.6         0.03              HA:100%
+DCA-MSP  Washington       Minneapolis            931.0          707.0            823.0              37.1              56.8      435.0            435.0       Pooled (Comp)     21150.0           3.29           6.84           21150.0              3.29              6.84      82.8         2.08        DL:68%,YX:32%
+IAH-PHL     Houston      Philadelphia           1325.0          520.5            857.5              28.5              43.6      506.2            506.2       Pooled (Comp)     24172.0           3.01           7.47           24172.0              3.01              7.47      84.1         0.29 UA:38%,AA:34%,YV:28%
+ATL-MCI     Atlanta       Kansas City            692.0          918.5            864.0              41.6              63.6      361.7            346.6        Observed P2P     17976.0           3.29           6.84           16019.0              2.93              7.67      85.0         1.45        DL:73%,WN:27%
+MCI-PHX Kansas City           Phoenix           1044.0          506.0           1096.0              26.8              41.0      429.0            429.0        Observed P2P     19428.0           2.91           7.74           19428.0              2.91              7.74      78.7         2.13  WN:65%,AA:34%,YV:1%
+ATL-DFW     Atlanta Dallas-Fort Worth            731.0         1624.5           2651.5              13.1              20.0      359.9            359.9       Pooled (Comp)     15832.0           2.80           8.04           15832.0              2.80              8.04      79.8         0.95  DL:54%,AA:40%,NK:5%
+OAK-SNA     Oakland         Santa Ana            371.0          651.0           1570.5              28.7              43.9      272.5            272.5        Observed P2P     11824.0           2.71           8.29           11824.0              2.71              8.29      79.0         0.46        WN:100%,OO:0%
+
+==================== VIEW 4: 1.51% RATE O&D <= 50% (UNBIASED NLS) — RANKED BY POOLED-FARE 1-AC PROFIT (n=15) ====================
+  route     city_a         city_b  avg_dist_oneway  rt_equiv_half  tk_rt_equiv_pax  od_share_nls_151  od_share_nls_231  fare_prim  fare_challenger challenger_fare_src  prof_rt_65  ac_qtr_nls_65  be_yrs_nls_65  prof_rt_chall_65  ac_qtr_chall_nls  be_yrs_chall_nls  otp_rate  cancel_rate                      carrier_mix
+ATL-RDU    Atlanta Raleigh/Durham            356.0         1240.5           1185.0              39.6              60.6      423.3            296.2        Observed P2P     32163.0           7.69           2.93           15650.0              3.74              6.01      87.0         0.20                    DL:81%,WN:19%
+PHX-SAN    Phoenix      San Diego            304.0         1328.0           2060.5              24.1              36.9      357.1            357.1        Observed P2P     24116.0           6.11           3.68           24116.0              6.11              3.68      82.2         2.64                    WN:66%,AA:34%
+DTW-MSP    Detroit    Minneapolis            528.0          741.5            902.5              44.3              67.8      418.0            379.1    Implied Hub Disc     26840.0           5.47           4.11           21782.0              4.44              5.07      84.3         1.20                    DL:89%,NK:11%
+ATL-DCA    Atlanta     Washington            547.0         1744.0           2451.0              16.2              24.8      399.2            280.1        Observed P2P     24262.0           4.90           4.59            8786.0              1.78             12.67      82.6         1.80 DL:58%,WN:20%,YX:17%,OH:4%,AA:2%
+HNL-KOA   Honolulu    Kailua/Kona            163.0         1509.0           1990.0              30.3              46.3      218.0            218.0        Observed P2P     14560.0           4.47           5.03           14560.0              4.47              5.03      91.7         0.17                          HA:100%
+ATL-BDL    Atlanta       Hartford            859.0          566.0            682.0              47.1              72.1      456.5            310.5    Implied Hub Disc     26620.0           4.36           5.16            7640.0              1.25             17.99      87.2         0.00                          DL:100%
+DAL-MSY     Dallas    New Orleans            436.0          614.5            993.5              45.0              68.8      336.2            336.2        Observed P2P     18969.0           4.32           5.21           18969.0              4.32              5.21      81.5         2.46                          WN:100%
+ATL-CMH    Atlanta       Columbus            447.0          885.0            974.5              44.5              68.1      340.4            232.7        Observed P2P     19537.0           4.32           5.21            5528.0              1.22             18.42      85.3         1.12                    DL:74%,WN:26%
+DTW-SLC    Detroit Salt Lake City           1481.0          376.0            466.0              49.9              76.4      617.4            420.9    Implied Hub Disc     36096.0           4.28           5.26           10547.0              1.25             18.00      83.9         0.00                          DL:100%
+ATL-STL    Atlanta       St Louis            484.0          977.5            999.5              42.1              64.4      347.8            283.6        Observed P2P     19365.0           4.15           5.42           11012.0              2.36              9.53      82.0         2.25                    DL:68%,WN:32%
+SMF-SNA Sacramento      Santa Ana            404.0          573.0           1569.5              27.9              42.6      329.9            329.3        Observed P2P     18451.0           4.11           5.47           18371.0              4.09              5.49      82.5         0.17                          WN:100%
+ATL-MSP    Atlanta    Minneapolis            907.0         1205.0           1724.5              18.1              27.6      457.7            240.0        Observed P2P     25743.0           4.09           5.51           -2561.0             -0.41               NaN      81.7         0.70              DL:79%,WN:14%,NK:7%
+ATL-MSY    Atlanta    New Orleans            425.0         1305.5           1202.0              37.2              56.9      325.1            275.2        Observed P2P     17871.0           4.07           5.53           11389.0              2.59              8.68      86.3         0.38              DL:67%,WN:26%,NK:7%
+BNA-DTW  Nashville        Detroit            456.0          560.0            861.5              49.7              76.0      336.0            275.8        Observed P2P     18368.0           4.01           5.62           10549.0              2.30              9.78      83.7         2.18  DL:69%,WN:28%,OO:2%,9E:1%,YX:1%
+IAH-PHX    Houston        Phoenix           1009.0          776.0            749.5              39.5              60.4      476.8            476.8       Pooled (Comp)     25869.0           3.90           5.77           25869.0              3.90              5.77      85.1         0.06             UA:54%,AA:23%,YV:23%
+
+==================== VIEW 5: 1.51% RATE O&D <= 50% (UNBIASED NLS) — RANKED BY CHALLENGER-REALIZABLE 1-AC PROFIT (n=15) ====================
+  route      city_a         city_b  avg_dist_oneway  rt_equiv_half  tk_rt_equiv_pax  od_share_nls_151  od_share_nls_231  fare_prim  fare_challenger challenger_fare_src  prof_rt_65  ac_qtr_nls_65  be_yrs_nls_65  prof_rt_chall_65  ac_qtr_chall_nls  be_yrs_chall_nls  otp_rate  cancel_rate                     carrier_mix
+PHX-SAN     Phoenix      San Diego            304.0         1328.0           2060.5              24.1              36.9      357.1            357.1        Observed P2P     24116.0           6.11           3.68           24116.0              6.11              3.68      82.2         2.64                   WN:66%,AA:34%
+HNL-KOA    Honolulu    Kailua/Kona            163.0         1509.0           1990.0              30.3              46.3      218.0            218.0        Observed P2P     14560.0           4.47           5.03           14560.0              4.47              5.03      91.7         0.17                         HA:100%
+DTW-MSP     Detroit    Minneapolis            528.0          741.5            902.5              44.3              67.8      418.0            379.1    Implied Hub Disc     26840.0           5.47           4.11           21782.0              4.44              5.07      84.3         1.20                   DL:89%,NK:11%
+DAL-MSY      Dallas    New Orleans            436.0          614.5            993.5              45.0              68.8      336.2            336.2        Observed P2P     18969.0           4.32           5.21           18969.0              4.32              5.21      81.5         2.46                         WN:100%
+SMF-SNA  Sacramento      Santa Ana            404.0          573.0           1569.5              27.9              42.6      329.9            329.3        Observed P2P     18451.0           4.11           5.47           18371.0              4.09              5.49      82.5         0.17                         WN:100%
+IAH-PHX     Houston        Phoenix           1009.0          776.0            749.5              39.5              60.4      476.8            476.8       Pooled (Comp)     25869.0           3.90           5.77           25869.0              3.90              5.77      85.1         0.06            UA:54%,AA:23%,YV:23%
+HNL-OGG    Honolulu        Kahului            100.0         2397.0           4248.5              15.1              23.1      188.5            188.5        Observed P2P     11864.0           3.88           5.80           11864.0              3.88              5.80      91.4         0.08                         HA:100%
+DCA-DTW  Washington        Detroit            405.0          786.0           1010.5              43.5              66.6      323.8            323.8       Pooled (Comp)     16799.0           3.76           5.98           16799.0              3.76              5.98      82.4         2.36 DL:62%,OH:22%,YX:8%,9E:8%,G7:1%
+ATL-RDU     Atlanta Raleigh/Durham            356.0         1240.5           1185.0              39.6              60.6      423.3            296.2        Observed P2P     32163.0           7.69           2.93           15650.0              3.74              6.01      87.0         0.20                   DL:81%,WN:19%
+MSP-PHL Minneapolis   Philadelphia            980.0          541.0            691.5              42.7              65.3      464.0            464.0       Pooled (Comp)     24082.0           3.62           6.21           24082.0              3.62              6.21      82.6         0.82       DL:47%,AA:39%,OO:8%,9E:6%
+HNL-ITO    Honolulu           Hilo            216.0         1169.5           2836.0              19.9              30.4      209.3            209.3        Observed P2P     12330.0           3.54           6.36           12330.0              3.54              6.36      91.8         0.04                         HA:100%
+CLT-MCO   Charlotte        Orlando            468.0          960.0           1290.5              33.0              50.4      326.9            320.7    Implied Hub Disc     16742.0           3.63           6.20           15933.0              3.45              6.52      79.8         0.05                    AA:91%,F9:9%
+HNL-LIH    Honolulu          Lihue            102.0         1569.0           3124.5              20.7              31.7      175.9            175.9        Observed P2P     10208.0           3.36           6.69           10208.0              3.36              6.69      90.6         0.03                         HA:100%
+DCA-MSP  Washington    Minneapolis            931.0          707.0            823.0              37.1              56.8      435.0            435.0       Pooled (Comp)     21150.0           3.29           6.84           21150.0              3.29              6.84      82.8         2.08                   DL:68%,YX:32%
+IAH-PHL     Houston   Philadelphia           1325.0          520.5            857.5              28.5              43.6      506.2            506.2       Pooled (Comp)     24172.0           3.01           7.47           24172.0              3.01              7.47      84.1         0.29            UA:38%,AA:34%,YV:28%

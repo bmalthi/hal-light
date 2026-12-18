@@ -1,0 +1,248 @@
+=== 1. FLIGHTS: WHY WERE MAX DISTANCE/AIR_TIME NaN? CHECK LITERAL NaN/INF/LARGE ===
+ dist_nan  dist_inf  dist_max_finite  dist_gt_6000  air_nan  air_inf  air_max_finite  air_gt_1000
+       20         0           9898.0            20       10        0          2222.0           21
+Raw strings where dist_num is NaN/Inf or > 6000:
+DISTANCE   n
+    -198 160
+   -1947  70
+     NAN  20
+    9898  10
+    9000  10
+Raw strings where airtime_num is NaN/Inf or > 1000 or <= 0:
+AIR_TIME   n
+    -121 110
+     NAN  10
+    2222  10
+    1080  10
+  1557.0   1
+
+=== 2. FLIGHTS: SLASH DATES VS DUPLICATES ===
+ n_rows  n_iso  n_slash  n_groups  total_rows  identical_payload
+     11      1       10       483      5313.0                  0
+     10      0       10        22       220.0                 22
+Check rows where n_rows > 1 and payload differs:
+ dup_groups  excess_rows  diff_tail  diff_depd  diff_arrd  diff_dist  diff_air  diff_occ  diff_canc
+        505       5028.0          0          0          0        483       476       483          0
+Inspect 10 sample non-identical natural-key duplicate groups:
+   FL_DATE OP_CARRIER TAIL_NUM OP_CARRIER_FL_NUM ORIGIN DESTINATION DEP_DELAY ARR_DELAY CANCELLED DISTANCE OCCUPANCY_RATE
+2019-03-02         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0   1258.0            1.0
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+    3/2/19         AA   N303RG              1418    BOS         MIA      -8.0     -28.0       0.0     1258    0.998723206
+2019-03-10         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0   1947.0           0.74
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+   3/10/19         AA   N957AN              1409    ATL         LAX      -3.0     -14.0       0.0    -1947    0.739514325
+2019-03-12         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0   1947.0           0.38
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+   3/12/19         AA   N937AN              1409    ATL         LAX      -2.0      -9.0       0.0    -1947    0.379232642
+2019-03-15         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0    247.0           0.32
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+   3/15/19         AA   N961TW              1406    DFW         SAT      -1.0       3.0       0.0      247    0.322618705
+2019-03-19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0    740.0           0.67
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+   3/19/19         AA   N960AN              1414    JFK         ORD       4.0       1.0       0.0     -198    0.666987405
+2019-03-22         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0    621.0           0.82
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+   3/22/19         AA   N867NN              1408    SJC         PHX      -5.0     -16.0       0.0      NaN    0.816088789
+2019-03-25         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0   1217.0           0.94
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+   3/25/19         AA   N919NN              1403    BWI         DFW       NaN       NaN       1.0      NaN    0.940099939
+2019-03-28         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0    247.0           0.82
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+   3/28/19         AA   N9628W              1406    DFW         SAT      -1.0     -11.0       0.0      247     0.82216575
+Check where all corrupted rows (SLASH dates, **** distance, $$$ airtime, non-num fl_num, negative dist/airtime, null occ) live (row order / overlap):
+date_fmt       n  bad_dist  bad_air  null_occ  bad_flnum  self_loop  cancelled
+   SLASH    5050      2970     2740       310         40         10        150
+     ISO 1910836         0    55831         0          0          0      51464
+
+=== 3. FLIGHTS: NON-CANCELED NULLS & ANOMALIES ===
+ n_non_canc  null_dep_delay  null_arr_delay  null_airtime  bad_dist  null_occ  self_loop
+    1864272               0            4377          6847      2900       310         10
+Check whether DISTANCE is constant per (ORIGIN, DESTINATION) on clean finite positive rows:
+ total_od_pairs  exact_single_dist  multi_dist  max_diff
+           5921               5868          53    8021.0
+Show any OD pairs with >1 positive finite distance:
+ORIGIN DESTINATION  n_dist  min_d  max_d  n_rows
+   RSW         STL       2  979.0 9000.0     254
+   MIA         PVD       2 1209.0 5454.0      89
+   RSW         MDW       4 1105.0 3221.0     424
+   RSW         PIT       2  966.0 2232.0     223
+   MIA         IND       2 1020.0 2233.0     285
+   RSW         PVD       2    2.0 1200.0      76
+   RSW         MCI       2    2.0 1155.0      98
+   RSW         SAN       2  234.0 1105.0      20
+   RSW         ROC       2  900.0 1166.0      13
+   ORD         ATW       2  160.0  161.0     637
+   BWI         ORD       2  621.0  622.0     680
+   SAT         DAL       2  247.0  248.0     850
+   ORD         BZN       2 1185.0 1186.0     223
+   TUS         SAN       2  367.0  368.0     177
+   ORD         BHM       2  583.0  584.0     429
+
+=== 4. FLIGHTS: AIRPORT JOIN COVERAGE ===
+                    ap_type  n_airports  flight_touches                                                                     sample_codes
+           US:large_airport         135       3331091.0 ATL,ORD,DFW,DEN,CLT,LAX,PHX,IAH,SEA,SFO,DTW,LGA,LAS,MSP,EWR,MCO,PHL,DCA,BOS,JFK,
+          US:medium_airport         200        334655.0 BUR,OGG,GRR,ELP,PSP,ALB,LGB,KOA,XNA,LIH,FAT,HPN,PNS,BTV,MDT,ASE,MAF,BZN,CHO,ILM,
+US:closed, US:large_airport           1         30226.0                                                                              AUS
+           US:small_airport          17         14652.0              PGD,ATW,HDN,DRO,GUC,USA,HHH,PUB,MMH,MKG,SHD,IMT,EAR,DVL,ESC,CNY,OGS
+           PR:large_airport           1         13183.0                                                                              SJU
+          VI:medium_airport           2          2600.0                                                                          STT,STX
+          PR:medium_airport           2          1446.0                                                                          BQN,PSE
+           GU:large_airport           1           407.0                                                                              GUM
+          MP:medium_airport           1           230.0                                                                              SPN
+          AS:medium_airport           1            54.0                                                                              PPG
+
+=== 5. FLIGHTS: OCCUPANCY_RATE DISTRIBUTION CHECK ===
+ mean_occ  sd_occ  q25  q50  q75
+  0.65024   0.202 0.48 0.65 0.83
+Occupancy rate by month and by top 10 busiest OD pairs (is it uniform random ~0.65 everywhere?):
+     ym      n  mean_occ  sd_occ
+2019-01 619189   0.65013 0.20210
+2019-02 564694   0.64977 0.20191
+2019-03 680079   0.65073 0.20199
+  route  n_legs  mean_occ  sd_occ
+LAX-SFO    8340   0.64901 0.20163
+LGA-ORD    7156   0.64912 0.20163
+LAS-LAX    6511   0.64942 0.20089
+JFK-LAX    6320   0.65007 0.20326
+LAX-SEA    4999   0.65441 0.20158
+BOS-LGA    4820   0.65087 0.20204
+HNL-OGG    4794   0.64763 0.20182
+PDX-SEA    4774   0.65003 0.20072
+ATL-MCO    4707   0.64948 0.20034
+ATL-LGA    4594   0.65111 0.20185
+
+=== 6. TICKETS: DEEP HYGIENE (ROUNDTRIP=1.0) ===
+All non-numeric raw ITIN_FARE strings in ROUNDTRIP=1.0:
+ITIN_FARE  fare_clean   n
+    200 $       200.0 713
+ $ 100.00       100.0 305
+   820$$$       820.0 272
+Summary of ROUNDTRIP=1.0 tickets (nulls, duplicates, ITIN_ID):
+ total_rt_rows  exact_dups  dist_itin_id  null_pax  null_fare_after_clean  zero_fare  neg_fare  fare_1_to_49  fare_50_to_2000  fare_2001_to_5000  fare_5001_to_10000  fare_gt_10000
+        708600       47564        660878      1197                    560       6377         0         34143           663467               3960                  84              9
+Inspect duplicate ITIN_IDs in ROUNDTRIP=1.0 where exact rows differ:
+ dup_itin_after_exact_dedup  rows_in_those_itins
+                        157                  315
+Sample of ITIN_IDs with >1 distinct row in ROUNDTRIP=1.0:
+     ITIN_ID ORIGIN DESTINATION REPORTING_CARRIER PASSENGERS ITIN_FARE
+201911160836    KTN         PSG                AS        1.0     615.0
+201911160836    KTN         WRG                AS        1.0     615.0
+201911571586    ATL         IAH                DL        1.0     646.0
+201911571586    ATL         RDU                DL        1.0     646.0
+ 20191339550    DFW         IAH                AA        1.0     813.0
+ 20191339550    DFW         TUL                AA        1.0     813.0
+ 20191343266    DFW         BNA                AA        1.0    1192.0
+ 20191343266    DFW         LAS                AA        1.0    1192.0
+ 20191373262    DFW         FSM                AA        1.0     804.0
+ 20191373262    DFW         SAT                AA        1.0     804.0
+201913798076    IAD         LAX                UA        1.0     902.0
+201913798076    IAD         ROC                UA        1.0     902.0
+201914044010    ORD         DTW                UA        1.0       0.0
+201914044010    ORD         SRQ                UA        1.0       0.0
+201915169624    IAH         CHS                YX        1.0     937.0
+201915169624    IAH         DEN                YX        1.0     937.0
+Inspect ITIN_FARE extreme tail (top 25 highest fares in ROUNDTRIP=1.0 after exact dedup):
+ORIGIN DESTINATION REPORTING_CARRIER  pax_num  fare_clean ITIN_FARE
+   SLC         TWF                OO      1.0     38400.0   38400.0
+   SFO         EWR                UA      1.0     15365.0   15365.0
+   PIH         SLC                OO      1.0     13790.0   13790.0
+   SFO         LAS                UA      1.0     13474.0   13474.0
+   EWR         ORD                UA      1.0     12882.0   12882.0
+   BDL         IAH                YV      1.0     12225.0   12225.0
+   LAX         ORD                UA      1.0     10944.0   10944.0
+   MCI         PHX                UA      1.0     10564.0   10564.0
+   DEN         DAY                UA      1.0      9816.0    9816.0
+   IAH         MOB                EV      1.0      9740.0    9740.0
+   IAH         EWR                EV      1.0      9559.0    9559.0
+   LAX         EWR                UA      1.0      9446.0    9446.0
+   AUS         EWR                UA      1.0      8959.0    8959.0
+   LAX         ASE                OO      1.0      8923.0    8923.0
+   ORD         MCO                UA      1.0      8881.0    8881.0
+   IAD         DEN                UA      1.0      8828.0    8828.0
+   EWR         SFO                UA      1.0      8763.0    8763.0
+   SAN         IAD                UA      1.0      8405.0    8405.0
+   EWR         DCA                EV      1.0      8269.0    8269.0
+   SFO         SAN                UA      1.0      8177.0    8177.0
+   EWR         MIA                UA      1.0      7915.0    7915.0
+   SFO         DFW                UA      1.0      7701.0    7701.0
+   LAX         JFK                AA      1.0      7659.0    7659.0
+   GRR         DRO                OO      1.0      7551.0    7551.0
+   IAD         LAX                UA      1.0      7475.0    7475.0
+ITIN_FARE percentiles (exact-deduped ROUNDTRIP=1.0, fare_clean IS NOT NULL):
+ n_rows   sum_pax  unwt_mean  pax_wt_mean  p01  p05   p25   p50   p75    p95    p99   p999  max_fare
+ 660585 1293646.0     472.95       379.55 11.0 11.0 279.0 415.0 595.0 1023.0 1655.0 3244.0   38400.0
+Check if ITIN_FARE > 10000 rows are concentrated in specific routes or specific pattern (e.g. multiplied by 100):
+   bucket  n_rows  sum_pax  mean_fare  mult_of_100
+        0    5752  15202.0       0.00         5752
+     1-49   31781 113910.0      14.60            0
+   50-199   53073 196196.0     144.67          273
+  200-499  328878 649009.0     353.01         2795
+  500-999  205578 278342.0     669.25         2270
+1000-1999   31702  36542.0    1262.74          338
+2000-4999    3732   4348.0    2657.30           40
+5000-9999      81     89.0    6475.11            1
+   10000+       8      8.0   15955.50            1

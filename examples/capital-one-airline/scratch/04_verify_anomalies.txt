@@ -1,0 +1,99 @@
+=== 1. FLIGHTS: ROW NUMBER RANGES OF ISO VS SLASH ===
+date_fmt       n  min_rn  max_rn
+     ISO 1910836       1 1910836
+   SLASH    5050 1910837 1915886
+
+=== 2. FLIGHTS: CHECK THOSE 22 SLASH GROUPS THAT DIDN'T MATCH ISO ON 5-COL KEY ===
+FL_DATE OP_CARRIER TAIL_NUM OP_CARRIER_FL_NUM ORIGIN DESTINATION DEP_DELAY ARR_DELAY DISTANCE  iso_match_by_tail_delay
+ 1/1/19         B6   N965WN              6534    RSW         PVD      -5.0     -13.0        2                        0
+ 1/2/19         NK   N496WN              7675    RSW         STL      -3.0       2.0     9000                        0
+ 1/2/19         UA   N782SA              5656    RSW         MDW       5.0       8.0  Hundred                        0
+ 1/8/19         UA   N8525S               YUD    SAN         AUS      -2.0     -17.0     1164                        0
+ 1/9/19         NK   N441WN             45645    RSW         SAN      10.0       7.0      234                        0
+1/12/19         DL   N8317M              3453    RSW         MDW      -2.0      11.0     2213                        0
+1/18/19         UA   N746SW               ARD    SAN         BNA      28.0       8.0     1751                        0
+1/23/19         B6   N8730Q              7455    RSW         ROC      -1.0      11.0      900                        0
+1/31/19         AA   N7848A              2643    MIA         MKE      -3.0      -1.0     1183                        0
+ 2/2/19         WN   N223WN              5435    RSW         MDW       1.0       1.0     2312                        0
+ 2/2/19         WN   N232WN              1232    MIA         IND      -9.0     -16.0     2233                        0
+ 2/5/19         AA   N8574Z              5635    RSW         PIT      -6.0     -17.0     2232                        0
+ 2/5/19         WN   N8614M               677    RSW         MKE      -4.0      -6.0     1183                        0
+ 2/9/19         AA   N8671D               ACA    MIA         ABQ       0.0     -19.0     9898                        0
+2/21/19         UA   N8606C               DDD    SAN         ATL      22.0       7.0     1892                        0
+2/21/19         WN   N401WN              2342    MIA         PVD      19.0      17.0     5454                        0
+2/23/19         AS   N7845A              3434    RSW         MDW      -1.0       5.0     3221                        0
+ 3/2/19         AA   N7734H              8886    RSW         PIT      -2.0       1.0      966                        0
+ 3/2/19         NK   N779SW              3345    RSW         STL       8.0      14.0      979                        0
+ 3/2/19         WN   N412WN              7565    RSW         SAN      -2.0      -4.0     1105                        1
+ 3/2/19         WN   N7889A              3223    RSW         RSW       0.0      11.0     2323                        1
+ 3/2/19         WN   N937WN              4434    RSW         MCI      -7.0      -5.0        2                        1
+
+=== 3. FLIGHTS: CHECK ISO ROWS ALONE FOR ANY DUPLICATES OR CORRUPTIONS ===
+ total_iso  dup_6col  dup_5col  bad_dist  bad_occ  self_loop  noncanc_null_dep  noncanc_null_arr  noncanc_null_air  noncanc_neg_air  noncanc_huge_air
+   1910836         0         0         0        0          0                 0              4367              4367                0                 1
+Check multi-distance OD pairs within ISO rows ONLY:
+ total_od  multi_dist  max_diff
+     5917          44       1.0
+Check non-canceled ISO rows with ARR_DELAY IS NULL (likely diverted flights):
+   n  has_dep_delay  has_airtime  avg_dep_delay  dep_gt_15
+4367           4367            0          30.29       1455
+Check the 1 ISO row with airtime > 1000:
+   FL_DATE OP_CARRIER OP_CARRIER_FL_NUM ORIGIN DESTINATION DEP_DELAY ARR_DELAY AIR_TIME DISTANCE OCCUPANCY_RATE
+2019-03-27         EV              4304    JAX         EWR      -9.0    1439.0   1557.0    820.0           0.97
+
+=== 4. FLIGHTS: OCCUPANCY_RATE ANOVA / ROUTE-LEVEL SIGNAL TEST (ISO NON-CANCELED US MED/LARGE) ===
+      N    K  grand_mean  ms_between  ms_within  f_stat
+1827557 2824     0.65019    0.039175   0.040804  0.9601
+
+=== 5. TICKETS: ROW NUMBER POSITION OF EXACT DUPLICATES ===
+ dup_idx  n_rows  min_rn  max_rn
+       1 1095387       1 1115071
+       2   71880    7743 1167285
+       3       9   28223 1143137
+       4       7 1122815 1143334
+       5       1 1143142 1143142
+       6       1 1143295 1143295
+
+=== 6. TICKETS: HISTOGRAM OF LOW FARES ($0-$50) AND HIGH FARES (>$2000) IN DEDUPED ROUNDTRIP=1.0 ===
+Top 20 exact fare values in $0-$50 (deduped ROUNDTRIP=1.0):
+ fare_clean  n_rows  sum_pax
+       11.0   27216  89086.0
+        0.0    5752  15202.0
+       46.0     509   1201.0
+       28.0     497   2762.0
+       45.0     360    756.0
+       37.0     251    976.0
+       15.0     193    368.0
+       48.0     192   1590.0
+       29.0     177   3940.0
+       38.0     172   1910.0
+       49.0     169   1129.0
+       39.0     167   1665.0
+       44.0     158    682.0
+       47.0     146    854.0
+       41.0     138    834.0
+       33.0     135    678.0
+       30.0     131    886.0
+       50.0     123    427.0
+       43.0     122    645.0
+       42.0     110    402.0
+Compare PASSENGERS distribution across fare buckets (why unwt_mean != pax_wt_mean):
+          bucket  n_rows  pct_rows  sum_pax  pct_pax  avg_pax_per_row  unwt_mean_fare
+               0    5752      0.87  15202.0     1.18             2.65            0.00
+1-25 (award/fee)   27723      4.20  89999.0     6.96             3.25           11.05
+           26-49    4058      0.61  23911.0     1.85             5.90           38.86
+          50-199   53073      8.03 196196.0    15.17             3.70          144.67
+         200-499  328878     49.79 649009.0    50.17             1.98          353.01
+         500-999  205578     31.12 278342.0    21.52             1.36          669.25
+       1000-1999   31702      4.80  36542.0     2.82             1.15         1262.74
+       2000-4999    3732      0.56   4348.0     0.34             1.17         2657.30
+           5000+      89      0.01     97.0     0.01             1.09         7327.28
+Check US territories (PR, VI, GU, MP, AS) in Tickets:
+ORIGIN_STATE_ABR                                ORIGIN_STATE_NM  n_rows
+              PR                                    Puerto Rico    1937
+              TT U.S. Pacific Trust Territories and Possessions     395
+              VI                            U.S. Virgin Islands     327
+
+=== 7. CHECK ROUND-TRIP ROUTE DIRECTIONAL BALANCE IN FLIGHTS (ISO NON-CANCELED US MED/LARGE) ===
+ total_routes  one_way_only_routes  bidirectional_routes  total_legs  sum_min_pairs  sum_floor_half  sum_half_total  sum_abs_imbalance
+         2824                   20                  2804   1827557.0       910455.0        913241.0        913778.5             6647.0

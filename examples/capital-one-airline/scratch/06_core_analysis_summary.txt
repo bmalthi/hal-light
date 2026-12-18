@@ -1,0 +1,151 @@
+======================================================================
+Q1: TOP 15 BUSIEST ROUND-TRIP ROUTES (US MED/LARGE, NON-CANCELED, Q1 2019)
+======================================================================
+  route      city_a          city_b airport_pair_type  legs_ab  legs_ba  rt_equiv_half  rt_pairs_min  n_carriers  avg_dist_oneway  otp_rate  cancel_rate
+LAX-SFO Los Angeles   San Francisco               L-L     4164     4176         4170.0          4164           7            337.0  0.670504     0.057308
+LGA-ORD    New York         Chicago               L-L     3576     3580         3578.0          3576           6            733.0  0.639463     0.052436
+LAS-LAX   Las Vegas     Los Angeles               L-L     3254     3257         3255.5          3254           8            236.0  0.759945     0.010185
+JFK-LAX    New York     Los Angeles               L-L     3158     3162         3160.0          3158           4           2475.0  0.784177     0.009094
+LAX-SEA Los Angeles         Seattle               L-L     2502     2497         2499.5          2497           6            954.0  0.764553     0.019612
+BOS-LGA      Boston        New York               L-L     2405     2415         2410.0          2405           5            184.0  0.701660     0.057121
+HNL-OGG    Honolulu         Kahului               L-M     2399     2395         2397.0          2395           1            100.0  0.914268     0.000834
+PDX-SEA    Portland         Seattle               L-L     2398     2376         2387.0          2376           5            129.0  0.770214     0.040788
+ATL-MCO     Atlanta         Orlando               L-L     2356     2351         2353.5          2351           5            404.0  0.836414     0.004020
+ATL-LGA     Atlanta        New York               L-L     2301     2293         2297.0          2293           5            762.0  0.745102     0.017746
+ATL-FLL     Atlanta Fort Lauderdale               L-L     2293     2291         2292.0          2291           4            581.0  0.804538     0.002394
+SEA-SFO     Seattle   San Francisco               L-L     2297     2271         2284.0          2271           6            679.0  0.661778     0.049126
+LAX-SJC Los Angeles        San Jose               L-L     2180     2168         2174.0          2168           6            308.0  0.762649     0.033778
+LAX-PHX Los Angeles         Phoenix               L-L     2091     2103         2097.0          2091           5            370.0  0.761803     0.021008
+DEN-PHX      Denver         Phoenix               L-L     1966     1965         1965.5          1965           5            602.0  0.793437     0.023597
+
+Q1 Top-10 match (half vs min): same_order=True, same_set=True
+
+Top 5 US-Territory routes by volume (checking if any enter Top 10):
+  route countries  rt_equiv
+MCO-SJU     PR-US     598.5
+MCO-SJU     US-PR     596.5
+FLL-SJU     US-PR     439.5
+FLL-SJU     PR-US     435.5
+JFK-SJU     PR-US     352.5
+
+======================================================================
+Q2: TOP 15 MOST PROFITABLE ROUND-TRIP ROUTES (PRIMARY: PAX-WT FARE <= $5,000)
+======================================================================
+(tot_rev, total_cost, tot_prof in $M)
+  route airport_pair_type  rt_equiv_half  fare_prim  tk_pax_prim  avg_occ  avg_dist_oneway  tot_rev_prim  total_cost  tot_prof_prim  prof_per_rt_prim  margin_pct_prim  otp_rate  n_carriers
+ATL-CLT               L-L         1538.0      498.3        434.0     64.9            226.0        106.45       39.85          66.60           43301.0             62.6      84.1           3
+CLT-FLO               L-M          252.0     1999.0          1.0     64.9             99.0         66.49        4.68          61.80          245254.0             93.0      81.2           1
+CLT-GSP               L-L          773.5      718.3          3.0     65.0             75.0         75.70       18.08          57.62           74493.0             76.1      85.1           1
+DCA-ORD               L-L         1847.5      456.3       1377.0     64.8            612.0        117.62       64.08          53.54           28980.0             45.5      77.3           6
+CLT-GSO               L-L          743.5      686.0          1.0     65.1             83.0         69.80       17.34          52.46           70553.0             75.2      83.8           3
+CLT-ILM               L-M          732.5      644.0         14.0     65.6            185.0         65.25       14.53          50.71           69233.0             77.7      84.6           2
+JFK-LAX               L-L         3160.0      609.3       5829.0     65.0           2475.0        264.71      214.95          49.76           15746.0             18.8      78.4           4
+DFW-IAH               L-L         1477.5      432.5        756.0     65.1            224.0         89.92       40.25          49.67           33621.0             55.2      74.8           7
+ATL-MEM               L-L          840.5      612.1        440.0     64.7            332.0         70.33       22.89          47.44           56444.0             67.5      87.9           1
+ATL-CHS               L-L          824.0      594.8        219.0     64.5            259.0         66.92       21.01          45.91           55715.0             68.6      91.6           2
+CLT-RIC               L-L          761.5      615.1        124.0     65.5            257.0         64.89       19.91          44.98           59064.0             69.3      84.7           2
+CHS-CLT               L-L          784.5      581.2         16.0     65.1            168.0         62.93       19.55          43.38           55296.0             68.9      82.7           2
+DCA-LGA               L-L         1679.5      376.3        806.0     65.3            214.0         90.17       47.12          43.05           25633.0             47.7      68.8           2
+ATL-DCA               L-L         1744.0      399.2       2118.0     65.0            547.0         98.50       56.12          42.38           24299.0             43.0      82.6           5
+MSP-ORD               L-L         1720.0      387.8       1331.0     65.9            334.0         95.79       54.00          41.79           24298.0             43.6      72.4           9
+
+--- Q2 SENSITIVITY MATRIX: TOP 10 ROUTES ACROSS ALTERNATIVE SPECIFICATIONS ---
+  Primary (pax-wt <=5k)    (overlap=10/10): ATL-CLT, CLT-FLO, CLT-GSP, DCA-ORD, CLT-GSO, CLT-ILM, JFK-LAX, DFW-IAH, ATL-MEM, ATL-CHS
+  Commercial ($50-5k)      (overlap=9/10): JFK-LAX, ATL-CLT, CLT-FLO, DCA-ORD, CLT-GSP, CLT-GSO, DFW-IAH, CLT-ILM, ATL-MEM, CLT-MYR
+  Uncapped (pax-wt all)    (overlap=9/10): SLC-TWF, ATL-CLT, CLT-FLO, CLT-GSP, DCA-ORD, JFK-LAX, CLT-GSO, CLT-ILM, DFW-IAH, ATL-MEM
+  Unweighted (<=5k)        (overlap=5/10): JFK-LAX, JFK-SFO, EWR-SFO, DCA-ORD, ATL-CLT, DCA-LGA, ATL-LGA, CLT-FLO, CLT-GSP, ATL-DCA
+  Weighted Median (<=5k)   (overlap=7/10): ATL-CLT, CLT-FLO, CLT-GSP, CLT-GSO, DFW-IAH, ATL-CHS, CLT-ILM, CLT-RIC, CHS-CLT, MSP-ORD
+  Paired min(AB,BA)        (overlap=10/10): ATL-CLT, CLT-FLO, CLT-GSP, DCA-ORD, CLT-GSO, CLT-ILM, JFK-LAX, DFW-IAH, ATL-MEM, ATL-CHS
+  Excl Diverted            (overlap=10/10): ATL-CLT, CLT-FLO, CLT-GSP, DCA-ORD, CLT-GSO, CLT-ILM, DFW-IAH, JFK-LAX, ATL-MEM, ATL-CHS
+
+======================================================================
+Q3: PRE-COMMITTED ELIGIBLE UNIVERSE & CANDIDATE RANKINGS
+======================================================================
+Total US med/large routes: 2824
+  Bidirectional & active 3 months: 2654
+  + >=250 RTs in Q1: 1265
+  + >=100 valid ticket pax: 1005
+  + OTP >= 78.1% & cancel < 3.0% & profit > 0 (ELIGIBLE): 374
+
+--- Q3 VIEW A: TOP 15 ELIGIBLE BY 1-AIRCRAFT QUARTERLY PROFIT (FASTEST CALENDAR PAYBACK) ---
+  route       city_a                         city_b airport_pair_type  rt_equiv_half  tk_pax_prim  n_carriers  avg_dist_oneway  fare_prim  avg_occ  otp_rate  cancel_rate  prof_per_rt_prim  ci95_prof_per_rt  prof_per_rt_shrunk_prim  be_rts_prim  ac_rt_qtr  ac_qtr_prof_prim  be_years_prim  ac_share_of_mkt  tot_prof_prim
+PHL-RIC Philadelphia                       Richmond               L-L          502.5        110.0           1            198.0      659.8     64.5      81.6         1.28           64012.0            8974.0                  64666.0       1406.0      223.0             14.27           1.58             44.4          32.17
+PHL-PIT Philadelphia                     Pittsburgh               L-L          468.5        356.0           3            268.0      653.4     63.3      85.2         1.26           60538.0            3809.0                  62874.0       1487.0      223.0             13.50           1.67             47.6          28.36
+CLT-RIC    Charlotte                       Richmond               L-L          761.5        124.0           2            257.0      615.1     65.5      84.7         1.10           59064.0            5661.0                  58366.0       1524.0      223.0             13.17           1.71             29.3          44.98
+BHM-CLT   Birmingham                      Charlotte               L-L          582.5        136.0           2            350.0      626.7     65.6      79.2         1.94           58208.0            8160.0                  57412.0       1546.0      223.0             12.98           1.73             38.3          33.91
+IAH-MAF      Houston                        Midland               L-M          573.0        381.0           5            429.0      611.7     64.1      84.1         1.12           57984.0            5955.0                  59175.0       1552.0      223.0             12.93           1.74             38.9          33.23
+DTW-IND      Detroit                   Indianapolis               L-L          559.0        133.0           5            231.0      614.2     64.6      83.7         1.24           57230.0            7825.0                  57790.0       1573.0      223.0             12.76           1.76             39.9          31.99
+ATL-MEM      Atlanta                        Memphis               L-L          840.5        440.0           1            332.0      612.1     64.7      87.9         0.12           56444.0           14055.0                  56880.0       1595.0      223.0             12.59           1.79             26.5          47.44
+ATL-CHS      Atlanta                     Charleston               L-L          824.0        219.0           2            259.0      594.8     64.5      91.6         0.24           55715.0           16886.0                  56376.0       1615.0      223.0             12.42           1.81             27.1          45.91
+CLT-JAX    Charlotte                   Jacksonville               L-L          680.5        190.0           3            328.0      591.1     65.4      83.5         0.29           54297.0            4390.0                  53854.0       1658.0      223.0             12.11           1.86             32.8          36.95
+CMH-PHL     Columbus                   Philadelphia               L-L          433.5        270.0           2            406.0      609.3     64.2      85.6         1.70           53695.0            7631.0                  54694.0       1676.0      223.0             11.97           1.88             51.4          23.28
+ATL-XNA      Atlanta Fayetteville/Springdale/Rogers               L-M          475.0        169.0           3            589.0      640.0     65.2      83.2         0.00           59688.0            9376.0                  59467.0       1508.0      192.5             11.49           1.96             40.5          28.35
+ATL-LIT      Atlanta                    Little Rock               L-L          506.0        161.0           3            453.0      566.5     65.9      90.5         0.20           49870.0            8974.0                  48792.0       1805.0      223.0             11.12           2.02             44.1          25.23
+CLT-ORF    Charlotte                        Norfolk               L-L          756.0        112.0           3            290.0      545.6     65.9      82.7         0.26           49710.0            6150.0                  48629.0       1811.0      223.0             11.09           2.03             29.5          37.58
+BTR-IAH  Baton Rouge                        Houston               L-M          545.5        141.0           4            253.0      514.2     64.9      83.1         1.36           49544.0            3763.0                  49704.0       1817.0      223.0             11.05           2.04             40.9          27.03
+CLT-PIT    Charlotte                     Pittsburgh               L-L          727.5        283.0           4            366.0      577.3     64.2      83.6         0.95           48756.0            6684.0                  49722.0       1846.0      223.0             10.87           2.07             30.7          35.47
+
+--- Q3 VIEW B: TOP 15 ELIGIBLE BY PROFIT PER ROUND TRIP (FEWEST BREAKEVEN FLIGHTS) ---
+  route       city_a                         city_b airport_pair_type  rt_equiv_half  tk_pax_prim  n_carriers  avg_dist_oneway  fare_prim  avg_occ  otp_rate  cancel_rate  prof_per_rt_prim  ci95_prof_per_rt  prof_per_rt_shrunk_prim  be_rts_prim  ac_rt_qtr  ac_qtr_prof_prim  be_years_prim  ac_share_of_mkt  tot_prof_prim
+PHL-RIC Philadelphia                       Richmond               L-L          502.5        110.0           1            198.0      659.8     64.5      81.6         1.28           64012.0            8974.0                  64666.0       1406.0      223.0             14.27           1.58             44.4          32.17
+PHL-PIT Philadelphia                     Pittsburgh               L-L          468.5        356.0           3            268.0      653.4     63.3      85.2         1.26           60538.0            3809.0                  62874.0       1487.0      223.0             13.50           1.67             47.6          28.36
+ATL-XNA      Atlanta Fayetteville/Springdale/Rogers               L-M          475.0        169.0           3            589.0      640.0     65.2      83.2         0.00           59688.0            9376.0                  59467.0       1508.0      192.5             11.49           1.96             40.5          28.35
+CLT-RIC    Charlotte                       Richmond               L-L          761.5        124.0           2            257.0      615.1     65.5      84.7         1.10           59064.0            5661.0                  58366.0       1524.0      223.0             13.17           1.71             29.3          44.98
+BHM-CLT   Birmingham                      Charlotte               L-L          582.5        136.0           2            350.0      626.7     65.6      79.2         1.94           58208.0            8160.0                  57412.0       1546.0      223.0             12.98           1.73             38.3          33.91
+IAH-MAF      Houston                        Midland               L-M          573.0        381.0           5            429.0      611.7     64.1      84.1         1.12           57984.0            5955.0                  59175.0       1552.0      223.0             12.93           1.74             38.9          33.23
+DTW-IND      Detroit                   Indianapolis               L-L          559.0        133.0           5            231.0      614.2     64.6      83.7         1.24           57230.0            7825.0                  57790.0       1573.0      223.0             12.76           1.76             39.9          31.99
+ATL-MEM      Atlanta                        Memphis               L-L          840.5        440.0           1            332.0      612.1     64.7      87.9         0.12           56444.0           14055.0                  56880.0       1595.0      223.0             12.59           1.79             26.5          47.44
+DCA-HSV   Washington                     Huntsville               L-L          302.5        189.0           2            613.0      648.8     65.8      83.5         2.89           56310.0            7401.0                  55191.0       1598.0      192.5             10.84           2.08             63.6          17.03
+ATL-CHS      Atlanta                     Charleston               L-L          824.0        219.0           2            259.0      594.8     64.5      91.6         0.24           55715.0           16886.0                  56376.0       1615.0      223.0             12.42           1.81             27.1          45.91
+CLT-JAX    Charlotte                   Jacksonville               L-L          680.5        190.0           3            328.0      591.1     65.4      83.5         0.29           54297.0            4390.0                  53854.0       1658.0      223.0             12.11           1.86             32.8          36.95
+CMH-PHL     Columbus                   Philadelphia               L-L          433.5        270.0           2            406.0      609.3     64.2      85.6         1.70           53695.0            7631.0                  54694.0       1676.0      223.0             11.97           1.88             51.4          23.28
+ATL-MDT      Atlanta                     Harrisburg               L-M          251.0        133.0           2            620.0      562.0     64.8      86.9         0.00           49878.0            6239.0                  50163.0       1804.0      192.5              9.60           2.34             76.7          12.52
+ATL-LIT      Atlanta                    Little Rock               L-L          506.0        161.0           3            453.0      566.5     65.9      90.5         0.20           49870.0            8974.0                  48792.0       1805.0      223.0             11.12           2.02             44.1          25.23
+CLT-ORF    Charlotte                        Norfolk               L-L          756.0        112.0           3            290.0      545.6     65.9      82.7         0.26           49710.0            6150.0                  48629.0       1811.0      223.0             11.09           2.03             29.5          37.58
+
+--- Q3 VIEW C: TOP 15 ELIGIBLE BY Q1 TOTAL MARKET PROFIT ---
+  route            city_a                         city_b airport_pair_type  rt_equiv_half  tk_pax_prim  n_carriers  avg_dist_oneway  fare_prim  avg_occ  otp_rate  cancel_rate  prof_per_rt_prim  ci95_prof_per_rt  prof_per_rt_shrunk_prim  be_rts_prim  ac_rt_qtr  ac_qtr_prof_prim  be_years_prim  ac_share_of_mkt  tot_prof_prim
+ATL-CLT           Atlanta                      Charlotte               L-L         1538.0        434.0           3            226.0      498.3     64.9      84.1         0.39           43301.0            5222.0                  43421.0       2078.0      223.0              9.66           2.33             14.5          66.60
+JFK-LAX          New York                    Los Angeles               L-L         3160.0       5829.0           4           2475.0      609.3     65.0      78.4         0.91           15746.0           10548.0                  15736.0       5716.0       85.0              1.34          16.81              2.7          49.76
+ATL-MEM           Atlanta                        Memphis               L-L          840.5        440.0           1            332.0      612.1     64.7      87.9         0.12           56444.0           14055.0                  56880.0       1595.0      223.0             12.59           1.79             26.5          47.44
+ATL-CHS           Atlanta                     Charleston               L-L          824.0        219.0           2            259.0      594.8     64.5      91.6         0.24           55715.0           16886.0                  56376.0       1615.0      223.0             12.42           1.81             27.1          45.91
+CLT-RIC         Charlotte                       Richmond               L-L          761.5        124.0           2            257.0      615.1     65.5      84.7         1.10           59064.0            5661.0                  58366.0       1524.0      223.0             13.17           1.71             29.3          44.98
+ATL-DCA           Atlanta                     Washington               L-L         1744.0       2118.0           5            547.0      399.2     65.0      82.6         1.80           24299.0            4234.0                  24262.0       3704.0      192.5              4.68           4.81             11.0          42.38
+ATL-RDU           Atlanta                 Raleigh/Durham               L-L         1240.5        974.0           2            356.0      423.3     65.3      87.0         0.20           32425.0            4796.0                  32163.0       2776.0      223.0              7.23           3.11             18.0          40.22
+CLT-ORF         Charlotte                        Norfolk               L-L          756.0        112.0           3            290.0      545.6     65.9      82.7         0.26           49710.0            6150.0                  48629.0       1811.0      223.0             11.09           2.03             29.5          37.58
+CLT-JAX         Charlotte                   Jacksonville               L-L          680.5        190.0           3            328.0      591.1     65.4      83.5         0.29           54297.0            4390.0                  53854.0       1658.0      223.0             12.11           1.86             32.8          36.95
+DFW-XNA Dallas-Fort Worth Fayetteville/Springdale/Rogers               L-M          758.5        204.0           2            280.0      501.0     65.3      82.1         0.98           48336.0            4685.0                  47993.0       1862.0      223.0             10.78           2.09             29.4          36.66
+CLT-PIT         Charlotte                     Pittsburgh               L-L          727.5        283.0           4            366.0      577.3     64.2      83.6         0.95           48756.0            6684.0                  49722.0       1846.0      223.0             10.87           2.07             30.7          35.47
+BHM-CLT        Birmingham                      Charlotte               L-L          582.5        136.0           2            350.0      626.7     65.6      79.2         1.94           58208.0            8160.0                  57412.0       1546.0      223.0             12.98           1.73             38.3          33.91
+ATL-SAV           Atlanta                       Savannah               L-L          769.0        117.0           1            214.0      488.1     65.6      88.5         0.00           43668.0           16402.0                  42989.0       2061.0      223.0              9.74           2.31             29.0          33.58
+IAH-MAF           Houston                        Midland               L-M          573.0        381.0           5            429.0      611.7     64.1      84.1         1.12           57984.0            5955.0                  59175.0       1552.0      223.0             12.93           1.74             38.9          33.23
+CLT-IND         Charlotte                   Indianapolis               L-L          698.0        217.0           3            427.0      552.8     65.0      82.8         0.71           47054.0            5632.0                  47080.0       1913.0      223.0             10.49           2.14             31.9          32.84
+
+--- NEAREST EXCLUDED HIGH-PROFIT ROUTES (WHY THEY FAILED PRE-COMMITTED SCREENS) ---
+Top 12 excluded by 1-Aircraft Quarterly Profit (with >= 100 RTs and >= 50 pax):
+  route airport_pair_type  rt_equiv_half  tk_pax_prim  fare_prim  otp_rate  cancel_rate  prof_per_rt_prim  ac_qtr_prof_prim  tot_prof_prim                                   fail_reason
+DTW-EVV               L-M          217.0         51.0 708.254902  0.857143     0.013636      73594.290633      1.641153e+07   1.596996e+07                        RT=217<250; pax=51<100
+CVG-DTW               L-L          425.5         63.0 702.984127  0.772033     0.005841      69177.653410      1.542662e+07   2.943509e+07                   pax=63<100; OTP=77.2%<78.1%
+ASE-IAH               L-M          251.0         71.0 843.718310  0.563745     0.093863      74291.301819      1.430108e+07   1.864712e+07 pax=71<100; OTP=56.4%<78.1%; canc=9.39%>=3.0%
+CLE-PHL               L-L          411.5        198.0 656.641414  0.852977     0.040793      61774.269581      1.377566e+07   2.542011e+07                              canc=4.08%>=3.0%
+BDL-PHL               L-L          397.0         80.0 623.662500  0.866499     0.031707      61465.986505      1.370691e+07   2.440200e+07                  pax=80<100; canc=3.17%>=3.0%
+ANC-SCC               L-M          120.5        171.0 674.169591  0.887967     0.012295      69624.878965      1.340279e+07   8.389798e+06                                    RT=120<250
+MSP-XNA               L-M          133.0         69.0 684.275362  0.849624     0.007463      67603.016986      1.301358e+07   8.991201e+06                        RT=133<250; pax=69<100
+ATL-SGF               L-L          341.0         62.0 736.322581  0.782991     0.002924      67400.265038      1.297455e+07   2.298349e+07                                    pax=62<100
+DTW-TYS               L-L          319.5         59.0 621.288136  0.876369     0.012365      56463.840920      1.259144e+07   1.804020e+07                                    pax=59<100
+ORD-XNA               L-M          531.0        193.0 679.404145  0.738230     0.078925      64777.281955      1.246963e+07   3.439674e+07             OTP=73.8%<78.1%; canc=7.89%>=3.0%
+CLT-CMH               L-L          649.5        156.0 616.403846  0.777521     0.009909      55270.550066      1.232533e+07   3.589822e+07                               OTP=77.8%<78.1%
+ALB-DTW               L-M          303.0         76.0 593.828947  0.826733     0.025723      54776.898423      1.221525e+07   1.659740e+07                                    pax=76<100
+
+Top 10 excluded by Total Market Profit:
+  route airport_pair_type  rt_equiv_half  tk_pax_prim   fare_prim  otp_rate  cancel_rate  prof_per_rt_prim  ac_qtr_prof_prim  tot_prof_prim                       fail_reason
+CLT-FLO               L-M          252.0          1.0 1999.000000  0.811508     0.038168     245253.820317      5.469160e+07   6.180396e+07       pax=1<100; canc=3.82%>=3.0%
+CLT-GSP               L-L          773.5          3.0  718.333333  0.850679     0.004505      74492.995691      1.661194e+07   5.762033e+07                         pax=3<100
+DCA-ORD               L-L         1847.5       1377.0  456.311547  0.773478     0.060036      28979.660241      5.578585e+06   5.353992e+07 OTP=77.3%<78.1%; canc=6.00%>=3.0%
+CLT-GSO               L-L          743.5          1.0  686.000000  0.837929     0.021711      70552.937754      1.573331e+07   5.245611e+07                         pax=1<100
+CLT-ILM               L-M          732.5         14.0  644.000000  0.846416     0.010135      69232.815700      1.543892e+07   5.071304e+07                        pax=14<100
+DFW-IAH               L-L         1477.5        756.0  432.462963  0.747547     0.007390      33620.886553      7.497458e+06   4.967486e+07                   OTP=74.8%<78.1%
+CHS-CLT               L-L          784.5         16.0  581.250000  0.827279     0.006962      55295.647470      1.233093e+07   4.337944e+07                        pax=16<100
+DCA-LGA               L-L         1679.5        806.0  376.339950  0.688300     0.051398      25633.093493      5.716180e+06   4.305078e+07 OTP=68.8%<78.1%; canc=5.14%>=3.0%
+MSP-ORD               L-L         1720.0       1331.0  387.833208  0.724419     0.047619      24297.537693      5.418351e+06   4.179176e+07 OTP=72.4%<78.1%; canc=4.76%>=3.0%
+MDT-PHL               L-M          397.0          1.0  909.000000  0.802267     0.034063     104006.475365      2.319344e+07   4.129057e+07       pax=1<100; canc=3.41%>=3.0%

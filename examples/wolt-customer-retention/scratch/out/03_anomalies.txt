@@ -1,0 +1,65 @@
+-- orphan purchase rows (user not in fp) by product line --
+    ('Restaurant', 2455, 358)
+    ('Retail store', 7690, 2976)
+-- all pu rows by product line -- [('Restaurant', 217099, 36682), ('Retail store', 10358, 4050)]
+-- orphan users: rows per user distribution (p50, p90, max) by product line majority --
+[(1.0, 6.0, 106)]
+-- concentration: top 5 orphan users' share of orphan rows --
+[(0.042582552981764416,)]
+-- retail pu rows: concentration among users (top-10 users share) --
+[(4050, 0.04286541803436957, 58)]
+-- retail pu rows by month, split cohort-user vs orphan --
+    (datetime.date(2020, 4, 1), 31, 331)
+    (datetime.date(2020, 5, 1), 194, 1269)
+    (datetime.date(2020, 6, 1), 262, 1244)
+    (datetime.date(2020, 7, 1), 405, 1136)
+    (datetime.date(2020, 8, 1), 616, 1385)
+    (datetime.date(2020, 9, 1), 817, 1579)
+    (datetime.date(2020, 10, 1), 343, 746)
+-- fp product line by month (users) --
+    (datetime.date(2020, 3, 1), 'Restaurant', 8157)
+    (datetime.date(2020, 3, 1), 'Retail store', 43)
+    (datetime.date(2020, 4, 1), 'Restaurant', 13851)
+    (datetime.date(2020, 4, 1), 'Retail store', 81)
+    (datetime.date(2020, 5, 1), 'Restaurant', 10486)
+    (datetime.date(2020, 5, 1), 'Retail store', 55)
+    (datetime.date(2020, 6, 1), 'Restaurant', 9117)
+    (datetime.date(2020, 6, 1), 'Retail store', 59)
+    (datetime.date(2020, 7, 1), 'Restaurant', 12829)
+    (datetime.date(2020, 7, 1), 'Retail store', 88)
+    (datetime.date(2020, 8, 1), 'Restaurant', 12380)
+    (datetime.date(2020, 8, 1), 'Retail store', 89)
+    (datetime.date(2020, 9, 1), 'Restaurant', 4002)
+    (datetime.date(2020, 9, 1), 'Retail store', 20)
+
+-- venues labelled with both product lines inside fp --
+[(11, 893, 45, 11, 881, 12)]
+-- per venue: minority-label share (venue anonymised by rank) --
+    (1, 336, 1, 'Restaurant', 'Restaurant')
+    (2, 278, 1, 'Restaurant', 'Restaurant')
+    (3, 146, 1, 'Restaurant', 'Restaurant')
+    (4, 43, 1, 'Restaurant', 'Restaurant')
+    (5, 33, 1, 'Restaurant', 'Restaurant')
+    (6, 18, 2, 'Retail store', 'Retail store')
+    (7, 16, 1, 'Retail store', 'Retail store')
+    (8, 12, 1, 'Restaurant', 'Restaurant')
+    (9, 5, 1, 'Retail store', 'Retail store')
+    (10, 3, 1, 'Retail store', 'Retail store')
+    (11, 3, 1, 'Retail store', 'Retail store')
+-- per-venue label flips over time? (fp, the 11 venues: label by month) --
+    (datetime.date(2020, 3, 1), 'Restaurant', 119)
+    (datetime.date(2020, 3, 1), 'Retail store', 3)
+    (datetime.date(2020, 4, 1), 'Restaurant', 188)
+    (datetime.date(2020, 4, 1), 'Retail store', 7)
+    (datetime.date(2020, 5, 1), 'Restaurant', 139)
+    (datetime.date(2020, 5, 1), 'Retail store', 5)
+    (datetime.date(2020, 6, 1), 'Restaurant', 138)
+    (datetime.date(2020, 6, 1), 'Retail store', 11)
+    (datetime.date(2020, 7, 1), 'Restaurant', 120)
+    (datetime.date(2020, 7, 1), 'Retail store', 5)
+    (datetime.date(2020, 8, 1), 'Restaurant', 108)
+    (datetime.date(2020, 8, 1), 'Retail store', 11)
+    (datetime.date(2020, 9, 1), 'Restaurant', 36)
+    (datetime.date(2020, 9, 1), 'Retail store', 3)
+-- fp Retail users at those venues vs other retail venues --
+[(45, 435)]

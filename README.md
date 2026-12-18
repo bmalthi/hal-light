@@ -40,9 +40,31 @@ scratch/         Saved SQL, Python scripts, intermediate outputs, review notes, 
 
 If you need to present the findings live, the optional **live-prep** skill generates private speaker notes from the finished analysis. It flags likely pushback, key assumptions, and next steps, separating what is directly backed by the data from what requires deeper methodological caveats.
 
+## Examples
+
+Three recorded runs on public datasets live in [`examples/`](examples/README.md), each preserving the complete workspace (`brief.html`, `map.md`, `methodology.md`, `run_log.md`, and `scratch/`):
+
+* **[Airline market entry and fleet allocation](examples/capital-one-airline/)** ([brief.html](examples/capital-one-airline/brief.html) · [map.md](examples/capital-one-airline/map.md) · [methodology.md](examples/capital-one-airline/methodology.md)) — `$450M` five-aircraft domestic route selection across `1.92M` flights and `1.17M` fare buckets.
+* **[Multi-vertical customer cohort retention](examples/wolt-customer-retention/)** ([brief.html](examples/wolt-customer-retention/brief.html) · [map.md](examples/wolt-customer-retention/map.md) · [retention_cohorts.sql](examples/wolt-customer-retention/retention_cohorts.sql)) — DuckDB cohort retention separating an October calendar shock, a `74%` unmatched-buyer gap, and an early-order extraction boundary.
+* **[City bike-share demand and fleet planning](examples/seoul-bike-demand/)** ([brief.html](examples/seoul-bike-demand/brief.html) · [map.md](examples/seoul-bike-demand/map.md) · [methodology.md](examples/seoul-bike-demand/methodology.md)) — rolling 39-week forecast backtest, day-ahead weather-error sensitivity, and weekly peak-capacity rule.
+
+Download any `brief.html` and open it locally in a browser for the rendered report and inline SVG charts; `map.md`, `methodology.md`, `run_log.md`, and `scratch/review/findings.md` render directly on GitHub. Upstream dataset links and rerun instructions are in [`examples/README.md`](examples/README.md).
+
 ## Why "Light"?
 
 Earlier iterations [architecture and trade-offs](design/architecture.md) enforced the analytical workflow through strict code contracts and an orchestration engine. In practice, that rigidity restricted what the agent could explore more than it improved accuracy. As frontier models got better at reasoning, giving the agent open-ended tool use with clear methodological rules worked better than a rigid pipeline.
+
+## Benchmarking
+
+Across **116 graded runs** on **6 multi-table analytical tasks**, we benchmarked raw coding agents against HAL Light using identical models, data files, and local SQL/Python tools, graded `0–10` on analytical and decision accuracy:
+
+![Analytical Score vs. API Cost per Run](benchmarks/assets/pareto_analytical.svg)
+
+* **Same accuracy at ~75% lower cost (~4× cheaper):** Around `$4–$6/run`, HAL Light averages `~7.9–8.4/10`—matching the `~8.2–8.4/10` average that raw models only reach at `$20–$28/run`.
+* **Higher ceiling and tighter consistency:** Above `$5/run`, HAL Light runs average **`8.8/10`** (clustering up to **`9.7/10`**, with `$5–$15` runs averaging **`8.9/10`**), whereas `$1–$9` raw runs scatter widely between `3.9` and `8.8/10`.
+* **Framing beats raw token spend:** Heavier raw runs frequently spend extra tokens elaborating a confounded comparison; HAL Light's lift comes from forcing grain checks, rival tests, and fresh-context review before conclusions harden.
+
+See [`benchmarks/`](benchmarks/README.md) for scoring criteria, failure modes, and caveats, or [`examples/`](examples/README.md) for complete recorded workspaces on public datasets.
 
 
 ## Setup and usage
@@ -75,11 +97,13 @@ In Codex, you can also invoke `$analyse`, `$dataviz`, or `$live-prep` directly.
 | `.claude/skills/analyse/references/` | Focused analytical guidance, consulted as the question and investigation require |
 | `.agents/skills/` | Symlinks for Codex skill discovery |
 | `design/` | [How HAL became Light](design/architecture.md) (architecture and trade-offs) |
+| `examples/` | Complete recorded HAL Light workspaces on public datasets (`brief.html`, `map.md`, logs, and `scratch/`) |
+| `benchmarks/` | Analytical-only evaluation results and cost-vs.-quality Pareto curve |
 | `tests/` | Offline behavior and security regression tests |
 
 `CLAUDE.md` routes analysis requests; `AGENTS.md` points to it; `pyproject.toml` and `uv.lock` define the environment. Generated output and personal Claude settings are git-ignored. See [CHANGELOG.md](CHANGELOG.md) for release notes and [NOTICE](NOTICE) for attributions.
 
-Root `workspaces/` stays git-ignored.
+Root `workspaces/` stays git-ignored; recorded workspaces under `examples/` are committed.
 
 ## License
 

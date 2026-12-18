@@ -1,0 +1,136 @@
+{
+ "rows": 8760,
+ "columns": {
+  "date": {
+   "null_or_blank": 0,
+   "distinct": 365,
+   "non_numeric": 8760,
+   "min": null,
+   "max": null,
+   "mean": null
+  },
+  "rented_bike_count": {
+   "null_or_blank": 0,
+   "distinct": 2166,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 3556.0,
+   "mean": 704.6020547945205
+  },
+  "_hour": {
+   "null_or_blank": 0,
+   "distinct": 24,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 23.0,
+   "mean": 11.5
+  },
+  "temperature": {
+   "null_or_blank": 0,
+   "distinct": 546,
+   "non_numeric": 0,
+   "min": -17.8,
+   "max": 39.4,
+   "mean": 12.882922374429233
+  },
+  "humidity": {
+   "null_or_blank": 0,
+   "distinct": 90,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 98.0,
+   "mean": 58.226255707762554
+  },
+  "wind_speed": {
+   "null_or_blank": 0,
+   "distinct": 65,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 7.4,
+   "mean": 1.7249086757990943
+  },
+  "visibility": {
+   "null_or_blank": 0,
+   "distinct": 1789,
+   "non_numeric": 0,
+   "min": 27.0,
+   "max": 2000.0,
+   "mean": 1436.825799086758
+  },
+  "dew_point_temperature": {
+   "null_or_blank": 0,
+   "distinct": 556,
+   "non_numeric": 0,
+   "min": -30.6,
+   "max": 27.2,
+   "mean": 4.073812785388147
+  },
+  "solar_radiation": {
+   "null_or_blank": 0,
+   "distinct": 345,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 3.52,
+   "mean": 0.5691107305936114
+  },
+  "rainfall": {
+   "null_or_blank": 0,
+   "distinct": 61,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 35.0,
+   "mean": 0.1486872146118721
+  },
+  "snowfall": {
+   "null_or_blank": 0,
+   "distinct": 51,
+   "non_numeric": 0,
+   "min": 0.0,
+   "max": 8.8,
+   "mean": 0.07506849315068483
+  },
+  "seasons": {
+   "null_or_blank": 0,
+   "distinct": 4,
+   "non_numeric": 8760,
+   "min": null,
+   "max": null,
+   "mean": null,
+   "levels": {
+    "Autumn": 2184,
+    "Spring": 2208,
+    "Summer": 2208,
+    "Winter": 2160
+   }
+  },
+  "holiday": {
+   "null_or_blank": 0,
+   "distinct": 2,
+   "non_numeric": 8760,
+   "min": null,
+   "max": null,
+   "mean": null,
+   "levels": {
+    "Holiday": 432,
+    "No Holiday": 8328
+   }
+  },
+  "functioning_day": {
+   "null_or_blank": 0,
+   "distinct": 2,
+   "non_numeric": 8760,
+   "min": null,
+   "max": null,
+   "mean": null,
+   "levels": {
+    "No": 295,
+    "Yes": 8465
+   }
+  }
+ },
+ "date_formats": {
+  "dd/mm/yyyy": 5520,
+  "iso": 0,
+  "total": 8760
+ }
+}

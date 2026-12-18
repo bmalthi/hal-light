@@ -1,0 +1,329 @@
+{
+ "i_same_users_gap": {
+  "users": 9312,
+  "median_days_first_to_return": 43.0,
+  "median_days_return_to_next": 13.0,
+  "share_first_return_within_7d": 0.030498,
+  "share_next_within_7d": 0.342569,
+  "share_first_return_within_14d": 0.084837,
+  "share_next_within_14d": 0.528887
+ },
+ "i_eligible_cohort_return_rates": {
+  "users": 22880,
+  "within_7d": 0.013942,
+  "days_1_30": 0.131425,
+  "days_31_60": 0.313024
+ },
+ "ii_pooled_excl_oct": [
+  {
+   "line": "Restaurant",
+   "k": 1,
+   "cohorts": 5,
+   "users": 58663,
+   "any": 0.248266,
+   "any_ci": [
+    0.244786,
+    0.251778
+   ],
+   "same": 0.24714,
+   "same_ci": [
+    0.243666,
+    0.250648
+   ]
+  },
+  {
+   "line": "Restaurant",
+   "k": 2,
+   "cohorts": 5,
+   "users": 54440,
+   "any": 0.342193,
+   "any_ci": [
+    0.338219,
+    0.34619
+   ],
+   "same": 0.341605,
+   "same_ci": [
+    0.337633,
+    0.3456
+   ]
+  },
+  {
+   "line": "Restaurant",
+   "k": 3,
+   "cohorts": 4,
+   "users": 41611,
+   "any": 0.31768,
+   "any_ci": [
+    0.313224,
+    0.322171
+   ],
+   "same": 0.317272,
+   "same_ci": [
+    0.312817,
+    0.32176
+   ]
+  },
+  {
+   "line": "Restaurant",
+   "k": 4,
+   "cohorts": 3,
+   "users": 32494,
+   "any": 0.285068,
+   "any_ci": [
+    0.280185,
+    0.290002
+   ],
+   "same": 0.284545,
+   "same_ci": [
+    0.279665,
+    0.289476
+   ]
+  },
+  {
+   "line": "Restaurant",
+   "k": 5,
+   "cohorts": 2,
+   "users": 22008,
+   "any": 0.274037,
+   "any_ci": [
+    0.268184,
+    0.279969
+   ],
+   "same": 0.273628,
+   "same_ci": [
+    0.267778,
+    0.279557
+   ]
+  },
+  {
+   "line": "Restaurant",
+   "k": 6,
+   "cohorts": 1,
+   "users": 8157,
+   "any": 0.269584,
+   "any_ci": [
+    0.260065,
+    0.279321
+   ],
+   "same": 0.269462,
+   "same_ci": [
+    0.259943,
+    0.279197
+   ]
+  },
+  {
+   "line": "Retail store",
+   "k": 1,
+   "cohorts": 5,
+   "users": 372,
+   "any": 0.36828,
+   "any_ci": [
+    0.320843,
+    0.418409
+   ],
+   "same": 0.177419,
+   "same_ci": [
+    0.141953,
+    0.21948
+   ]
+  },
+  {
+   "line": "Retail store",
+   "k": 2,
+   "cohorts": 5,
+   "users": 326,
+   "any": 0.457055,
+   "any_ci": [
+    0.403792,
+    0.511318
+   ],
+   "same": 0.266871,
+   "same_ci": [
+    0.221773,
+    0.317399
+   ]
+  },
+  {
+   "line": "Retail store",
+   "k": 3,
+   "cohorts": 4,
+   "users": 238,
+   "any": 0.37395,
+   "any_ci": [
+    0.314937,
+    0.436967
+   ],
+   "same": 0.176471,
+   "same_ci": [
+    0.133289,
+    0.229931
+   ]
+  },
+  {
+   "line": "Retail store",
+   "k": 4,
+   "cohorts": 3,
+   "users": 179,
+   "any": 0.307263,
+   "any_ci": [
+    0.244316,
+    0.378309
+   ],
+   "same": 0.122905,
+   "same_ci": [
+    0.082582,
+    0.179074
+   ]
+  },
+  {
+   "line": "Retail store",
+   "k": 5,
+   "cohorts": 2,
+   "users": 124,
+   "any": 0.330645,
+   "any_ci": [
+    0.254025,
+    0.417444
+   ],
+   "same": 0.120968,
+   "same_ci": [
+    0.074694,
+    0.190021
+   ]
+  },
+  {
+   "line": "Retail store",
+   "k": 6,
+   "cohorts": 1,
+   "users": 43,
+   "any": 0.27907,
+   "any_ci": [
+    0.167465,
+    0.426913
+   ],
+   "same": 0.139535,
+   "same_ci": [
+    0.065556,
+    0.272639
+   ]
+  }
+ ],
+ "ii_pooled_excl_oct_complete_cohorts_only": [
+  {
+   "line": "Restaurant",
+   "k": 1,
+   "any": 0.248266,
+   "users": 58663
+  },
+  {
+   "line": "Restaurant",
+   "k": 2,
+   "any": 0.338699,
+   "users": 46283
+  },
+  {
+   "line": "Restaurant",
+   "k": 3,
+   "any": 0.311801,
+   "users": 33454
+  },
+  {
+   "line": "Restaurant",
+   "k": 4,
+   "any": 0.282368,
+   "users": 24337
+  },
+  {
+   "line": "Restaurant",
+   "k": 5,
+   "any": 0.267706,
+   "users": 13851
+  },
+  {
+   "line": "Retail store",
+   "k": 1,
+   "any": 0.36828,
+   "users": 372
+  },
+  {
+   "line": "Retail store",
+   "k": 2,
+   "any": 0.448763,
+   "users": 283
+  },
+  {
+   "line": "Retail store",
+   "k": 3,
+   "any": 0.353846,
+   "users": 195
+  },
+  {
+   "line": "Retail store",
+   "k": 4,
+   "any": 0.286765,
+   "users": 136
+  },
+  {
+   "line": "Retail store",
+   "k": 5,
+   "any": 0.283951,
+   "users": 81
+  }
+ ],
+ "iii_cohort_level": [
+  {
+   "cohort": "2020-03-01",
+   "mean_gap_any": 0.099041,
+   "mean_gap_same": -0.114594,
+   "cells": 5
+  },
+  {
+   "cohort": "2020-04-01",
+   "mean_gap_any": 0.032041,
+   "mean_gap_same": -0.177272,
+   "cells": 5
+  },
+  {
+   "cohort": "2020-05-01",
+   "mean_gap_any": 0.064809,
+   "mean_gap_same": -0.075623,
+   "cells": 4
+  },
+  {
+   "cohort": "2020-06-01",
+   "mean_gap_any": 0.123757,
+   "mean_gap_same": -0.038915,
+   "cells": 3
+  },
+  {
+   "cohort": "2020-07-01",
+   "mean_gap_any": 0.132266,
+   "mean_gap_same": -0.054338,
+   "cells": 2
+  },
+  {
+   "cohort": "2020-08-01",
+   "mean_gap_any": 0.160956,
+   "mean_gap_same": -0.073787,
+   "cells": 1
+  }
+ ],
+ "iii_cohorts_retail_higher_any": 6,
+ "iii_cohorts_retail_higher_same": 0,
+ "iii_cohorts_compared": 6,
+ "iii_incl_oct_cohorts_retail_higher_any": 7,
+ "iii_incl_oct_cohorts_retail_higher_same": 0,
+ "iii_sign_test_one_sided_p_any": 0.015625,
+ "iv_retail_first_returners_retail_only_restaurant_only_both": [
+  60,
+  109,
+  108
+ ],
+ "iv_orphans_retail_only_restaurant_only_both": [
+  2953,
+  335,
+  23
+ ],
+ "iv_retail_first_users_total": 435,
+ "iv_restaurant_first_users_buying_retail_later": 906
+}

@@ -1,0 +1,56 @@
+{
+ "fleet_rule_weeks": 48,
+ "fleet_rule_exceed_share_overall": 0.297,
+ "fleet_rule_exceed_share_by_month": {
+  "1": 0.04,
+  "2": 0.59,
+  "3": 0.6,
+  "4": 0.48,
+  "5": 0.56,
+  "6": 0.47,
+  "7": 0.0,
+  "8": 0.26,
+  "9": 0.47,
+  "10": 0.0,
+  "11": 0.0
+ },
+ "fleet_rule_unserved_pct_of_18h_rentals_by_month": {
+  "1": 0.6,
+  "2": 11.7,
+  "3": 15.1,
+  "4": 6.9,
+  "5": 3.4,
+  "6": 2.0,
+  "7": 0.0,
+  "8": 2.7,
+  "9": 3.5,
+  "10": 0.0,
+  "11": 0.0
+ },
+ "weekly_change_trigger_breach_weeks": 6,
+ "weekly_change_trigger_breach_months": [
+  1,
+  2,
+  3,
+  3,
+  10,
+  11
+ ],
+ "daily_good_wape_per_draw": [
+  0.2395,
+  0.2433,
+  0.2333
+ ],
+ "daily_good_wape_mean_of_draws": 0.2387,
+ "daily_good_wape_of_averaged_pred": 0.221,
+ "daily_fair_wape_per_draw": [
+  0.2608,
+  0.2591,
+  0.2544
+ ],
+ "daily_fair_wape_mean_of_draws": 0.2581,
+ "daily_fair_wape_of_averaged_pred": 0.2298,
+ "n_hours": 5938,
+ "cov28_days_below_0.84": 1,
+ "cov28_min": 0.8395
+}

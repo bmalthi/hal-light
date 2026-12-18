@@ -1,0 +1,13 @@
+verify_brief.py --claims brief.html (re-run on final rebuild, after delta Delivery Audit)
+
+[h1] Demand follows the commute and the weather: dispatch from a 2-hour live forecast, roster crews from the weather forecast | quantifiers: every
+[bottomline] 1,766 [matched]; 2,171 [matched]; 1.13 [matched]; 2,450 [matched]; 15, 4.6, 18, 29, 24, 26, −20, 10, 5, 8 [weak match <3 sig figs] | quantifiers: only
+[h2] Workdays have two commute peaks, the evening one largest, and 04:00–07:00 is nearly empty in every season | quantifiers: every, largest
+[subclaim] 1,354; 1,766; 121; 1,186 [matched]
+[h2] Season and rain swing daily demand: summer days carry 4.6× winter's rentals, and wet hours drop to about a fifth | 4.6 [weak]
+[subclaim] 24,818; 22,175; 17,910; 5,413 [matched]
+[h2] Non-functioning days are recorded zeros, not low demand, and most fell in busy autumn | quantifiers: most
+[subclaim] 295 [matched]; 313,000 [matched]; 13, 4.8 [weak]
+[h2] Without a weather forecast, no day-ahead model clearly beat a trailing 28-day average; live counts and weather are what buy accuracy
+[subclaim] 28.7, 18.0 [matched]; 16, 18, 9 [weak] | quantifiers: all
+[rec] 2,450; 3,405; 637; 842; 5,978; 4,839 [matched]; 33, 9, 22, 0.53, 11, 13 [weak] | quantifiers: only

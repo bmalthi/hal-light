@@ -5,6 +5,8 @@ __pycache__/
 *.py[cod]
 /workspaces/
 /output/
+/examples/*/data/
+/examples/*/scratch/data/
 /dist/
 *.egg-info/
 # Publish the product skills; ignore all other local Claude state.

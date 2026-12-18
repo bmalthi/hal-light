@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul bike-share demand: forecasts and fleet plan</title>
+<style>
+  :root {
+    --ink: #222222;
+    --muted: #5c6470;
+    --accent: #2b6cb0;
+    --accent-soft: #f4f7fc;
+    --structural: #b54b2c;
+    --rule: #e4e7ec;
+    --row-alt: #f8f9fa;
+    --page: #ffffff;
+    --canvas: #f7f6f2;
+    --good: #1d7a3a;
+    --good-soft: #f6fbf6;
+    --good-rule: #cfe8cf;
+    --bad: #b42318;
+    --warn: #8a5a00;
+    --warn-rule: #d0a000;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .page {
+    max-width: 780px;
+    margin: 32px auto;
+    background: var(--page);
+    padding: 46px 56px 52px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  }
+  .kicker {
+    color: var(--structural);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 6px 0 6px;
+    font-size: 26px;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+  }
+  .byline {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .rule-bar {
+    width: 64px;
+    height: 3px;
+    background: var(--structural);
+    margin: 10px 0 18px;
+  }
+  .bottomline {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0;
+  }
+  .bottomline b { color: #000; }
+  h2 {
+    margin: 28px 0 6px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .lead {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  h3,
+  .subclaim {
+    margin: 16px 0 4px;
+    color: var(--accent);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tbl-title {
+    margin: 12px 0 4px;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .appendix {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix > h2 {
+    margin: 0 0 14px;
+    color: var(--structural);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .appendix .finding h3,
+  .appendix > h3 {
+    margin: 22px 0 6px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .backmatter {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix + .backmatter {
+    margin-top: 32px;
+    border-top: 1.5px solid var(--rule);
+  }
+  .backmatter > h2 {
+    margin: 22px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .backmatter > h2:first-child {
+    margin-top: 0;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 0 0 7px; }
+  .num {
+    color: #000;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .caveat {
+    color: var(--warn);
+    border-bottom: 1px dotted var(--warn-rule);
+  }
+  .finding { margin: 0 0 10px; }
+  .fig {
+    margin: 12px 0 16px;
+    text-align: center;
+  }
+  .fig svg,
+  .fig img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    --surface: #ffffff;
+  }
+  .fig figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: left;
+  }
+  table.bridge {
+    width: 100%;
+    margin: 8px 0 14px;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    font-size: 15px;
+  }
+  table.bridge th,
+  table.bridge td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.bridge thead th,
+  table.bridge tr:first-child:not(:has(td)) th {
+    border-bottom: 1.2px solid var(--ink);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  table.bridge tbody tr:last-child td,
+  table.bridge tr:last-child td {
+    border-bottom: 0;
+  }
+  table.bridge.striped tbody tr:nth-child(even):not(.pick) td {
+    background: var(--row-alt);
+  }
+  /* ── Table helpers: opt-in classes on top of table.bridge ─────────────────── */
+  table.bridge th.r,
+  table.bridge td.r {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  table.bridge.compact { font-size: 14px; }
+  table.bridge.tight { font-size: 12.5px; }
+  table.bridge.tight th { font-size: 10.5px; letter-spacing: 0; }
+  table.bridge.tight th,
+  table.bridge.tight td { padding: 6px 4px; }
+  /* items across the top, measures down the side: fixed widths stop one long cell
+     from pushing the table past its box */
+  table.bridge.across { table-layout: fixed; }
+  table.bridge.across th:first-child,
+  table.bridge.across td:first-child { width: 30%; }
+  table.bridge tr.total td {
+    border-top: 1.5px solid var(--ink);
+    font-weight: 700;
+  }
+  table.bridge tr.pick td { background: var(--accent-soft); }
+  .nw { white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .note {
+    margin: -4px 0 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .scroll { overflow-x: auto; }
+  /* external context: a figure fetched this run that frames a finding. Dashed and
+     grey so it never reads as one of the run's own results. */
+  .ext {
+    margin: 8px 0 14px;
+    padding: 10px 14px;
+    background: #fafafa;
+    border: 1px dashed #c9d1da;
+    font-size: 15px;
+  }
+  .ext .src { color: var(--muted); font-size: 12.5px; }
+  .up { color: var(--good); font-weight: 700; }
+  .down { color: var(--bad); font-weight: 700; }
+  .rec {
+    margin: 12px 0 18px;
+    padding: 14px 18px;
+    background: var(--good-soft);
+    border: 0;
+    border-left: 4px solid var(--good);
+    border-radius: 0;
+  }
+  .rec h2 {
+    margin-top: 0;
+    border: 0;
+    color: var(--good);
+  }
+  .method {
+    color: #3d4654;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  em { color: #000; }
+  code {
+    padding: 1px 4px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  @media screen and (max-width: 680px) {
+    body { font-size: 16px; }
+    .page { margin: 0; padding: 28px 22px 34px; border-radius: 0; }
+    table.bridge { font-size: 14px; }
+    table.bridge th,
+    table.bridge td { padding: 7px 6px; }
+    table.bridge.tight th,
+    table.bridge.tight td { padding: 5px 3px; }
+    .num { white-space: normal; }
+    .finding, .rec, .method { overflow-x: auto; }
+  }
+  /* ── Print / PDF ──────────────────────────────────────────────────────────
+     The on-screen "card" is a screen affordance; on paper the sheet IS the card.
+     The print rules preserve the document layout during browser export. */
+  @media print {
+    :root { color-scheme: light; }
+    @page { margin: 12mm; }
+    html, body { background: #fff !important; }
+    body {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important; /* keep callout & chart fills, not white */
+    }
+    .page {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: #fff;
+    }
+    /* never split a finding, chart, table row, or callout across a page fold */
+    .finding, .fig, figure, table.bridge, tr, img, svg,
+    .rec, .bottomline, .ext { break-inside: avoid; page-break-inside: avoid; }
+    .scroll { overflow: visible; }
+    /* don't strand a heading at the foot of a page */
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    /* opt-in hard page break: <div class="new-page"></div> */
+    .new-page { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="kicker">Fleet availability · Seoul bike share</div>
+  <h1>Demand follows the commute and the weather: dispatch from a 2-hour live forecast, roster crews from the weather forecast, and re-set fleet capacity every week</h1>
+  <div class="byline">System-wide hourly rentals, 1 Dec 2017 – 30 Nov 2018 (8,760 hours) · forecasts backtested week by week, Mar–Nov 2018</div>
+  <div class="rule-bar"></div>
+
+  <section class="bottomline">
+    <p>Workday rentals peak at 18:00 (<span class="num">1,766</span> an hour on average, <span class="num">15×</span> the 04:00 trough). Summer days carry <span class="num">4.6×</span> winter's rentals, and an hour with rain keeps only about <span class="num">18%</span> of a comparable dry hour's rentals.
+    <b>Plan in three layers.</b> Dispatch rebalancing from a 2-hours-ahead forecast on live counts (<span class="num">18%</span> hourly error vs <span class="num">29%</span> for a trailing 28-day average). Build the day-ahead crew plan on a weather forecast: without one, no day-ahead model clearly beat the 28-day average. Re-set on-street capacity each week to the recent 90th-percentile 18:00 workday demand plus a headroom learned from past weeks (<span class="num">2,171</span> × <span class="num">1.13</span> ≈ <span class="num">2,450</span> rentals an hour for the first week of December 2018), not to last winter's levels.</p>
+    <p>The data settles the demand patterns and the accuracy of the live-data and 28-day methods. Two things are labelled judgment. The weather-fed plan's ~24–26% assumes forecast errors that could not be measured here, because no forecast archive exists. How many bikes the demand needs depends on trip duration and stock-outs, which the file does not hold. Revisit the plan if the live forecast's 7-day bias stays outside −20% to +10% for 5 days in a row, or if the 28-day average beats the weather-fed plan over the first 8 weeks.</p>
+  </section>
+
+  <section class="finding" data-claim="scratch/03_diagnose.json">
+    <h2>Workdays have two commute peaks, the evening one largest, and 04:00–07:00 is nearly empty in every season</h2>
+    <p class="lead">Workday 08:00 1,354/h and 18:00 1,766/h vs 04:00 121/h; weekends peak once, at 17:00 (1,186/h)</p>
+    <p>The seven commute hours (07–09 and 17–20) carry <span class="num">46%</span> of workday rentals. Hours 04–06 run below a quarter of the peak hour in all eight season × day-type combinations, which makes them the natural window for redistribution and maintenance. Public holidays follow the weekend shape (hour-by-hour correlation 0.99 with weekends vs 0.71 with workdays), so plan their timing as weekends. Their daily level ran 0.87× weekends, on only 17 days.</p>
+    <figure class="fig">
+      <svg class="viz-hour_profile" viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Average rentals per hour by hour of day"><style>
+  .viz-hour_profile {
+    --surface: #fcfcfb; --ink-primary: #0b0b0b;
+    --ink-secondary: #52514e; --ink-muted: #72706b;
+    --grid: #e1e0d9; --baseline: #c3c2b7;
+    --c-blue: #2a78d6;
+    --c-orange: #eb6834;
+  }
+  .viz-hour_profile text { font-family: system-ui,-apple-system,'Segoe UI',sans-serif; }
+</style><rect x="0" y="0" width="680" height="330" fill="var(--surface)"/><text x="52" y="20" fill="var(--ink-primary)" font-size="14.5" font-weight="700">Average rentals per hour by hour of day</text><text x="52" y="37" fill="var(--ink-secondary)" font-size="12">Functioning hours, Dec 2017 - Nov 2018; 238 workdays, 98 weekend days</text><line x1="68" y1="272.7" x2="572" y2="272.7" stroke="var(--grid)" stroke-width="1"/><text x="60" y="276.2" fill="var(--ink-muted)" font-size="10.5" text-anchor="end">0</text><line x1="68" y1="213.0" x2="572" y2="213.0" stroke="var(--grid)" stroke-width="1"/><text x="60" y="216.5" fill="var(--ink-muted)" font-size="10.5" text-anchor="end">500</text><line x1="68" y1="153.2" x2="572" y2="153.2" stroke="var(--grid)" stroke-width="1"/><text x="60" y="156.7" fill="var(--ink-muted)" font-size="10.5" text-anchor="end">1,000</text><line x1="68" y1="93.5" x2="572" y2="93.5" stroke="var(--grid)" stroke-width="1"/><text x="60" y="97.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="end">1,500</text><text x="68.0" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">00</text><text x="89.9" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">01</text><text x="111.8" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">02</text><text x="133.7" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">03</text><text x="155.7" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">04</text><text x="177.6" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">05</text><text x="199.5" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">06</text><text x="221.4" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">07</text><text x="243.3" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">08</text><text x="265.2" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">09</text><text x="287.1" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">10</text><text x="309.0" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">11</text><text x="331.0" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">12</text><text x="352.9" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">13</text><text x="374.8" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">14</text><text x="396.7" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">15</text><text x="418.6" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">16</text><text x="440.5" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">17</text><text x="462.4" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">18</text><text x="484.3" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">19</text><text x="506.3" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">20</text><text x="528.2" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">21</text><text x="550.1" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">22</text><text x="572.0" y="292.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">23</text><text x="320.0" y="308.0" fill="var(--ink-secondary)" font-size="10.5" text-anchor="middle">Hour of day (start)</text><text x="14.0" y="160.0" transform="rotate(-90 14.0 160.0)" fill="var(--ink-secondary)" font-size="10.5" text-anchor="middle">Rentals per hour</text><path d="M 68.0,211.1 L 89.9,225.4 L 111.8,240.6 L 133.7,251.5 L 155.7,258.3 L 177.6,254.3 L 199.5,229.5 L 221.4,176.5 L 243.3,111.0 L 265.2,183.5 L 287.1,207.9 L 309.0,199.6 L 331.0,189.5 L 352.9,189.3 L 374.8,187.7 L 396.7,178.9 L 418.6,164.1 L 440.5,129.9 L 462.4,61.7 L 484.3,113.7 L 506.3,134.6 L 528.2,139.0 L 550.1,152.3 L 572.0,187.3" fill="none" stroke="var(--c-blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="68.0" cy="211.1" r="4" fill="var(--c-blue)" stroke="var(--surface)" stroke-width="2"/><circle cx="155.7" cy="258.3" r="4" fill="var(--c-blue)" stroke="var(--surface)" stroke-width="2"/><circle cx="243.3" cy="111.0" r="4" fill="var(--c-blue)" stroke="var(--surface)" stroke-width="2"/><circle cx="462.4" cy="61.7" r="4" fill="var(--c-blue)" stroke="var(--surface)" stroke-width="2"/><circle cx="572.0" cy="187.3" r="4" fill="var(--c-blue)" stroke="var(--surface)" stroke-width="2"/><path d="M 68.0,190.9 L 89.9,205.8 L 111.8,222.7 L 133.7,238.2 L 155.7,251.5 L 177.6,257.3 L 199.5,252.7 L 221.4,241.4 L 243.3,221.1 L 265.2,210.2 L 287.1,204.9 L 309.0,194.1 L 331.0,177.3 L 352.9,164.4 L 374.8,157.9 L 396.7,148.0 L 418.6,139.6 L 440.5,131.0 L 462.4,134.0 L 484.3,142.9 L 506.3,148.2 L 528.2,153.4 L 550.1,167.7 L 572.0,191.6" fill="none" stroke="var(--c-orange)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="68.0" cy="190.9" r="4" fill="var(--c-orange)" stroke="var(--surface)" stroke-width="2"/><circle cx="572.0" cy="191.6" r="4" fill="var(--c-orange)" stroke="var(--surface)" stroke-width="2"/><text x="580.0" y="190.8" fill="var(--ink-secondary)" font-size="11" font-weight="600">Workday</text><text x="580.0" y="203.8" fill="var(--ink-secondary)" font-size="11" font-weight="600">Weekend</text><text x="243.3" y="101.0" fill="var(--ink-secondary)" font-size="10.5" text-anchor="middle" font-weight="600">1,354</text><text x="462.4" y="51.7" fill="var(--ink-secondary)" font-size="10.5" text-anchor="middle" font-weight="600">1,766</text><text x="155.7" y="246.3" fill="var(--ink-secondary)" font-size="10.5" text-anchor="middle" font-weight="600">121</text></svg>
+      <figcaption>Mean rentals per hour over functioning hours only. Labelled points: workday morning peak, evening peak and overnight trough.</figcaption>
+    </figure>
+  </section>
+
+  <section class="finding" data-claim="scratch/03_diagnose.json">
+    <h2>Season and rain swing daily demand: summer days carry 4.6× winter's rentals, and wet hours drop to about a fifth</h2>
+    <p class="lead">Mean daily rentals: summer 24,818, autumn 22,175, spring 17,910, winter 5,413 (fully functioning days)</p>
+    <p>Rentals climb with temperature up to the 25–30°C band (1,238/h) and fall above 30°C. June is the peak month. July–August dip below June and September, a pattern consistent with hotter, wetter weeks, but this run did not isolate it. Rain effects below compare each rainy hour with dry hours at the same hour of day, month and day type. Randomly relabelled dry hours land at 0.98–1.03×, so every weather effect is far outside chance. The holiday effect is not: at 0.81× it sits at the edge of the 0.815–1.146× range for random workdays, on only 17 days.</p>
+    <figure class="fig">
+      <svg class="viz-month_daily" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Average daily rentals by month"><style>
+  .viz-month_daily {
+    --surface: #fcfcfb; --ink-primary: #0b0b0b;
+    --ink-secondary: #52514e; --ink-muted: #72706b;
+    --grid: #e1e0d9; --baseline: #c3c2b7;
+    --c-blue: #2a78d6;
+  }
+  .viz-month_daily text { font-family: system-ui,-apple-system,'Segoe UI',sans-serif; }
+</style><rect x="0" y="0" width="680" height="300" fill="var(--surface)"/><text x="48" y="20" fill="var(--ink-primary)" font-size="14.5" font-weight="700">Average daily rentals by month</text><text x="48" y="37" fill="var(--ink-secondary)" font-size="12">Fully functioning days only; Dec 2017 through Nov 2018</text><line x1="64" y1="260.0" x2="660" y2="260.0" stroke="var(--grid)" stroke-width="1"/><text x="58" y="263.5" fill="var(--ink-muted)" font-size="10" text-anchor="end">0</text><line x1="64" y1="193.7" x2="660" y2="193.7" stroke="var(--grid)" stroke-width="1"/><text x="58" y="197.2" fill="var(--ink-muted)" font-size="10" text-anchor="end">10,000</text><line x1="64" y1="127.5" x2="660" y2="127.5" stroke="var(--grid)" stroke-width="1"/><text x="58" y="131.0" fill="var(--ink-muted)" font-size="10" text-anchor="end">20,000</text><line x1="64" y1="61.2" x2="660" y2="61.2" stroke="var(--grid)" stroke-width="1"/><text x="58" y="64.7" fill="var(--ink-muted)" font-size="10" text-anchor="end">30,000</text><line x1="64" y1="260.0" x2="660" y2="260.0" stroke="var(--baseline)" stroke-width="1.5"/><path d="M76.8,260.0 L76.8,224.2 Q76.8,220.2 80.8,220.2 L96.8,220.2 Q100.8,220.2 100.8,224.2 L100.8,260.0 Z" fill="var(--c-blue)"/><text x="88.8" y="216.2" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">6,000</text><text x="88.8" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Dec</text><path d="M126.5,260.0 L126.5,232.2 Q126.5,228.2 130.5,228.2 L146.5,228.2 Q150.5,228.2 150.5,232.2 L150.5,260.0 Z" fill="var(--c-blue)"/><text x="138.5" y="224.2" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">4,800</text><text x="138.5" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Jan</text><path d="M176.2,260.0 L176.2,228.2 Q176.2,224.2 180.2,224.2 L196.2,224.2 Q200.2,224.2 200.2,228.2 L200.2,260.0 Z" fill="var(--c-blue)"/><text x="188.2" y="220.2" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">5,400</text><text x="188.2" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Feb</text><path d="M225.8,260.0 L225.8,182.5 Q225.8,178.5 229.8,178.5 L245.8,178.5 Q249.8,178.5 249.8,182.5 L249.8,260.0 Z" fill="var(--c-blue)"/><text x="237.8" y="174.5" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">12,300</text><text x="237.8" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Mar</text><path d="M275.5,260.0 L275.5,144.1 Q275.5,140.1 279.5,140.1 L295.5,140.1 Q299.5,140.1 299.5,144.1 L299.5,260.0 Z" fill="var(--c-blue)"/><text x="287.5" y="136.1" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">18,100</text><text x="287.5" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Apr</text><path d="M325.2,260.0 L325.2,107.6 Q325.2,103.6 329.2,103.6 L345.2,103.6 Q349.2,103.6 349.2,107.6 L349.2,260.0 Z" fill="var(--c-blue)"/><text x="337.2" y="99.6" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">23,600</text><text x="337.2" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">May</text><path d="M374.8,260.0 L374.8,65.9 Q374.8,61.9 378.8,61.9 L394.8,61.9 Q398.8,61.9 398.8,65.9 L398.8,260.0 Z" fill="var(--c-blue)"/><text x="386.8" y="57.9" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">29,900</text><text x="386.8" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Jun</text><path d="M424.5,260.0 L424.5,106.9 Q424.5,102.9 428.5,102.9 L444.5,102.9 Q448.5,102.9 448.5,106.9 L448.5,260.0 Z" fill="var(--c-blue)"/><text x="436.5" y="98.9" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">23,700</text><text x="436.5" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Jul</text><path d="M474.2,260.0 L474.2,124.8 Q474.2,120.8 478.2,120.8 L494.2,120.8 Q498.2,120.8 498.2,124.8 L498.2,260.0 Z" fill="var(--c-blue)"/><text x="486.2" y="116.8" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">21,000</text><text x="486.2" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Aug</text><path d="M523.8,260.0 L523.8,92.4 Q523.8,88.4 527.8,88.4 L543.8,88.4 Q547.8,88.4 547.8,92.4 L547.8,260.0 Z" fill="var(--c-blue)"/><text x="535.8" y="84.4" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">25,900</text><text x="535.8" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Sep</text><path d="M573.5,260.0 L573.5,108.3 Q573.5,104.3 577.5,104.3 L593.5,104.3 Q597.5,104.3 597.5,108.3 L597.5,260.0 Z" fill="var(--c-blue)"/><text x="585.5" y="100.3" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">23,500</text><text x="585.5" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Oct</text><path d="M623.2,260.0 L623.2,150.0 Q623.2,146.0 627.2,146.0 L643.2,146.0 Q647.2,146.0 647.2,150.0 L647.2,260.0 Z" fill="var(--c-blue)"/><text x="635.2" y="142.0" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">17,200</text><text x="635.2" y="276.0" fill="var(--ink-muted)" font-size="10.5" text-anchor="middle">Nov</text><text x="14.0" y="153.0" transform="rotate(-90 14.0 153.0)" fill="var(--ink-secondary)" font-size="10.5" text-anchor="middle">Rentals per day</text></svg>
+      <figcaption>Average rentals per fully functioning day, rounded to the nearest 100.</figcaption>
+    </figure>
+    <div class="tbl-title">Rentals relative to comparable baseline hours or days</div>
+    <table class="bridge compact">
+      <thead><tr><th>Condition</th><th class="r">Rentals vs baseline</th><th class="r">Sample</th></tr></thead>
+      <tbody>
+<tr><td>Any rain in the hour</td><td class="r">0.18×</td><td class="r">497 hours</td></tr>
+<tr><td>Light rain (under 2 mm)</td><td class="r">0.23×</td><td class="r">325 hours</td></tr>
+<tr><td>Heavier rain (2 mm or more)</td><td class="r">0.10×</td><td class="r">172 hours</td></tr>
+<tr><td>Snowfall recorded</td><td class="r">0.62×</td><td class="r">420 hours</td></tr>
+<tr><td>Rainy day, 5 mm or more (daily total)</td><td class="r">0.53×</td><td class="r">47 days</td></tr>
+<tr><td>Public holiday vs workday, same month (daily total)</td><td class="r">0.81×</td><td class="r">17 days (thin)</td></tr>
+<tr><td>Public holiday vs weekend, same month (daily total)</td><td class="r">0.87×</td><td class="r">17 days (thin)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="finding" data-claim="scratch/06_ops_metrics.json">
+    <h2>Non-functioning days are recorded zeros, not low demand, and most fell in busy autumn</h2>
+    <p class="lead">13 days (295 hours) with the service off; a rough model estimate puts the missed rentals near 313,000, about 4.8% of the year's potential</p>
+    <p>Every hour flagged non-functioning records exactly zero rentals, and every zero-rental hour is non-functioning. 11 of the 13 days fell in September–November, when an average day carried 22,175 rentals, against 5,413 in winter. These hours are excluded from every demand figure and model here. Left in, they would read as demand collapses. The data records no reason for the outages, so whether they could have been scheduled is unknown.</p>
+  </section>
+
+  <section class="finding" data-claim="scratch/04_backtest_metrics.json">
+    <h2>Without a weather forecast, no day-ahead model clearly beat a trailing 28-day average; live counts and weather are what buy accuracy</h2>
+    <p class="lead">Hourly error: 28-day average 28.7% → 2-hours-ahead live model 18.0%, better in 16 of 18 later-half weeks and in all 9 test months</p>
+    <p>Each method was refitted every week on all earlier data and scored on the following week, which mimics deployment. Every method was scored on the same 5,938 functioning hours. Without target-day weather, a day-ahead model at best matched the plain 28-day average: calendar only scored <span class="num">28.1%</span>, and adding yesterday's weather made it worse (<span class="num">35.2%</span>). Day-to-day swings come mostly from the target day's weather, which only a forecast can supply. Fed daily weather forecasts with illustrative errors, the day-ahead model reached <span class="num">23.9%</span>–<span class="num">25.8%</span>, and <span class="num">21.6%</span> if the day's weather were known exactly. The 2-hours-ahead model reads live counts and weather from the hour that has just closed and beat the 28-day average in 16 of 18 weeks of the later half (Aug–Nov), with <span class="num">14.7%</span> vs <span class="num">23.9%</span>. With a full 3-hour lead it scores <span class="num">21.4%</span>.</p>
+    <figure class="fig">
+      <svg class="viz-accuracy" viewBox="0 0 680 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hourly forecast error by method"><style>
+  .viz-accuracy {
+    --surface: #fcfcfb; --ink-primary: #0b0b0b;
+    --ink-secondary: #52514e; --ink-muted: #72706b;
+    --grid: #e1e0d9; --baseline: #c3c2b7;
+    --mark-muted: #c3c2b7;
+    --c-blue: #2a78d6;
+    --c-orange: #eb6834;
+  }
+  .viz-accuracy text { font-family: system-ui,-apple-system,'Segoe UI',sans-serif; }
+</style><rect x="0" y="0" width="680" height="366" fill="var(--surface)"/><text x="16" y="20" fill="var(--ink-primary)" font-size="14.5" font-weight="700">Hourly forecast error by method</text><text x="16" y="37" fill="var(--ink-secondary)" font-size="12">Weighted absolute % error, 39 weekly folds Mar-Nov 2018, 5,938 functioning hours</text><path d="M230.0,50.0 L562.2,50.0 Q566.2,50.0 566.2,54.0 L566.2,62.0 Q566.2,66.0 562.2,66.0 L230.0,66.0 Z" fill="var(--mark-muted)"/><text x="222" y="63.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Same hour last week</text><text x="572.2" y="63.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">34.9%</text><path d="M230.0,80.0 L565.1,80.0 Q569.1,80.0 569.1,84.0 L569.1,92.0 Q569.1,96.0 565.1,96.0 L230.0,96.0 Z" fill="var(--mark-muted)"/><text x="222" y="93.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Day-ahead + yesterday&#x27;s weather</text><text x="575.1" y="93.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">35.2%</text><path d="M230.0,110.0 L496.7,110.0 Q500.7,110.0 500.7,114.0 L500.7,122.0 Q500.7,126.0 496.7,126.0 L230.0,126.0 Z" fill="var(--c-blue)"/><text x="222" y="123.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Day-ahead, calendar only</text><text x="506.7" y="123.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">28.1%</text><path d="M230.0,140.0 L502.5,140.0 Q506.5,140.0 506.5,144.0 L506.5,152.0 Q506.5,156.0 502.5,156.0 L230.0,156.0 Z" fill="var(--c-blue)"/><text x="222" y="153.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Trailing 28-day average</text><text x="512.5" y="153.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">28.7%</text><path d="M230.0,170.0 L474.6,170.0 Q478.6,170.0 478.6,174.0 L478.6,182.0 Q478.6,186.0 474.6,186.0 L230.0,186.0 Z" fill="var(--c-orange)"/><text x="222" y="183.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Day-ahead + fair forecast*</text><text x="484.6" y="183.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">25.8%</text><path d="M230.0,200.0 L456.3,200.0 Q460.3,200.0 460.3,204.0 L460.3,212.0 Q460.3,216.0 456.3,216.0 L230.0,216.0 Z" fill="var(--c-orange)"/><text x="222" y="213.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Day-ahead + good forecast*</text><text x="466.3" y="213.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">23.9%</text><path d="M230.0,230.0 L434.1,230.0 Q438.1,230.0 438.1,234.0 L438.1,242.0 Q438.1,246.0 434.1,246.0 L230.0,246.0 Z" fill="var(--mark-muted)"/><text x="222" y="243.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Day-ahead + perfect daily weather</text><text x="444.1" y="243.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">21.6%</text><path d="M230.0,260.0 L391.7,260.0 Q395.7,260.0 395.7,264.0 L395.7,272.0 Q395.7,276.0 391.7,276.0 L230.0,276.0 Z" fill="var(--mark-muted)"/><text x="222" y="273.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">Day-ahead + perfect hourly weather</text><text x="401.7" y="273.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">17.2%</text><path d="M230.0,290.0 L432.2,290.0 Q436.2,290.0 436.2,294.0 L436.2,302.0 Q436.2,306.0 432.2,306.0 L230.0,306.0 Z" fill="var(--c-blue)"/><text x="222" y="303.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">3 hours ahead, live data</text><text x="442.2" y="303.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">21.4%</text><path d="M230.0,320.0 L399.4,320.0 Q403.4,320.0 403.4,324.0 L403.4,332.0 Q403.4,336.0 399.4,336.0 L230.0,336.0 Z" fill="var(--c-blue)"/><text x="222" y="333.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">2 hours ahead, live data</text><text x="409.4" y="333.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">18.0%</text></svg>
+      <figcaption>Blue: runnable from data the operator holds. Orange: needs a weather forecast (*illustrative forecast-error sizes, since actual forecast skill is not in the data). Grey: reference methods and an unreachable ceiling that assumes perfectly known hourly weather.</figcaption>
+    </figure>
+    <div class="tbl-title">Predictors and when each is known</div>
+    <table class="bridge compact">
+      <thead><tr><th>Predictor</th><th>Day-ahead plan (issued midnight)</th><th>2-hours-ahead dispatch</th></tr></thead>
+      <tbody>
+        <tr><td>Hour, weekday, public-holiday calendar</td><td>Known</td><td>Known</td></tr>
+        <tr><td>Rentals up to yesterday; trailing 28-day hourly average</td><td>Known</td><td>Known</td></tr>
+        <tr><td>Rentals and weather in the hour just closed</td><td>Not yet</td><td>Known</td></tr>
+        <tr><td>Yesterday's observed weather</td><td>Known</td><td>Known</td></tr>
+        <tr><td>Target-hour temperature, rain, humidity</td><td>Only as a forecast</td><td>Not used</td></tr>
+        <tr><td>Whether the service will be running</td><td>Only if the outage is planned</td><td>Known</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Note: realized target-hour weather was used only for the grey ceiling row, never in a method recommended for use.</p>
+  </section>
+
+  <section class="rec">
+    <h2>Recommendation</h2>
+    <table class="bridge compact">
+      <thead><tr><th>Layer</th><th>Run it on</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Fleet capacity, weekly</td><td>Recent 18:00 demand × learned headroom</td><td>Size on-street bikes to that demand (<span class="nw">≈2,450/h</span> for the week of 3 Dec 2018; June peaked at 3,405/h) times average trip length, plus station buffer. Backtested, the headroom cut hours short of capacity from 33% to 9%, for about 22% more capacity. The shortfalls that remain fall in the February–March ramp-up (already under way by mid-February, the earliest week tested), so step capacity up by early February, ahead of the signal. Do not cut to last winter's 637–842/h until the weekly signal itself falls.</td></tr>
+        <tr><td>Crew roster, day-ahead</td><td>Weather-fed day-ahead forecast</td><td>Size street crews to the forecast. On days with 5 mm+ of rain forecast, expect about half a dry day's rentals (0.53×) and move crews to workshop work.</td></tr>
+        <tr><td>Rebalancing dispatch, intraday</td><td>2-hours-ahead live forecast, with its 90th-percentile band</td><td>Stage bikes before 07:00 and before 17:00 on workdays. On weekends, pre-position by noon for the 13:00–20:00 plateau. Size to the upper band at peaks: it covered 90% of workday peak hours.</td></tr>
+        <tr><td>Maintenance and redistribution</td><td>Hour-of-day profile</td><td>Use 04:00–07:00 daily. Do heavy maintenance in December–January (averages of 5,978 and 4,839 rentals/day) and finish it by early February, before the ramp-up. Use only bikes beyond the weekly capacity setting: last winter's levels may understate this one.</td></tr>
+        <tr><td>Planned downtime</td><td>Seasonal profile</td><td>If any outages are plannable, schedule them in December–January rather than September–November, which held 11 of the 13 outage days. Outage causes are not recorded, so this applies only to plannable work.</td></tr>
+      </tbody>
+    </table>
+    <p><b>What rests on data vs judgment.</b> Peak timing, seasonal and rain effects, and the forecast errors come from this data. Converting demand into bike counts, the station buffer, and the forecast-error sizes behind the orange bars are labelled judgment (see the appendix table). <b>Next evidence:</b> starting now, archive each day's issued weather forecast and log empty-dock and full-dock minutes per station. After 8 weeks, the first shows the real day-ahead accuracy and the second shows where rentals understate demand.</p>
+  </section>
+
+  <section class="finding" data-claim="scratch/11_review_fixes.json">
+    <h2>A demand model misleads where rentals stop measuring demand, where weather is forecast rather than known, and when the demand level shifts</h2>
+    <ul>
+      <li><b>Rentals are served demand.</b> When a station runs empty, the lost trip never appears, so a model trained on rentals understates peak need exactly where bikes are short. The system-wide upper tail shows no ceiling (31 hours at or above 3,000/h, 1 above 3,500/h), but station stock-outs cannot be seen in system totals.</li>
+      <li><b>Known vs forecast weather.</b> With perfectly known hourly weather the error would be 17.2%. With weather known only at daily resolution it is 21.6%, and with forecast-like daily errors 23.9%–25.8%. A model trained on observed weather looks better in testing than it will on live forecasts. On rainy days, when staffing changes matter most, even the day-ahead model with perfect daily weather was 45% wrong vs 50% for the 28-day average and 30% for the 2-hour model.</li>
+      <li><b>One year cannot separate season from growth.</b> At matched temperatures, late November 2018 ran 1.8× early December 2017. That is outside the 0.9–1.35× range of neighbouring fortnights, but rests on only 65 matched hours. Last winter's levels may therefore understate next winter, which is why capacity follows the weekly signal.</li>
+      <li><b>Trailing methods lag transitions.</b> The 28-day average's weekly bias ranged from -32% to +27% (5th–95th percentile). Its worst month was April, at 43% error, as demand climbed.</li>
+      <li><b>Outage zeros, holidays and system totals.</b> Zeros must stay out of training. Holiday estimates rest on 17 days. System-wide totals say nothing about which stations need rebalancing: that needs station-level flows.</li>
+      <li><b>Feedback.</b> Better rebalancing raises rentals at stations that used to run dry, so later rentals partly reflect the plan, not just demand.</li>
+    </ul>
+    <div class="tbl-title">Drift and service monitors (2-hours-ahead forecast and fleet capacity), with thresholds from their own backtests</div>
+    <table class="bridge compact">
+      <thead><tr><th>Signal</th><th class="r">Normal (backtest median)</th><th>Alert when</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>7-day bias (forecast − actual) / actual</td><td class="r">-5.4%</td><td>Outside -20% to +10% for 5+ days in a row</td><td>Retrain on latest data; dispatch from the 28-day hour average meanwhile</td></tr>
+        <tr><td>7-day weighted error</td><td class="r">18.3%</td><td>Above 31% for 5+ days in a row</td><td>Same</td></tr>
+        <tr><td>28-day share of hours under the upper band</td><td class="r">93.5%</td><td>Below 83.5%</td><td>Recompute the band from the latest 8 weeks</td></tr>
+        <tr><td>4-week share of workday 18:00 hours above set fleet capacity</td><td class="r">0%</td><td>Above 25%</td><td>Step capacity up that week, ahead of the trailing signal</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Note: breaches of the bias and error bands alone occurred on 14 and 13 backtest days, in runs of at most 4 days. The 5-day rule was set from that same backtest, so it never fired there by construction, and its live false-alarm rate is untested. The first alert can come about 11 days after go-live. The fleet alert fired only during the February–April ramp-up, on 36 days when capacity really was short. With continuous history it trips about a week into a ramp.</p>
+  </section>
+
+  <h2>Watch Items</h2>
+  <ul>
+    <li>If more than a quarter of workday 18:00 hours over four weeks exceed capacity, add bikes that week rather than waiting for the trailing signal. This is most likely in the spring ramp-up, already under way by mid-February.</li>
+    <li>If live weather forecasts score worse than the 28-day average over the first 8 weeks, drop the weather-fed day-ahead model and plan crews from the 28-day average. In the backtest its margin was only about 3–5 points with forecast-like errors.</li>
+    <li>If station logs show frequent empty docks at peaks, raise peak capacity above the forecast, because forecasts trained on rentals understate demand there.</li>
+    <li>If outage causes turn out to be plannable, move that work out of September–November.</li>
+  </ul>
+
+  <section class="appendix">
+    <h2>Appendix: Supporting Results</h2>
+
+    <section class="finding" data-claim="scratch/06_planning_table.csv">
+      <h3>Seasonal planning baseline: average and 90th-percentile rentals per hour by time block</h3>
+      <p class="lead">Each cell shows average rentals per hour with the 90th percentile (P90) beneath, over functioning hours, Dec 2017 – Nov 2018. Use as a floor if growth continues.</p>
+      <div class="scroll">
+      <table class="bridge tight">
+        <thead><tr><th>Season</th><th>Day type</th><th class="r">00–05</th><th class="r">07–09</th><th class="r">10–16</th><th class="r">17–20</th><th class="r">21–23</th></tr></thead>
+        <tbody>
+<tr><td>Spring</td><td>workday</td><td class="r">222<br><span class="sub">P90 502</span></td><td class="r">959<br><span class="sub">P90 1,810</span></td><td class="r">806<br><span class="sub">P90 1,255</span></td><td class="r">1,450<br><span class="sub">P90 2,402</span></td><td class="r">910<br><span class="sub">P90 1,643</span></td></tr>
+<tr><td>Spring</td><td>weekend / holiday</td><td class="r">305<br><span class="sub">P90 700</span></td><td class="r">384<br><span class="sub">P90 760</span></td><td class="r">962<br><span class="sub">P90 1,790</span></td><td class="r">1,066<br><span class="sub">P90 2,088</span></td><td class="r">715<br><span class="sub">P90 1,515</span></td></tr>
+<tr><td>Summer</td><td>workday</td><td class="r">433<br><span class="sub">P90 891</span></td><td class="r">1,281<br><span class="sub">P90 2,027</span></td><td class="r">855<br><span class="sub">P90 1,251</span></td><td class="r">1,911<br><span class="sub">P90 2,810</span></td><td class="r">1,525<br><span class="sub">P90 2,183</span></td></tr>
+<tr><td>Summer</td><td>weekend / holiday</td><td class="r">606<br><span class="sub">P90 1,092</span></td><td class="r">612<br><span class="sub">P90 920</span></td><td class="r">1,030<br><span class="sub">P90 1,698</span></td><td class="r">1,672<br><span class="sub">P90 2,366</span></td><td class="r">1,417<br><span class="sub">P90 2,022</span></td></tr>
+<tr><td>Autumn</td><td>workday</td><td class="r">332<br><span class="sub">P90 678</span></td><td class="r">1,243<br><span class="sub">P90 2,099</span></td><td class="r">912<br><span class="sub">P90 1,304</span></td><td class="r">1,686<br><span class="sub">P90 2,498</span></td><td class="r">1,087<br><span class="sub">P90 1,795</span></td></tr>
+<tr><td>Autumn</td><td>weekend / holiday</td><td class="r">452<br><span class="sub">P90 882</span></td><td class="r">496<br><span class="sub">P90 829</span></td><td class="r">1,160<br><span class="sub">P90 1,850</span></td><td class="r">1,415<br><span class="sub">P90 2,069</span></td><td class="r">1,038<br><span class="sub">P90 1,566</span></td></tr>
+<tr><td>Winter</td><td>workday</td><td class="r">95<br><span class="sub">P90 178</span></td><td class="r">388<br><span class="sub">P90 654</span></td><td class="r">261<br><span class="sub">P90 381</span></td><td class="r">379<br><span class="sub">P90 602</span></td><td class="r">232<br><span class="sub">P90 345</span></td></tr>
+<tr><td>Winter</td><td>weekend / holiday</td><td class="r">121<br><span class="sub">P90 238</span></td><td class="r">120<br><span class="sub">P90 222</span></td><td class="r">268<br><span class="sub">P90 435</span></td><td class="r">243<br><span class="sub">P90 400</span></td><td class="r">176<br><span class="sub">P90 288</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="finding" data-claim="scratch/13_fleet_rule.json">
+      <h3>A trailing capacity rule without headroom falls short of demand in a third of workday 18:00 hours</h3>
+      <p class="lead">Weekly capacity backtested on workday 18:00 rentals, 42 weeks from 12 Feb to 30 Nov 2018 (190 hours). February covers only 12–28 Feb. Headroom is learned only from earlier weeks.</p>
+      <table class="bridge compact">
+        <thead><tr><th>Capacity rule</th><th class="r">Hours over capacity</th><th class="r">18:00 rentals unserved</th><th class="r">Capacity ÷ actual</th><th>Where shortfalls fall</th></tr></thead>
+        <tbody>
+          <tr><td>Trailing 28-day 90th percentile</td><td class="r">33%</td><td class="r">3.4%</td><td class="r">1.23</td><td>February–June, August and September</td></tr>
+          <tr class="pick"><td>Same × learned headroom (0.92–1.34)</td><td class="r">8.9%</td><td class="r">0.7%</td><td class="r">1.50</td><td>February (82%) and March (38%) only</td></tr>
+        </tbody>
+      </table>
+      <p>With headroom, 15.7% of February and 5.6% of March 18:00 rentals still went unserved. That is the gap the early-February step-up has to cover. From April to November the rule over-supplied (capacity 1.44–1.68× actual), because the learned headroom never forgets the spring ramp. A headroom learned over a rolling window could trim this, but it was not tested.</p>
+      <p class="note">Note: "unserved" assumes no rental above the capacity line would happen, a simplification. Whether the extra capacity pays depends on bike holding cost against the value of a lost rental, neither of which is in the data.</p>
+    </section>
+
+    <section class="finding" data-claim="scratch/12_brief_numbers.json">
+      <h3>Converting peak demand into bikes in use depends on trip length, which the data does not hold</h3>
+      <p class="lead">Bikes in use at once ≈ rentals per hour × average trip minutes ÷ 60. Trip lengths below are illustrative judgment, not data.</p>
+      <table class="bridge compact">
+        <thead><tr><th>Workday 18:00 demand basis</th><th class="r">90th pct rentals/h</th><th class="r">15-min trips</th><th class="r">25-min trips</th><th class="r">40-min trips</th></tr></thead>
+        <tbody>
+<tr><td>Capacity rule, week of 3 Dec 2018 (with headroom)</td><td class="r">2,449</td><td class="r">612</td><td class="r">1,020</td><td class="r">1,633</td></tr>
+<tr><td>Latest trailing 28 days (30 Nov 2018)</td><td class="r">2,171</td><td class="r">543</td><td class="r">905</td><td class="r">1,448</td></tr>
+<tr><td>June 2018 (peak month)</td><td class="r">3,405</td><td class="r">851</td><td class="r">1,419</td><td class="r">2,270</td></tr>
+<tr><td>September 2018</td><td class="r">3,269</td><td class="r">817</td><td class="r">1,362</td><td class="r">2,179</td></tr>
+<tr><td>Winter 2017-18 (highest month)</td><td class="r">842</td><td class="r">210</td><td class="r">351</td><td class="r">561</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Note: add station buffer stock on top. Its size depends on stock-out data not in this file.</p>
+    </section>
+
+    <section class="finding" data-claim="scratch/05_ablation_weather_noise.json">
+      <h3>Day-ahead models without target-day weather at best match the 28-day average, and yesterday's weather makes them worse</h3>
+      <p>Building up the day-ahead model on the same hours: calendar only 28.1%; adding demand history 29.0%; adding yesterday's weather 35.2%, against the 28-day average at 28.7%. A first version predicting raw counts failed worse (38.6%, -13% bias): tree models cannot forecast above levels they have seen, and demand rose through spring. All models were therefore re-specified to predict the ratio to the 28-day average. That choice was made on Mar–Jul and confirmed on Aug–Nov, where the 2-hour model scored 14.7% vs 16.4% for the raw-count version (13 of 18 weeks).</p>
+    </section>
+
+    <section class="finding" data-claim="scratch/11_review_fixes.json">
+      <h3>The upper band is about right overall and slightly thin at workday peaks</h3>
+      <p>The band constant came only from earlier weeks. On the 5,602 banded hours, actual rentals fell under the 2-hour model's upper band in 93.0% of hours (89.8% at workday peaks, 93.7% off-peak), against a 90% target.</p>
+    </section>
+
+    <section class="finding" data-claim="scratch/08_independent_recompute.json">
+      <h3>Data checks passed, and the headline figures reproduce by an independent query</h3>
+      <p>8,760 rows match 8,760 distinct date-hour keys: 365 days × 24 hours, no gaps, no nulls, and dates parsed day-first with zero failures. Humidity reads 0 in 17 hours over 5 days in May 2018 (likely a sensor fault, kept). Visibility is capped at 2,000. A separate SQL query from the raw file reproduces total rentals (6,172,314), the four seasonal daily averages, and the 28-day average's 28.7% error on the same 5,938 hours.</p>
+    </section>
+  </section>
+
+  <section class="backmatter">
+    <h2>Methodology &amp; Technical Details</h2>
+    <div class="method">
+      <p>Source: data.csv, 8,760 hourly system-wide records (rented bike count, hour, temperature, humidity, wind, visibility, dew point, solar radiation, rainfall, snowfall, season, holiday, functioning day), 1 Dec 2017 – 30 Nov 2018. The file does not contain station-level flows, fleet size, trip duration, stock-outs, weather forecasts, outage reasons or a second year, so those parts of the question are answered as labelled judgment or monitoring steps. Demand figures use the 8,465 functioning hours. Weather effects are ratios of mean rentals inside hour × month × day-type strata, weighted by treated hours, with a random-relabel placebo. Holiday effects use month-matched daily totals with a random-workday placebo.</p>
+      <p>Forecasts: rolling-origin backtest, 39 weekly folds (5 Mar – 30 Nov 2018), expanding window, refitted weekly, scored on a common set of 5,938 functioning hours. Not scored: 295 non-functioning hours, and 271 functioning hours (mostly right after outages) that lacked baseline history. Metric: weighted absolute percentage error (sum of absolute errors ÷ sum of actuals) and signed bias. Models: gradient-boosted trees with Poisson loss and fixed hyperparameters, predicting the ratio to the trailing 28-day same-hour × workday/non-workday average (Poisson offset). Weather what-ifs feed the day-ahead model daily-resolution weather (daily temperature, humidity, wind, rain, snow) with day-level temperature (±1.5/3°C) and humidity error, and drop or invent rainy days (20/40% missed, 10/20% false alarms). Each noise draw was scored separately and the three draws averaged. These error sizes are illustrative, not measured. Fleet capacity rule: trailing 28-day 90th percentile of workday 18:00 rentals (as of the day before each Monday) × the 90th percentile of actual-to-trailing ratios over all earlier weeks. The 90th-percentile band is ŷ + c√ŷ, with c taken from earlier folds' standardized residuals. Monitor thresholds come from the 2-hour model's own out-of-sample residuals on calendar-day windows.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

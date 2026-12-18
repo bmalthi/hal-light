@@ -1,0 +1,50 @@
+=== SHEET: Dataset Metadata ===
+R1: Dataset Name | Description
+R2: Airport_Codes | Information on airports and includes airport code, city, country, and coordinates
+R3: Flights | Flights data for Q1 2019 and includes date, origin, destination, distance, flight number, and occupancy rate
+R4: Tickets | Sample tickets data for Q1 2019 and includes itinerary details and fare information.  Consider round trips only for your analysis.
+
+=== SHEET: Airport Codes Metadata ===
+R1: Field Name | Description
+R2: TYPE | The type of the airport, valid value like: small_airport, medium_airport, heliport, etc. 
+R3: NAME | The name of the airport
+R4: ELEVATION_FT | Elevation of the airport from the sea level
+R5: CONTINENT | The continent airport belongs to
+R6: ISO_COUNTRY | The country of the airport
+R7: MUNICIPALITY | The city or town of the airport 
+R8: IATA_CODE | An airport code is a three-letter geocode designating many airports and metropolitan areas around the world, defined by the International Air Transport Association (IATA). 
+R9: COORDINATES | Longitude and latitude coordinates of the airport
+
+=== SHEET: Flights Metadata ===
+R1: Field Name | Description
+R2: FL_DATE | Flight Date (yyyy-mm-dd)
+R3: OP_CARRIER | Operating commercial carrier Flight code
+R4: TAIL_NUM | Tail Number is the aircraft registration number for the aircraft used (similar to VIN number for cars).
+R5: OP_CARRIER_FL_NUM | Operating commercial carrier Flight number
+R6: ORIGIN_AIRPORT_ID | Origin Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport. 
+R7: ORIGIN | Origin Airport, International Air Transport Association (IATA) Airport Code
+R8: ORIGIN_CITY_NAME | Origin Airport, City Name		
+R9: DEST_AIRPORT_ID | Destination Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.
+R10: DESTINATION | Destination Airport, Operating commercial carrier Flight code (IATA )Airport Code
+R11: DEST_CITY_NAME | Destination Airport, City Name
+R12: DEP_DELAY | Difference in minutes between scheduled and actual departure time. Early departures show negative numbers.
+R13: ARR_DELAY | Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers.
+R14: CANCELLED | Cancelled Flight Indicator (1=Flight is cancelled).  Cancelled flights should be excluded
+R15: AIR_TIME | Flight Time, in Minutes		
+R16: DISTANCE | Distance between Origin and Destination Airports in Miles
+R17: OCCUPANCY_RATE | Occupancy rate of the flight
+
+=== SHEET: Tickets Metadata ===
+R1: Field Name | Description
+R2: ITIN_ID | Unique identifier for the itinerary
+R3: YEAR | Year of the Itinerary
+R4: QUARTER | Quarter Number (1-4) for the Itinerary
+R5: ORIGIN | Origin Airport Code, International Air Transport Association Airport Code (IATA) which is unique for each airport
+R6: ORIGIN_COUNTRY | Country of the Origin Airport
+R7: ORIGIN_STATE_ABR | Origin Airport, State abbrevations.
+R8: ORIGIN_STATE_NM | Origin Airport, State Full Name
+R9: ROUNDTRIP | Round Trip Indicator (1= Round Trip and 0 = One Way).  Consider only round trips for your analysis.
+R10: REPORTING_CARRIER | 2 character Reporting Airline Carrier codes
+R11: PASSENGERS | Number of Passengers on the itinerary
+R12: ITIN_FARE | Itinerary Fare Per Person. Itinerary fare represents the whole round trip fare if ROUNDTRIP = 1. If ROUNDTRIP = 0, then the itinerary fare represents the one-way ticket fare.
+R13: DESTINATION | Destination Airport Code, International Air Transport Association Airport Code (IATA) which is unique for each airport

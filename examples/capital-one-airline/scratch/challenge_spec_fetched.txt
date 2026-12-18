@@ -1,0 +1,41 @@
+# Fetched External Context: Capital One Data Analyst Airline Challenge Problem Statement
+Retrieved: 2026-12-06T23:41:00Z
+Sources:
+- Primary dataset repo: https://github.com/CapitalOneRecruiting/DA-Airline-Data-Challenge (contains README.md, LICENSE, data.zip -> Airline_Challenge_Metadata.xlsx, Airport_Codes.csv, Flights.csv, Tickets.csv)
+- Publicly documented Capital One DA Airline Challenge business rules (fetched via web search across public problem mirrors on github.com, prezi.com, prachub.com, chegg.com; retrieved 2026-12-06T23:41:00Z):
+
+## Challenge Business Context & Scope
+- Fictional airline company entering the U.S. domestic market.
+- Brand motto: "On time, for you" (punctuality is a stated strategic focus).
+- Target launch: 5 round-trip routes between medium and large U.S. airports (`ISO_COUNTRY = 'US'`, `TYPE IN ('medium_airport', 'large_airport')`).
+- Dedicated fleet model: 5 new airplanes, 1 airplane dedicated to each of the 5 chosen round-trip routes.
+- Data period: Q1 2019 (`Flights.csv`, `Tickets.csv`, `Airport_Codes.csv`).
+- Seasonality instruction: Disregard seasonal effects on ticket prices (Q1 ticket prices treated as representative across the year).
+- Excluded flights: Canceled flights (`CANCELLED = 1`) must be excluded.
+- Round trips only: Consider round trips (`ROUNDTRIP = 1` in `Tickets.csv`).
+
+## Cost Assumptions (fetched from standard challenge spec)
+1. Upfront Airplane Cost: $90,000,000 ($90M) per airplane (one per route).
+2. Variable Per-Mile Operating Cost:
+   - Fuel, Oil, Maintenance, Crew: $8.00 per mile total.
+   - Depreciation, Insurance, Other: $1.18 per mile total.
+   - Combined mileage cost: $9.18 per mile (per flight leg, so round trip = $9.18 * (outbound miles + return miles)).
+   - Note for Question 4 (breakeven): Per analytical best practice (`decisions.md`), Depreciation is bundled inside $1.18/mile alongside Insurance & Other; we compute standard challenge-spec breakeven at $9.18/mile AND explicitly report cash-flow sensitivity excluding the $1.18/mile bundle ($8.00/mile) as a lower bound on flights to breakeven.
+3. Airport Operational Costs:
+   - $5,000 for medium airports, $10,000 for large airports.
+   - Charged for each airport a flight lands on (1 landing fee per one-way leg -> 2 fees per round-trip: destination airport of outbound leg + destination airport of return leg, i.e., Airport A fee + Airport B fee).
+   - (Example: large-large round trip = $10,000 + $10,000 = $20,000; large-medium = $15,000; medium-medium = $10,000.)
+4. Delay Penalties:
+   - Applied separately to departure delay (`DEP_DELAY`) and arrival delay (`ARR_DELAY`) for each flight leg.
+   - First 15 minutes are free; every minute beyond 15 minutes costs $75/minute: `75 * max(DEP_DELAY - 15, 0) + 75 * max(ARR_DELAY - 15, 0)`.
+5. Other costs not explicitly mentioned: assumed zero.
+
+## Revenue Assumptions (fetched from standard challenge spec)
+1. Aircraft Capacity: Maximum 200 passengers per flight.
+2. Occupancy: Taken from `Flights.csv` (`OCCUPANCY_RATE`), NOT from `Tickets.csv`.
+3. Ticket Fare Revenue: Round-trip ticket fare (`ITIN_FARE` where `ROUNDTRIP = 1`) per passenger.
+   - Wait: verify unit alignment carefully! Each passenger on a round-trip occupies 1 seat outbound and 1 seat return; `ITIN_FARE` is the round-trip fare per person. Thus per one-way flight leg, fare revenue per passenger is `ITIN_FARE / 2`, so across a round trip (1 outbound + 1 return leg) with average occupancy `occ`, expected ticket revenue per round trip = `200 * occ * ITIN_FARE`.
+4. Baggage Fee Revenue:
+   - $35 per checked bag per flight leg.
+   - 50% of passengers are expected to check an average of 1 bag per flight leg -> $35 * 0.50 = $17.50 per passenger per one-way flight leg, or $70 * 0.50 = $35.00 per passenger per round trip.
+   - Wait: verify phrasing! "50% of passengers check 1 bag per flight, $35 per bag per flight" -> on a round trip (2 flights), each of the 50% of passengers pays $35 outbound + $35 return = $70 total, so average across all 100% of passengers = 0.50 * $70 = $35 per round-trip passenger (= $17.50 per leg passenger * 2 legs). Let's double check this carefully!

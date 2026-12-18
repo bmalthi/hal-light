@@ -1,0 +1,79 @@
+<svg class="viz-chart viz-q4-payback" viewBox="0 0 680 315" width="100%" role="img" aria-label="Years to recover 90 million dollar aircraft cost across demand scenarios for the 5 recommended routes" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .viz-q4-payback { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .viz-q4-payback .t { font-size: 13.5px; font-weight: 700; fill: #0b0b0b; }
+  .viz-q4-payback .st { font-size: 11px; fill: #52514e; }
+  .viz-q4-payback .ax { font-size: 10.5px; fill: #52514e; font-variant-numeric: tabular-nums; }
+  .viz-q4-payback .ax-lbl { font-size: 11px; fill: #52514e; font-weight: 600; }
+  .viz-q4-payback .rlbl { font-size: 11.5px; fill: #0b0b0b; font-weight: 600; }
+  .viz-q4-payback .vlbl { font-size: 10.5px; fill: #0b0b0b; font-weight: 600; }
+  .viz-q4-payback .vlbl-m { font-size: 10px; fill: #52514e; }
+  .viz-q4-payback .leg { font-size: 10.5px; fill: #52514e; }
+</style>
+<rect x="0" y="0" width="680" height="315" fill="#ffffff"/>
+<text x="16" y="20" class="t">Calendar years to recover $90M upfront aircraft cost by scenario</text>
+<text x="16" y="36" class="st">Recommended 5 routes (challenger fares, fitted tail utilization); base round-trip flights to breakeven labeled</text>
+<circle cx="22" cy="53" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="31" y="56" class="leg">Upside (75% LF)</text>
+<polygon points="134,48 139,53 134,58 129,53" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+<text x="144" y="56" class="leg">Demand-capped HA upside</text>
+<circle cx="304" cy="53" r="5.5" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text x="314" y="56" class="leg">Base (65% LF)</text>
+<circle cx="408" cy="53" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<text x="417" y="56" class="leg">Stress (-20% fare, 65% LF)</text>
+<line x1="112.0" y1="74" x2="112.0" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="112.0" y="287" class="ax" text-anchor="middle">0 yrs</text>
+<line x1="246.5" y1="74" x2="246.5" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="246.5" y="287" class="ax" text-anchor="middle">5 yrs</text>
+<line x1="381.0" y1="70" x2="381.0" y2="273" stroke="#898781" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="385.0" y="81" class="vlbl-m" text-anchor="start">10-yr trigger</text>
+<text x="381.0" y="287" class="ax" text-anchor="middle">10 yrs</text>
+<line x1="515.5" y1="74" x2="515.5" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="515.5" y="287" class="ax" text-anchor="middle">15 yrs</text>
+<line x1="650.0" y1="74" x2="650.0" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="650.0" y="287" class="ax" text-anchor="middle">20 yrs</text>
+<line x1="112" y1="269" x2="650" y2="269" stroke="#c3c2b7" stroke-width="1"/>
+<text x="381.0" y="307" class="ax-lbl" text-anchor="middle">Payback horizon on $90M aircraft (calendar years)</text>
+<text x="102" y="100.5" class="rlbl" text-anchor="end">PHX–SAN</text>
+<line x1="186.8" y1="96.5" x2="273.1" y2="96.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="186.8" cy="96.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="179.8" y="100.0" class="vlbl-m" text-anchor="end">2.8</text>
+<circle cx="273.1" cy="96.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="281.1" y="100.0" class="vlbl-m" text-anchor="start">6.0 yrs</text>
+<circle cx="211.0" cy="96.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="211.0" y="87.0" class="vlbl" text-anchor="middle">3.68 yrs (3,732 RTs)</text>
+<text x="102" y="139.5" class="rlbl" text-anchor="end">HNL–KOA</text>
+<line x1="212.3" y1="135.5" x2="333.7" y2="135.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="212.3" cy="135.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="205.3" y="139.0" class="vlbl-m" text-anchor="end">3.7</text>
+<polygon points="237.1,130.0 242.6,135.5 237.1,141.0 231.6,135.5" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+<circle cx="333.7" cy="135.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="341.7" y="139.0" class="vlbl-m" text-anchor="start">8.2 yrs</text>
+<circle cx="247.3" cy="135.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="247.3" y="126.0" class="vlbl" text-anchor="middle">5.03 yrs (6,182 RTs)</text>
+<text x="102" y="178.5" class="rlbl" text-anchor="end">SMF–SNA</text>
+<line x1="217.7" y1="174.5" x2="388.8" y2="174.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="217.7" cy="174.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="210.7" y="178.0" class="vlbl-m" text-anchor="end">3.9</text>
+<circle cx="388.8" cy="174.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="396.8" y="178.0" class="vlbl-m" text-anchor="start">10.3 yrs</text>
+<circle cx="259.7" cy="174.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="259.7" y="165.0" class="vlbl" text-anchor="middle">5.49 yrs (4,900 RTs)</text>
+<text x="102" y="217.5" class="rlbl" text-anchor="end">HNL–OGG</text>
+<line x1="225.2" y1="213.5" x2="377.8" y2="213.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="225.2" cy="213.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="218.2" y="217.0" class="vlbl-m" text-anchor="end">4.2</text>
+<polygon points="233.3,208.0 238.8,213.5 233.3,219.0 227.8,213.5" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+<circle cx="377.8" cy="213.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="385.8" y="217.0" class="vlbl-m" text-anchor="start">9.9 yrs</text>
+<circle cx="268.0" cy="213.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="268.0" y="204.0" class="vlbl" text-anchor="middle">5.80 yrs (7,587 RTs)</text>
+<text x="102" y="256.5" class="rlbl" text-anchor="end">MCI–PHX *</text>
+<line x1="253.0" y1="252.5" x2="601.0" y2="252.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="253.0" cy="252.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="246.0" y="256.0" class="vlbl-m" text-anchor="end">5.2</text>
+<circle cx="601.0" cy="252.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="609.0" y="256.0" class="vlbl-m" text-anchor="start">18.2 yrs</text>
+<circle cx="320.2" cy="252.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="320.2" y="243.0" class="vlbl" text-anchor="middle">7.74 yrs (4,633 RTs)</text>
+</svg>

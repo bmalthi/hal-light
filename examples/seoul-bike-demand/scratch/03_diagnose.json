@@ -1,0 +1,331 @@
+{
+ "coverage": {
+  "rows": 8760,
+  "functioning_hours": 8465,
+  "nonfunctioning_hours": 295,
+  "first_date": "2017-12-01",
+  "last_date": "2018-11-30",
+  "total_rentals": 6172314,
+  "mean_per_functioning_hour": 729.1569994093326
+ },
+ "daily_total_full_days": {
+  "n_days": 352,
+  "mean": 17489.423295454544,
+  "median": 18564.0,
+  "p10": 4231.5,
+  "p90": 30296.3,
+  "min": 977,
+  "max": 36149
+ },
+ "hour_profile_mean": {
+  "holiday": [
+   493.6,
+   416.5,
+   321.8,
+   224.8,
+   135.9,
+   94.2,
+   140.6,
+   226.9,
+   369.0,
+   401.5,
+   453.8,
+   540.0,
+   658.2,
+   744.0,
+   777.2,
+   791.8,
+   833.9,
+   879.4,
+   847.8,
+   764.4,
+   755.8,
+   718.2,
+   631.9,
+   478.5
+  ],
+  "weekend": [
+   685.1,
+   560.0,
+   419.2,
+   289.4,
+   178.2,
+   128.7,
+   168.2,
+   262.1,
+   431.8,
+   522.6,
+   568.0,
+   657.7,
+   798.6,
+   907.4,
+   961.4,
+   1044.2,
+   1114.1,
+   1186.1,
+   1160.9,
+   1087.0,
+   1041.6,
+   999.4,
+   878.8,
+   679.3
+  ],
+  "workday": [
+   515.9,
+   395.6,
+   268.8,
+   177.8,
+   121.0,
+   154.1,
+   362.4,
+   805.3,
+   1353.5,
+   746.8,
+   543.2,
+   612.1,
+   696.8,
+   697.7,
+   712.4,
+   785.1,
+   908.9,
+   1194.8,
+   1766.3,
+   1330.7,
+   1156.5,
+   1119.0,
+   1008.2,
+   715.4
+  ]
+ },
+ "hour_profile_n_days": {
+  "holiday": 17,
+  "weekend": 98,
+  "workday": 238
+ },
+ "workday_peaks": {
+  "am_peak_hour": 8,
+  "am_peak": 1353.546218487395,
+  "pm_peak_hour": 18,
+  "pm_peak": 1766.31512605042,
+  "trough_hour": 4,
+  "trough": 120.99159663865547
+ },
+ "weekend_peak": {
+  "hour": 17,
+  "mean": 1186.1020408163265
+ },
+ "workday_share_7_9_17_20": 0.4603143807815439,
+ "season": [
+  {
+   "season": "Autumn",
+   "n_days": 91,
+   "nonfunc_hours": 247,
+   "mean_per_func_hour": 924.1104801239029,
+   "mean_daily_full_days": 22174.5625,
+   "n_full_days": 80,
+   "p90_hourly": 1836.2000000000003,
+   "p95_hourly": 2075.5999999999985,
+   "max_hourly": 3298,
+   "workday_18h_mean": 2224.0185185185187,
+   "workday_4h_mean": 148.6851851851852,
+   "rentals_share": 0.2900050127067417
+  },
+  {
+   "season": "Spring",
+   "n_days": 92,
+   "nonfunc_hours": 48,
+   "mean_per_func_hour": 746.2541666666667,
+   "mean_daily_full_days": 17910.1,
+   "n_full_days": 90,
+   "p90_hourly": 1648.3000000000004,
+   "p95_hourly": 1986.4999999999973,
+   "max_hourly": 3251,
+   "workday_18h_mean": 1940.8360655737704,
+   "workday_4h_mean": 95.18032786885246,
+   "rentals_share": 0.26115149034867635
+  },
+  {
+   "season": "Summer",
+   "n_days": 92,
+   "nonfunc_hours": 0,
+   "mean_per_func_hour": 1034.0733695652175,
+   "mean_daily_full_days": 24817.760869565216,
+   "n_full_days": 92,
+   "p90_hourly": 2094.6,
+   "p95_hourly": 2337.65,
+   "max_hourly": 3556,
+   "workday_18h_mean": 2351.859375,
+   "workday_4h_mean": 192.0,
+   "rentals_share": 0.36991539963780196
+  },
+  {
+   "season": "Winter",
+   "n_days": 90,
+   "nonfunc_hours": 0,
+   "mean_per_func_hour": 225.5412037037037,
+   "mean_daily_full_days": 5412.988888888889,
+   "n_full_days": 90,
+   "p90_hourly": 412.3000000000004,
+   "p95_hourly": 509.0,
+   "max_hourly": 937,
+   "workday_18h_mean": 531.7966101694915,
+   "workday_4h_mean": 45.30508474576271,
+   "rentals_share": 0.07892809730677992
+  }
+ ],
+ "month_mean_daily_full_days": {
+  "1": 4839.0,
+  "2": 5423.0,
+  "3": 12277.0,
+  "4": 18077.0,
+  "5": 23570.0,
+  "6": 29896.0,
+  "7": 23692.0,
+  "8": 21029.0,
+  "9": 25908.0,
+  "10": 23505.0,
+  "11": 17249.0,
+  "12": 5978.0
+ },
+ "workday_daily_cv_within_month_median": 0.2685263989893304,
+ "temp_band": [
+  {
+   "band": "[-20, -15)",
+   "mean": 105.6,
+   "n_hours": 44
+  },
+  {
+   "band": "[-15, -10)",
+   "mean": 150.6,
+   "n_hours": 182
+  },
+  {
+   "band": "[-10, -5)",
+   "mean": 177.9,
+   "n_hours": 472
+  },
+  {
+   "band": "[-5, 0)",
+   "mean": 228.1,
+   "n_hours": 735
+  },
+  {
+   "band": "[0, 5)",
+   "mean": 327.3,
+   "n_hours": 1060
+  },
+  {
+   "band": "[5, 10)",
+   "mean": 525.5,
+   "n_hours": 1058
+  },
+  {
+   "band": "[10, 15)",
+   "mean": 753.1,
+   "n_hours": 945
+  },
+  {
+   "band": "[15, 20)",
+   "mean": 909.1,
+   "n_hours": 1105
+  },
+  {
+   "band": "[20, 25)",
+   "mean": 1081.3,
+   "n_hours": 1345
+  },
+  {
+   "band": "[25, 30)",
+   "mean": 1238.4,
+   "n_hours": 995
+  },
+  {
+   "band": "[30, 35)",
+   "mean": 1159.4,
+   "n_hours": 428
+  },
+  {
+   "band": "[35, 40)",
+   "mean": 902.1,
+   "n_hours": 96
+  }
+ ],
+ "rain_any_vs_dry": {
+  "ratio": 0.18099451542662223,
+  "n_treated_hours_matched": 497,
+  "n_treated_hours_total": 516
+ },
+ "rain_ge_2mm_vs_dry": {
+  "ratio": 0.09965179108905764,
+  "n_treated_hours_matched": 172,
+  "n_treated_hours_total": 177
+ },
+ "rain_lt_2mm_vs_dry": {
+  "ratio": 0.22815929877179658,
+  "n_treated_hours_matched": 325,
+  "n_treated_hours_total": 339
+ },
+ "snow_any_vs_none": {
+  "ratio": 0.6151273084807618,
+  "n_treated_hours_matched": 420,
+  "n_treated_hours_total": 443
+ },
+ "humidity_ge_85_vs_lt_60_dry": {
+  "ratio": 0.5218251232913531,
+  "n_treated_hours_matched": 420,
+  "n_treated_hours_total": 609
+ },
+ "placebo_ratio_random_dry_hours": {
+  "p2.5": 0.9768155319727214,
+  "p97.5": 1.0282943214813234
+ },
+ "rainy_day_ge5mm_vs_dry_day_ratio": {
+  "ratio": 0.5300763223603822,
+  "n_rainy_days": 47
+ },
+ "holiday_vs_workday_daily_ratio": {
+  "ratio": 0.8103190870570044,
+  "n_holiday_days": 17
+ },
+ "holiday_vs_weekend_daily_ratio": {
+  "ratio": 0.8669148425119538,
+  "n_holiday_days": 17
+ },
+ "holiday_placebo_workday_ratio": {
+  "p2.5": 0.8150037517026221,
+  "p97.5": 1.146331946519499
+ },
+ "holiday_hour_profile_corr_with_weekend": 0.9925583046464077,
+ "holiday_hour_profile_corr_with_workday": 0.7096535407156418,
+ "nonfunctioning_days": {
+  "n_days": 13,
+  "full": 12,
+  "partial": 1,
+  "by_season": {
+   "Autumn": 11,
+   "Spring": 2
+  },
+  "by_daytype": {
+   "workday": 9,
+   "weekend": 3,
+   "holiday": 1
+  },
+  "dow": {
+   "1": 4,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 1
+  }
+ },
+ "partial_day_nonfunc_hours": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ]
+}

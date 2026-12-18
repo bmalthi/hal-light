@@ -1,0 +1,56 @@
+[
+ {
+  "k": "totals",
+  "total": "6172314",
+  "mean_func_hour": "729.1569994093326"
+ },
+ {
+  "k": "season_daily",
+  "season": "Autumn",
+  "mean_daily": "22174.5625",
+  "n_days": "80"
+ },
+ {
+  "k": "season_daily",
+  "season": "Spring",
+  "mean_daily": "17910.1",
+  "n_days": "90"
+ },
+ {
+  "k": "season_daily",
+  "season": "Summer",
+  "mean_daily": "24817.760869565216",
+  "n_days": "92"
+ },
+ {
+  "k": "season_daily",
+  "season": "Winter",
+  "mean_daily": "5412.988888888889",
+  "n_days": "90"
+ },
+ {
+  "k": "wk18",
+  "season": "Autumn",
+  "m": "2224.0185185185187"
+ },
+ {
+  "k": "wk18",
+  "season": "Spring",
+  "m": "1940.8360655737704"
+ },
+ {
+  "k": "wk18",
+  "season": "Summer",
+  "m": "2351.859375"
+ },
+ {
+  "k": "wk18",
+  "season": "Winter",
+  "m": "531.7966101694915"
+ },
+ {
+  "k": "B1_wape",
+  "wape": "0.2867855542333793",
+  "n_rows": "5938"
+ }
+]

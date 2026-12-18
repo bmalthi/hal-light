@@ -1,0 +1,25 @@
+=== 1. EXACT FARE 95% CI AND TRIGGER MARGIN CHECK FOR RECOMMENDED 5 ===
+CLT-PHL : Fare=$479.14 ± $70.16 (95% lo=$408.99) | 10yr-floor=$280 (7yr-floor=$316) | DelayCost/RT=$1,847 | OTP=82.5% | Canc=0.74% | Margin(lo95 - 10yr_floor)=$129.0
+ATL-RDU : Fare=$423.25 ± $36.27 (95% lo=$386.98) | 10yr-floor=$250 (7yr-floor=$282) | DelayCost/RT=$874 | OTP=87.0% | Canc=0.20% | Margin(lo95 - 10yr_floor)=$137.0
+PHX-SAN : Fare=$357.13 ± $50.40 (95% lo=$306.73) | 10yr-floor=$241 (7yr-floor=$271) | DelayCost/RT=$1,279 | OTP=82.2% | Canc=2.64% | Margin(lo95 - 10yr_floor)=$65.7
+CLT-TPA : Fare=$408.69 ± $68.06 (95% lo=$340.63) | 10yr-floor=$290 (7yr-floor=$326) | DelayCost/RT=$1,942 | OTP=81.4% | Canc=0.11% | Margin(lo95 - 10yr_floor)=$50.6
+DTW-MSP : Fare=$417.97 ± $100.57 (95% lo=$317.40) | 10yr-floor=$299 (7yr-floor=$337) | DelayCost/RT=$2,352 | OTP=84.3% | Canc=1.20% | Margin(lo95 - 10yr_floor)=$18.4
+
+=== 2. RUNNER-UPS SUMMARY (FOR BRIEF NEAREST-EXCLUSIONS TABLE) ===
+ATL-DCA : Prof/RT=$24,299 (±$4,234) | 1-AC Qtr=$4.76M (4.73 yrs, 3,704 RTs) | OTP=82.6% | Canc=1.80% | O&D_share=15.7% | Q1_RTs=1744.0 | Pax=2118 | Carriers=DL:58%,WN:20%,YX:17%,OH:4%,AA:2%
+ATL-PBI : Prof/RT=$23,553 (±$4,372) | 1-AC Qtr=$4.65M (4.84 yrs, 3,821 RTs) | OTP=86.6% | Canc=0.05% | O&D_share=49.0% | Q1_RTs=1024.0 | Pax=633 | Carriers=DL:85%,WN:15%
+HNL-KOA : Prof/RT=$14,449 (±$1,725) | 1-AC Qtr=$4.39M (5.13 yrs, 6,229 RTs) | OTP=91.7% | Canc=0.17% | O&D_share=30.0% | Q1_RTs=1509.0 | Pax=1287 | Carriers=HA:100%
+HOU-MSY : Prof/RT=$33,005 (±$7,869) | 1-AC Qtr=$8.27M (2.72 yrs, 2,727 RTs) | OTP=78.8% | Canc=1.51% | O&D_share=55.2% | Q1_RTs=813.5 | Pax=730 | Carriers=WN:100%
+DTW-SLC : Prof/RT=$37,219 (±$6,446) | 1-AC Qtr=$4.21M (5.35 yrs, 2,418 RTs) | OTP=83.9% | Canc=0.00% | O&D_share=47.6% | Q1_RTs=376.0 | Pax=421 | Carriers=DL:100%
+ATL-MSP : Prof/RT=$25,702 (±$4,158) | 1-AC Qtr=$3.92M (5.74 yrs, 3,502 RTs) | OTP=81.7% | Canc=0.70% | O&D_share=17.4% | Q1_RTs=1205.0 | Pax=1464 | Carriers=DL:79%,WN:14%,NK:7%
+
+=== 3. SLASH-ROW DEDUP SENSITIVITY CHECK ===
+ distinct_slash_rows  matched_iso_dups  unmatched_slash_rows  plausibly_valid_extra_legs
+                 505               483                    22                          12
+
+=== 4. CHECK Q1 TOP 10 BUSIEST TOTAL PROFITABILITY CONTRAST ===
+Overlap between Q1 Top 10 Busiest and Q2 Top 10 Profitable: 1/10 ({'JFK-LAX'})
+Q1 Top 10 negative profit routes: [{'route': 'LAX-SEA', 'rt_equiv_half': 2499.5, 'tot_prof_prim': -2277708.051617563, 'prof_per_rt_prim': -911.2654737417736}]
+Q1 Top 10 avg OTP: 75.9%, avg profit/RT: $8,382
+Q2 Top 10 avg OTP: 80.3%, avg profit/RT: $36,710
+Q3 Rec 5 avg OTP: 83.5%, avg cancel: 0.98%, avg profit/RT: $29,435

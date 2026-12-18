@@ -1,0 +1,33 @@
+{
+ "peak_to_trough_workday": 14.597520661157024,
+ "summer_vs_winter_daily": 4.584853466170609,
+ "lost_sepnov": 268060.0,
+ "littles_law_bikes_in_use": {
+  "Capacity rule, week of 3 Dec 2018 (with headroom)": {
+   "15": 612,
+   "25": 1020,
+   "40": 1633
+  },
+  "Latest trailing 28 days (30 Nov 2018)": {
+   "15": 543,
+   "25": 905,
+   "40": 1448
+  },
+  "June 2018 (peak month)": {
+   "15": 851,
+   "25": 1419,
+   "40": 2270
+  },
+  "September 2018": {
+   "15": 817,
+   "25": 1362,
+   "40": 2179
+  },
+  "Winter 2017-18 (highest month)": {
+   "15": 210,
+   "25": 351,
+   "40": 561
+  }
+ },
+ "rain_any_pct_drop": 0.8190054845733777
+}

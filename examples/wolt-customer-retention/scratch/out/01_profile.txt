@@ -1,0 +1,26 @@
+
+=== first_purchases ===  columns: ['first_purchase_date', 'user_id', 'purchase_id', 'venue_id', 'product_line']
+rows: 71257
+  'first_purchase_date': null/blank=0 distinct=194 len[min,max]=[8,8]
+  'user_id': null/blank=0 distinct=71257 len[min,max]=[7,7]
+  'purchase_id': null/blank=0 distinct=71257 len[min,max]=[15,15]
+  'venue_id': null/blank=0 distinct=1407 len[min,max]=[11,11]
+  'product_line': null/blank=0 distinct=2 len[min,max]=[10,12]
+  shape 'first_purchase_date': [('99.99.99', 71257)]
+  shape 'user_id': [('9999999', 71257)]
+  shape 'purchase_id': [('99999a9999a9999', 71257)]
+  shape 'venue_id': [('999999a9999', 71257)]
+  shape 'product_line': [('Restaurant', 70822), ('Retail store', 435)]
+
+=== purchases ===  columns: ['purchase_date', 'user_id', 'purchase_id', 'venue_id', 'product_line']
+rows: 227457
+  'purchase_date': null/blank=0 distinct=194 len[min,max]=[8,8]
+  'user_id': null/blank=0 distinct=39744 len[min,max]=[7,7]
+  'purchase_id': null/blank=0 distinct=227457 len[min,max]=[15,15]
+  'venue_id': null/blank=0 distinct=1477 len[min,max]=[11,11]
+  'product_line': null/blank=0 distinct=2 len[min,max]=[10,12]
+  shape 'purchase_date': [('99.99.99', 227457)]
+  shape 'user_id': [('9999999', 227457)]
+  shape 'purchase_id': [('99999a9999a9999', 227457)]
+  shape 'venue_id': [('999999a9999', 227457)]
+  shape 'product_line': [('Restaurant', 217099), ('Retail store', 10358)]

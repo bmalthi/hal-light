@@ -1,0 +1,12 @@
+cells compared: 56
+cohort size mismatches: 0
+retained_any mismatches: 0
+retained_same mismatches: 0
+pandas cells with k<=7 not in SQL grid: 0
+
+-- invariants --
+retained <= cohort size everywhere: True
+same-line <= any-line everywhere: True
+sum cohort sizes (one row per cohort) == fp users: 71257 71257
+sum retained_any over cells == distinct (user, k in 1..7) pairs: 79946 79946
+trace Retail May-2020 cohort, k=2: cohort users 55 users with a purchase in July: 30 | SQL: [[55, 30]]

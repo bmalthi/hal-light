@@ -1,0 +1,159 @@
+=== CHECK 1: HAWAII 420.25 RT UPSIDE & MAINLINE NLS O&D CHECK ===
+Exact jfk_lax_rate = 2.30341% | pure_p2p_mean_rate = 1.49068% (n=87)
+  PHX-SAN: q1_rts=1328.0 | tk_eq=2060.5 | nls_rt=253.3 (od230=36.8%, od149=23.8%) | ml_rt=297.8 (od230_ml=43.3%) | at_420.25: od230=61.1%, od149=39.5%, add_rt_pct=31.6%
+  HNL-KOA: q1_rts=1509.0 | tk_eq=1990.0 | nls_rt=307.1 (od230=46.2%, od149=29.9%) | ml_rt=397.0 (od230_ml=59.7%) | at_420.25: od230=63.2%, od149=40.9%, add_rt_pct=27.8%
+  SMF-SNA: q1_rts= 573.0 | tk_eq=1569.5 | nls_rt=222.9 (od230=42.5%, od149=27.5%) | ml_rt=249.3 (od230_ml=47.6%) | at_420.25: od230=80.2%, od149=51.9%, add_rt_pct=73.3%
+  HNL-OGG: q1_rts=2397.0 | tk_eq=4248.5 | nls_rt=327.2 (od230=23.1%, od149=14.9%) | ml_rt=439.3 (od230_ml=31.0%) | at_420.25: od230=29.6%, od149=19.2%, add_rt_pct=17.5%
+  MCI-PHX: q1_rts= 506.0 | tk_eq=1095.0 | nls_rt=149.6 (od230=40.9%, od149=26.5%) | ml_rt=149.8 (od230_ml=41.0%) | at_420.25: od230=114.9%, od149=74.4%, add_rt_pct=83.1%
+  HNL-ITO: q1_rts=1169.5 | tk_eq=2836.0 | nls_rt=286.9 (od230=30.3%, od149=19.6%) | ml_rt=357.5 (od230_ml=37.7%) | at_420.25: od230=44.4%, od149=28.7%, add_rt_pct=35.9%
+  HNL-LIH: q1_rts=1569.0 | tk_eq=3124.5 | nls_rt=329.5 (od230=31.6%, od149=20.4%) | ml_rt=444.4 (od230_ml=42.6%) | at_420.25: od230=40.3%, od149=26.1%, add_rt_pct=26.8%
+HA inter-island tails (n=16): med=420.25, mean=413.81, min=329.5, max=464.0, med_air=26.7m
+
+=== CHECK 2: <$50 AWARD/LOW-FARE TICKET BREAKDOWN ON TOP CANDIDATES ===
+  route carr  tot_pax  pax_lt50  pct_lt50  fare_all  fare_ge50  avg_lt50
+ATL-AUS   DL    588.0      65.0      11.1    406.75     455.28     16.23
+ATL-AUS   WN    298.0      43.0      14.4    351.10     408.45     11.00
+ATL-DFW   DL    944.0      36.0       3.8    429.72     445.98     19.50
+ATL-DFW   AA    912.0     105.0      11.5    351.84     396.19     11.00
+ATL-DFW   NK    205.0     116.0      56.6     69.42     117.49     32.53
+ATL-MSP   DL   1020.0      15.0       1.5    536.67     544.48     13.33
+ATL-MSP   WN    247.0       4.0       1.6    239.98     243.75     11.00
+ATL-MSP   NK    132.0      27.0      20.5    113.47     132.99     37.56
+ATL-MSP   OO     28.0       NaN       0.0    916.07     916.07       NaN
+ATL-TPA   DL   1331.0     321.0      24.1    283.58     370.14     11.21
+ATL-TPA   WN    574.0       8.0       1.4    276.53     280.28     11.00
+ATL-TPA   NK    127.0      46.0      36.2     80.74     103.00     41.54
+AUS-PHX   WN    441.0      30.0       6.8    372.09     398.45     11.00
+AUS-PHX   AA    333.0      37.0      11.1    407.02     456.53     11.00
+HNL-KOA   HA   1287.0      10.0       0.8    218.04     219.69      7.70
+HNL-OGG   HA   2576.0       2.0       0.1    188.49     188.63      6.00
+IAH-PHL   UA    257.0      10.0       3.9    527.81     549.18      0.00
+IAH-PHL   AA    212.0      12.0       5.7    453.67     480.24     11.00
+IAH-PHL   YV    110.0       2.0       1.8    601.21     612.34      0.00
+MCI-PHX   WN    603.0      13.0       2.2    444.59     454.14     11.00
+MCI-PHX   AA    187.0      26.0      13.9    372.33     430.68     11.00
+OAK-SNA   WN   1301.0     174.0      13.4    272.53     312.92     10.93
+PHX-SAN   WN    964.0      21.0       2.2    362.94     370.78     11.00
+PHX-SAN   AA    318.0       8.0       2.5    338.71     347.17     11.00
+PHX-SNA   WN   1005.0     264.0      26.3    252.25     338.20     11.00
+PHX-SNA   AA    551.0      15.0       2.7    380.30     390.64     10.80
+SMF-SNA   WN   1394.0      14.0       1.0    329.25     332.48     11.00
+
+S5 (Commercial $50-$5k, Challenger, base_mask) Top 10:
+  route  fare_prim  fare_chall  fare_comm  fare_chall_comm  qtr_chall_nls  qtr_chall_comm  od_231_nls  otp_rate          carrier_mix
+PHX-SAN 357.127230  357.127230 365.093651       365.093651   6.107635e+06    6.369919e+06    0.368050  0.821536        WN:66%,AA:34%
+PHX-SNA 297.594473  252.248756 360.212216       338.199730   2.328206e+06    5.073778e+06    0.352221  0.806436        WN:56%,AA:44%
+HNL-KOA 218.041181  218.041181 219.688332       219.688332   4.471478e+06    4.537237e+06    0.462106  0.916501              HA:100%
+SMF-SNA 329.868852  329.253945 333.082793       332.482609   4.094772e+06    4.188326e+06    0.425255  0.825480              WN:100%
+OAK-SNA 272.534973  272.534973 312.924579       312.924579   2.714912e+06    3.920493e+06    0.437785  0.789555        WN:100%,OO:0%
+HNL-OGG 188.490295  188.490295 188.632090       188.632090   3.881736e+06    3.887767e+06    0.230614  0.914268              HA:100%
+ATL-AUS 387.231451  351.100671 440.101138       408.450980   2.441580e+06    3.716252e+06    0.453864  0.859197        DL:71%,WN:29%
+HNL-ITO 209.346435  209.346435 210.081651       210.081651   3.537063e+06    3.564481e+06    0.302893  0.918341              HA:100%
+HNL-LIH 175.912224  175.912224 178.685194       178.685194   3.363355e+06    3.482127e+06    0.315764  0.906310              HA:100%
+MCI-PHX 429.008547  429.008547 451.051414       451.051414   2.906541e+06    3.335247e+06    0.409119  0.786561  WN:65%,AA:34%,YV:1%
+AUS-PHX 387.725316  372.088435 423.808599       398.445255   2.507583e+06    3.072840e+06    0.442650  0.834286        WN:51%,AA:49%
+ATL-BWI 287.477621  287.477621 330.893151       330.893151   1.867254e+06    2.987803e+06    0.265464  0.824766 DL:57%,WN:32%,NK:11%
+
+PHX-SNA <$50 ticket rows (top 10 by pax):
+REPORTING_CARRIER  fare   pax  rows
+               WN  11.0 264.0     5
+               AA  11.0  14.0     5
+               AA   8.0   1.0     1
+
+=== CHECK 3: NONSTOP-ONLY H2H BUNDLED-P2P VS LEGACY DISCOUNT ===
+  fortress=True  | both_nonstop=True  | n= 50 | med_gap= -32.2% | q25= -40.2% | q75= -20.6%
+  fortress=True  | both_nonstop=False | n= 46 | med_gap= -32.3% | q25= -40.8% | q75= -22.2%
+  fortress=False | both_nonstop=True  | n=253 | med_gap= -20.1% | q25= -28.6% | q75=  -7.2%
+  fortress=False | both_nonstop=False | n=237 | med_gap= -23.4% | q25= -32.3% | q75= -12.1%
+
+Short-haul (100-500 mi) WN/HA monopoly vs competitive P2P fare/mile:
+                        n  med_dist  med_fare  med_fpm
+grp                                                   
+HA:100% Monopoly        5     163.0    209.35     1.34
+Legacy/Other          214     345.5    377.42     1.10
+P2P Competitive (2+)   50     349.0    227.61     0.64
+WN:100% Monopoly       45     327.0    323.87     0.87
+
+=== CHECK 4: SPECIFIC ROUTE & FORMULA AUDITS ===
+  PHX-SAN: fare_prim=357.13 | fare_wmed=359.00 | fare_chall=357.13 | fare_se= 3.57 | p2p_se= 4.11 | sd_leg_cost= 2671.5 | ci95_prof_rt= 931.7 | fare_only_ci95= 909.3
+  HNL-KOA: fare_prim=218.04 | fare_wmed=200.00 | fare_chall=218.04 | fare_se= 1.74 | p2p_se= 1.74 | sd_leg_cost= 2688.9 | ci95_prof_rt= 483.0 | fare_only_ci95= 443.2
+  SMF-SNA: fare_prim=329.87 | fare_wmed=301.00 | fare_chall=329.25 | fare_se= 4.18 | p2p_se= 4.18 | sd_leg_cost= 3436.4 | ci95_prof_rt=1136.0 | fare_only_ci95=1065.7
+  HNL-OGG: fare_prim=188.49 | fare_wmed=179.00 | fare_chall=188.49 | fare_se= 1.02 | p2p_se= 1.02 | sd_leg_cost= 2717.2 | ci95_prof_rt= 302.3 | fare_only_ci95= 260.2
+  MCI-PHX: fare_prim=429.01 | fare_wmed=407.00 | fare_chall=429.01 | fare_se= 6.87 | p2p_se= 7.47 | sd_leg_cost= 3312.5 | ci95_prof_rt=1798.1 | fare_only_ci95=1751.1
+  PHX-SNA: fare_prim=297.59 | fare_wmed=283.00 | fare_chall=252.25 | fare_se= 4.67 | p2p_se= 5.89 | sd_leg_cost= 4952.2 | ci95_prof_rt=1561.1 | fare_only_ci95=1190.3
+
+Q2 Unfiltered Top 15 (showing exact count of excluded thin routes above #10 MSP-ORD $41.79M):
+  route  tk_pax_prim   fare_prim  tot_prof_prim                                               carrier_mix
+ATL-CLT        434.0  498.322581   6.659690e+07                                      DL:53%,AA:27%,OH:20%
+CLT-FLO          1.0 1999.000000   6.180396e+07                                                   PT:100%
+CLT-GSP          3.0  718.333333   5.762033e+07                                                   OH:100%
+DCA-ORD       1377.0  456.311547   5.353992e+07                   AA:38%,UA:31%,YX:19%,OO:12%,EV:0%,MQ:0%
+CLT-GSO          1.0  686.000000   5.245611e+07                                      OH:54%,MQ:36%,AA:10%
+CLT-ILM         14.0  644.000000   5.071304e+07                                             OH:72%,AA:28%
+JFK-LAX       5829.0  609.291474   4.975586e+07                               AA:33%,B6:28%,DL:25%,AS:14%
+DFW-IAH        756.0  432.462963   4.967486e+07              AA:51%,YV:30%,UA:10%,YX:7%,MQ:2%,OO:1%,EV:1%
+ATL-MEM        440.0  612.065909   4.744096e+07                                                   DL:100%
+ATL-CHS        219.0  594.817352   4.590945e+07                                             DL:100%,9E:0%
+CLT-RIC        124.0  615.112903   4.497719e+07                                             AA:62%,OH:38%
+CHS-CLT         16.0  581.250000   4.337944e+07                                             OH:70%,AA:30%
+DCA-LGA        806.0  376.339950   4.305078e+07                                              YX:99%,AA:1%
+ATL-DCA       2118.0  399.176110   4.237770e+07                          DL:58%,WN:20%,YX:17%,OH:4%,AA:2%
+MSP-ORD       1331.0  387.833208   4.179176e+07 DL:26%,AA:26%,UA:21%,YX:12%,OO:9%,MQ:5%,G7:1%,EV:0%,9E:0%
+
+JFK-LAX canonical NLS: ac_rt_nls=81.54 | qtr_pool_nls=$1.283M | be_yrs_pool_65=17.54 yrs | qtr_chall_nls=$0.282M | be_yrs_chall_65=79.84 yrs
+
+PHX-SAN monthly cancellations by carrier:
+ mo OP_CARRIER  sched  canc  canc_pct
+  1         AA    300     0      0.00
+  1         WN    628    11      1.75
+  2         AA    276     0      0.00
+  2         WN    558    21      3.76
+  3         AA    326     1      0.31
+  3         WN    640    39      6.09
+
+SNA (John Wayne Airport) profile in Flights.csv:
+OP_CARRIER  legs  pct
+        WN  7553 35.4
+        UA  3058 14.3
+        AA  2854 13.4
+        AS  2045  9.6
+        DL  1967  9.2
+        OO  1850  8.7
+        QX   997  4.7
+        CP   665  3.1
+        F9   356  1.7
+
+Close-call #5 MCI-PHX vs runner-ups (#6-#10 in base_mask):
+  route  qtr_chall_nls  ci95_qtr_chall  prof_rt_chall_65  ac_rt_nls  be_yrs_chall_65  od_231_nls  otp_rate  cancel_rate               carrier_mix
+PHX-SAN   6.107635e+06   235962.407274      24116.203116 253.258578         3.683913    0.368050  0.821536     0.026393             WN:66%,AA:34%
+HNL-KOA   4.471478e+06   148320.635377      14560.327611 307.100085         5.031893    0.462106  0.916501     0.001654                   HA:100%
+SMF-SNA   4.094772e+06   253201.448178      18371.044117 222.892708         5.494812    0.425255  0.825480     0.001742                   WN:100%
+HNL-OGG   3.881736e+06    98908.677799      11863.712488 327.194010         5.796376    0.230614  0.914268     0.000834                   HA:100%
+HNL-ITO   3.537063e+06   101276.124519      12329.994819 286.866519         6.361210    0.302893  0.918341     0.000427                   HA:100%
+HNL-LIH   3.363355e+06   109854.622318      10208.090314 329.479317         6.689750    0.315764  0.906310     0.000319                   HA:100%
+MCI-PHX   2.906541e+06   269002.915193      19427.974668 149.605950         7.741161    0.409119  0.786561     0.021277       WN:65%,AA:34%,YV:1%
+OAK-SNA   2.714912e+06   264668.663732      11824.207701 229.606223         8.287562    0.437785  0.789555     0.004587             WN:100%,OO:0%
+ATL-TPA   2.534032e+06   234595.072605      11075.577063 228.794588         8.879130    0.268145  0.872600     0.010647       DL:66%,WN:29%,NK:5%
+AUS-PHX   2.507583e+06   389736.096413      15200.076599 164.971712         8.972785    0.442650  0.834286     0.017544             WN:51%,AA:49%
+ATL-AUS   2.441580e+06   610090.207481      14280.757158 170.969895         9.215346    0.453864  0.859197     0.011256             DL:71%,WN:29%
+CMH-MCO   2.426760e+06   323736.864400      14027.923197 172.994945         9.271622    0.353720  0.782123     0.020788 WN:73%,NK:20%,F9:6%,YX:1%
+
+S4 (Mainline-Only NLS) — check HNL-KOA & Top 10:
+  route  ac_rt_ml_nls  od_231_ml  qtr_chall_ml  otp_rate
+PHX-SAN    297.753281   0.432712  7.180679e+06  0.821536
+HNL-OGG    439.349366   0.309663  5.212315e+06  0.914268
+SMF-SNA    249.310936   0.475658  4.580102e+06  0.825480
+HNL-LIH    444.370101   0.425872  4.536170e+06  0.906310
+HNL-ITO    357.486457   0.377458  4.407806e+06  0.918341
+OAK-SNA    259.610914   0.494994  3.069693e+06  0.789555
+MCI-PHX    149.763556   0.409550  2.909603e+06  0.786561
+ATL-TPA    258.353811   0.302788  2.861418e+06  0.872600
+PHX-SNA    285.269192   0.408914  2.702947e+06  0.806436
+AUS-PHX    168.863855   0.453093  2.566744e+06  0.834286
+
+LF SE check (binomial pax vs synthetic Uniform leg SE):
+  PHX-SAN: 1ac_legs=506.5 | binom_se=0.150 pp | unif_leg_se=0.90 pp (95%CI +/-1.76 pp)
+  HNL-KOA: 1ac_legs=614.2 | binom_se=0.136 pp | unif_leg_se=0.82 pp (95%CI +/-1.60 pp)
+  SMF-SNA: 1ac_legs=445.8 | binom_se=0.160 pp | unif_leg_se=0.96 pp (95%CI +/-1.88 pp)
+  HNL-OGG: 1ac_legs=654.4 | binom_se=0.132 pp | unif_leg_se=0.79 pp (95%CI +/-1.55 pp)
+  MCI-PHX: 1ac_legs=299.2 | binom_se=0.195 pp | unif_leg_se=1.17 pp (95%CI +/-2.29 pp)

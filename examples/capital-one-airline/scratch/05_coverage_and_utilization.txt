@@ -1,0 +1,35 @@
+=== 1. FLIGHTS CLEAN COUNTS (US MED/LARGE vs US+TERRITORIES, NON-CANCELED) ===
+                        scope    rows  non_canc
+                 All ISO rows 1910836   1859372
+US med/large (both endpoints) 1878091   1827557
+     US+Territories med/large 1895483   1844832
+
+=== 2. CHECK JOIN COVERAGE BETWEEN FLIGHTS ROUTES AND TICKETS ROUTES (US MED/LARGE) ===
+ flight_routes  matched_in_tickets  unmatched_routes  total_flight_legs  matched_flight_legs  pct_legs_matched  routes_with_10plus_pax  routes_with_50plus_pax  routes_with_100plus_pax  routes_with_200plus_pax  pct_legs_50plus_pax  pct_legs_100plus_pax
+          2824                2791                33          1827557.0            1819203.0            99.543                    2683                    2317                     1877                     1235                88.88                 81.08
+
+=== 3. TICKETS DISTRIBUTION OF ROUTE SAMPLE SIZES & FARE SYMMETRY (A->B vs B->A) ===
+ n_routes_50plus_both_dirs  mean_abs_dir_diff  median_abs_dir_diff  mean_pct_dir_diff
+                      1422              50.05                38.23               13.8
+
+=== 4. TICKETS: PASSENGERS IS NULL AND MULTI-ROW ITIN_ID IMPACT ===
+ total_us_med_lg_rt_rows  null_pax_rows  null_fare_rows  zero_fare_rows  fee_only_1_25_rows  gt_5000_rows  wt_fare_all  wt_fare_le5000  wt_fare_50_to_5000
+                  640894            934             439            5489               26895            86       379.18          378.67              419.44
+
+=== 5. EMPIRICAL AIRCRAFT DAILY UTILIZATION FROM TAIL_NUM IN FLIGHTS.CSV ===
+   haul_band  n_tails_60plus_days  med_active_days  med_air_hrs_day  p75_air_hrs_day  med_legs_day  med_rt_qtr  p75_rt_qtr
+     <500 mi                  908             84.0             5.58             6.30          5.38       223.0       242.5
+  500-999 mi                 2102             86.0             7.28             8.12          4.62       192.5       220.9
+1000-1499 mi                 1673             83.0             8.59             9.40          3.41       141.0       160.5
+1500-1999 mi                  187             83.0            10.30            10.70          2.93       120.0       129.3
+    2000+ mi                  162             78.0            10.60            11.28          2.22        85.0        94.4
+
+=== 6. ROUTE VOLUME, DELAY, AND CARRIER DISTRIBUTIONS (NO ROUTE NAMES - FOR PRE-COMMITTING SCREENS) ===
+ n_routes  rt_p25  rt_p50  rt_p75  rt_p90  otp_p25  otp_p50  otp_p75  bdel_p25  bdel_p50  bdel_p75
+     2824    88.0   221.0   419.5   743.1    0.729    0.781    0.824     11.88      17.7     27.41
+
+=== 7. FLIGHTS MONTH-TO-MONTH VOLUME & DELAY VARIATION (FOR NOISE YARDSTICK) ===
+     ym  days   legs  legs_per_day  otp_pct  mean_billable_delay_min  mean_occ
+2019-01    31 608453       19627.5    78.33                    20.09    0.6501
+2019-02    28 555029       19822.5    73.24                    25.40    0.6497
+2019-03    31 664075       21421.8    79.76                    17.63    0.6507

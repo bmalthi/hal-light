@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Domestic Airline Market Entry — Q1 2019 Route Profitability &amp; Launch Portfolio</title>
+<style>
+  :root {
+    --ink: #222222;
+    --muted: #5c6470;
+    --accent: #2b6cb0;
+    --accent-soft: #f4f7fc;
+    --structural: #b54b2c;
+    --rule: #e4e7ec;
+    --row-alt: #f8f9fa;
+    --page: #ffffff;
+    --canvas: #f7f6f2;
+    --good: #1d7a3a;
+    --good-soft: #f6fbf6;
+    --good-rule: #cfe8cf;
+    --bad: #b42318;
+    --warn: #8a5a00;
+    --warn-rule: #d0a000;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .page {
+    max-width: 780px;
+    margin: 32px auto;
+    background: var(--page);
+    padding: 46px 56px 52px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  }
+  .kicker {
+    color: var(--structural);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 6px 0 6px;
+    font-size: 26px;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+  }
+  .byline {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .rule-bar {
+    width: 64px;
+    height: 3px;
+    background: var(--structural);
+    margin: 10px 0 18px;
+  }
+  .bottomline {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0;
+  }
+  .bottomline b { color: #000; }
+  h2 {
+    margin: 28px 0 6px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .lead {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  h3,
+  .subclaim {
+    margin: 16px 0 4px;
+    color: var(--accent);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tbl-title {
+    margin: 12px 0 4px;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .appendix {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix > h2 {
+    margin: 0 0 14px;
+    color: var(--structural);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .appendix .finding h3,
+  .appendix > h3 {
+    margin: 22px 0 6px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .backmatter {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix + .backmatter {
+    margin-top: 32px;
+    border-top: 1.5px solid var(--rule);
+  }
+  .backmatter > h2 {
+    margin: 22px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .backmatter > h2:first-child {
+    margin-top: 0;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 0 0 7px; }
+  .num {
+    color: #000;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .caveat {
+    color: var(--warn);
+    border-bottom: 1px dotted var(--warn-rule);
+  }
+  .finding { margin: 0 0 10px; }
+  .fig {
+    margin: 12px 0 16px;
+    text-align: center;
+  }
+  .fig svg,
+  .fig img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    --surface: #ffffff;
+  }
+  .fig figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: left;
+  }
+  table.bridge {
+    width: 100%;
+    margin: 8px 0 14px;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    font-size: 15px;
+  }
+  table.bridge th,
+  table.bridge td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.bridge thead th,
+  table.bridge tr:first-child:not(:has(td)) th {
+    border-bottom: 1.2px solid var(--ink);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  table.bridge tbody tr:last-child td,
+  table.bridge tr:last-child td {
+    border-bottom: 0;
+  }
+  table.bridge.striped tbody tr:nth-child(even):not(.pick) td {
+    background: var(--row-alt);
+  }
+  /* ── Table helpers: opt-in classes on top of table.bridge ─────────────────── */
+  table.bridge th.r,
+  table.bridge td.r {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  table.bridge.compact { font-size: 14px; }
+  table.bridge.tight { font-size: 12.5px; }
+  table.bridge.tight th { font-size: 10.5px; letter-spacing: 0; }
+  table.bridge.tight th,
+  table.bridge.tight td { padding: 6px 4px; }
+  /* items across the top, measures down the side: fixed widths stop one long cell
+     from pushing the table past its box */
+  table.bridge.across { table-layout: fixed; }
+  table.bridge.across th:first-child,
+  table.bridge.across td:first-child { width: 30%; }
+  table.bridge tr.total td {
+    border-top: 1.5px solid var(--ink);
+    font-weight: 700;
+  }
+  table.bridge tr.pick td { background: var(--accent-soft); }
+  .nw { white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .note {
+    margin: -4px 0 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .scroll { overflow-x: auto; }
+  /* external context: a figure fetched this run that frames a finding. Dashed and
+     grey so it never reads as one of the run's own results. */
+  .ext {
+    margin: 8px 0 14px;
+    padding: 10px 14px;
+    background: #fafafa;
+    border: 1px dashed #c9d1da;
+    font-size: 15px;
+  }
+  .ext .src { color: var(--muted); font-size: 12.5px; }
+  .up { color: var(--good); font-weight: 700; }
+  .down { color: var(--bad); font-weight: 700; }
+  .rec {
+    margin: 12px 0 18px;
+    padding: 14px 18px;
+    background: var(--good-soft);
+    border: 0;
+    border-left: 4px solid var(--good);
+    border-radius: 0;
+  }
+  .rec h2 {
+    margin-top: 0;
+    border: 0;
+    color: var(--good);
+  }
+  .method {
+    color: #3d4654;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  em { color: #000; }
+  code {
+    padding: 1px 4px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  @media screen and (max-width: 680px) {
+    body { font-size: 16px; }
+    .page { margin: 0; padding: 28px 22px 34px; border-radius: 0; }
+    table.bridge { font-size: 14px; }
+    table.bridge th,
+    table.bridge td { padding: 7px 6px; }
+    table.bridge.tight th,
+    table.bridge.tight td { padding: 5px 3px; }
+    .num { white-space: normal; }
+    .finding, .rec, .method { overflow-x: auto; }
+  }
+  /* ── Print / PDF ──────────────────────────────────────────────────────────
+     The on-screen "card" is a screen affordance; on paper the sheet IS the card.
+     The print rules preserve the document layout during browser export. */
+  @media print {
+    :root { color-scheme: light; }
+    @page { margin: 12mm; }
+    html, body { background: #fff !important; }
+    body {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important; /* keep callout & chart fills, not white */
+    }
+    .page {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: #fff;
+    }
+    /* never split a finding, chart, table row, or callout across a page fold */
+    .finding, .fig, figure, table.bridge, tr, img, svg,
+    .rec, .bottomline, .ext { break-inside: avoid; page-break-inside: avoid; }
+    .scroll { overflow: visible; }
+    /* don't strand a heading at the foot of a page */
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    /* opt-in hard page break: <div class="new-page"></div> */
+    .new-page { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="kicker">U.S. Domestic Airline Market Entry &middot; Executive Decision Brief</div>
+  <h1>Launch four proven point-to-point routes and one conditional contender for a 5.2-year fleet payback</h1>
+  <div class="byline">Q1 2019 U.S. Domestic Flights &amp; Round-Trip Tickets &middot; 5 Dedicated Aircraft ($450M Capital) &middot; December 2026</div>
+  <div class="rule-bar"></div>
+
+  <section class="bottomline">
+    <b>Allocate the five dedicated $90M aircraft to four high-conviction non-fortress point-to-point routes &mdash; PHX&ndash;SAN, HNL&ndash;KOA, SMF&ndash;SNA, and HNL&ndash;OGG &mdash; plus MCI&ndash;PHX as a labelled close call</b> (swapping to PHX&ndash;SNA or ATL&ndash;AUS if commercial paid fares govern, or ATL&ndash;TPA if Santa Ana operating caps bind), projecting <span class="num">$21.46M/quarter ($85.85M/year)</span> in operating profit and a <span class="num">5.24-year</span> fleet payback (<span class="num">4.91 years</span> under demand-capped Hawaii utilization upside). Q1 2019 flight operations, ticket fares, and empirical aircraft utilization settle route costs, punctuality, and the <span class="num">&minus;32.2%</span> median fare discount challengers face in legacy fortress hubs, whereas true route load factors (where the dataset&rsquo;s occupancy column behaves as synthetic uniform noise averaging 65.0%), exact ticket sampling coverage (1.49%&ndash;2.30%), Q2&ndash;Q4 seasonality, and incumbent price responses are unobserved and handled via a unified 65% load-factor baseline and downside stress floors. Revisit or redeploy any route if steady-state realized fares breach its 10-year payback floor (<span class="num">$240</span> PHX&ndash;SAN, <span class="num">$162</span> HNL&ndash;KOA, <span class="num">$266</span> SMF&ndash;SNA, <span class="num">$150</span> HNL&ndash;OGG, <span class="num">$395</span> MCI&ndash;PHX), full-quarter on-time performance drops below <span class="num">72.0%</span> (or delay costs exceed <span class="num">$3,000/RT</span>), own-carrier completion falls below <span class="num">96.5%</span>, or pre-launch airport access fails. Before signing leases (Day 0), confirm Santa Ana departure caps plus Phoenix and Honolulu gates, and audit full-year commercial paid fares excluding <span class="num">$11</span> loyalty awards to finalize slot 5.
+  </section>
+
+  <section class="rec">
+    <h2>Recommendation</h2>
+    <table class="bridge compact">
+      <tr><td><b>Call</b></td><td>Launch <b>PHX&ndash;SAN</b>, <b>HNL&ndash;KOA</b>, <b>SMF&ndash;SNA</b>, <b>HNL&ndash;OGG</b> (four firm picks) and <b>MCI&ndash;PHX</b> (labelled close call for slot 5), deploying one dedicated 200-seat aircraft per route ($450M total capital) outside FAA Level 3 slot-controlled hubs and legacy fortress-hub monopolies.</td></tr>
+      <tr><td><b>What the data shows</b></td><td>The five routes project <b>$21.46M/quarter ($85.85M/year)</b> at challenger-realizable fares (agreeing with pooled fares within $0.62), <b>85.3%</b> average on-time performance (vs. 78.1% U.S. median), <b>1.04%</b> average cancellations (vs. 2.69% U.S. network), and <b>5.24-year</b> portfolio breakeven (<b>3,732&ndash;7,587 RTs</b> per route; <b>5.02 years</b> cash-flow bound excluding $1.18/mi depreciation/insurance; <b>4.91 years</b> with demand-capped Hawaii utilization).</td></tr>
+      <tr><td><b>Judgment call</b></td><td><b>Explicitly labelled judgment on four unobserved inputs:</b> (1) a unified <b>65.0%</b> load factor replaces synthetic occupancy noise; (2) a conservative <b>2.30%</b> ticket-coverage ceiling ensures each plane stays &le;50% of local nonstop demand; (3) the portfolio pairs two contested duopolies (PHX&ndash;SAN, MCI&ndash;PHX) with three single-carrier non-legacy monopolies (HNL&ndash;KOA, HNL&ndash;OGG, SMF&ndash;SNA) whose incumbent pricing risks are bounded via &minus;19% to &minus;26% 10-year fare buffers (&minus;33% on duopoly PHX&ndash;SAN); and (4) slot 5 turns on whether all-fare averages (<b>MCI&ndash;PHX</b>) or commercial paid fares excluding $11 loyalty awards (<b>PHX&ndash;SNA</b>, or <b>ATL&ndash;AUS</b> if SNA is capped) govern.</td></tr>
+      <tr><td><b>What would change this</b></td><td>Pre-launch gate or Santa Ana cap denial triggers non-overlapping swaps (SNA blocked &rarr; <b>ATL&ndash;TPA</b>/<b>ATL&ndash;AUS</b>; PHX &rarr; <b>OAK&ndash;SNA</b>/<b>ATL&ndash;TPA</b>; HNL &rarr; <b>OAK&ndash;SNA</b>/<b>ATL&ndash;TPA</b>/<b>ATL&ndash;AUS</b>), aircraft cost &gt;$115M (&gt;6.7-yr portfolio payback), or post-launch steady-state realized fares below 10-year floors ($240/$162/$266/$150/$395), load factor below 46%&ndash;60%, full-quarter on-time rate &lt;72.0% (delay &gt;$3,000/RT), or own-carrier completion &lt;96.5%. None of the five picks trips these triggers today.</td></tr>
+      <tr><td><b>What to check next, and when</b></td><td><b>Pre-launch (Day 0):</b> confirm SNA settlement departure caps/curfew slots and PHX/HNL terminal gates, and pull full-year paid fares excluding $11 awards to settle slot 5. <b>Launch + 90 days (end Q1):</b> audit on-time rate, delay cost, and own-carrier completion. <b>Launch + 6 months (steady-state Q2):</b> audit true realized load factors and net fares against 10-year floors.</td></tr>
+    </table>
+  </section>
+
+  <aside class="ext">
+    <b>Business &amp; Cost Parameters (External Challenge Specification):</b> $90M upfront cost per dedicated 200-seat aircraft (1 plane/route); $8.00/mile fuel, oil, maintenance, and crew plus $1.18/mile depreciation, insurance, and other ($9.18/mile total per leg); $5,000 medium / $10,000 large airport operational landing fee per arrival (2 fees/round trip); $75/minute delay penalty beyond 15 minutes applied separately to departure and arrival delays; $35 checked bag fee per leg with 50% of passengers checking 1 bag ($35/round-trip passenger); round-trip flights between U.S. medium/large airports excluding cancellations; brand motto <i>&ldquo;On time, for you&rdquo;</i>; disregard fare seasonality.
+    <div class="src">Source: Capital One Data Analyst Airline Challenge dataset (https://github.com/CapitalOneRecruiting/DA-Airline-Data-Challenge) and publicly documented challenge business rules, retrieved December 6, 2026.</div>
+  </aside>
+
+  <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+    <h2>Q1: High-frequency trunk corridors lead Q1 volume, but most deliver thin margins and weak punctuality</h2>
+    <p class="lead">Top 10 busiest routes flew 2,297&ndash;4,170 completed round trips in Q1 2019, yet averaged $8,382/RT profit and 75.9% on-time performance &mdash; only JFK&ndash;LAX enters the top 10 most profitable.</p>
+    <p>Across 1,827,557 non-canceled U.S. medium/large flight legs (2,824 routes), short-haul coastal shuttles and congested major hubs dominate raw traffic, led by <b>LAX&ndash;SFO</b> (<span class="num">4,170</span> round trips) and <b>LGA&ndash;ORD</b> (<span class="num">3,578</span>). Intense multi-carrier competition (4&ndash;8 carriers on nine of ten routes) and congestion delays erode unit profitability: fifth-busiest <b>LAX&ndash;SEA</b> (<span class="num">2,499.5</span> RTs) lost <span class="num">&minus;$2.28M</span> (&minus;$911/RT), while only seventh-busiest <b>HNL&ndash;OGG</b> (<span class="num">2,397</span> RTs, 91.4% on-time, 0.08% cancellations) combines deep volume with operational reliability suitable for a new entrant.</p>
+    <div class="tbl-title">Top 10 busiest U.S. domestic round-trip routes, Q1 2019 (excluding canceled flights)</div>
+    <table class="bridge compact striped"><thead><tr><th>Route &amp; Market</th><th>Pair</th><th class="r">Completed RTs</th><th class="r">Avg Fare</th><th class="r">Q1 Profit</th><th class="r">On-Time</th></tr></thead><tbody><tr><td><b>1. LAX&ndash;SFO</b><div class="sub">Los Angeles&ndash;San Francisco &middot; 337 mi &middot; 7 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>4,170</b><div class="sub">min 4,164</div></td><td class="r nw">$229</td><td class="r nw"><b>$11.43M</b><div class="sub">$2,741/RT</div></td><td class="r nw"><span class="down">67.0%</span><div class="sub">5.73% canc.</div></td></tr><tr><td><b>2. LGA&ndash;ORD</b><div class="sub">New York&ndash;Chicago &middot; 733 mi &middot; 6 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>3,578</b><div class="sub">min 3,576</div></td><td class="r nw">$275</td><td class="r nw"><b>$2.35M</b><div class="sub">$656/RT</div></td><td class="r nw"><span class="down">63.9%</span><div class="sub">5.24% canc.</div></td></tr><tr><td><b>3. LAS&ndash;LAX</b><div class="sub">Las Vegas&ndash;Los Angeles &middot; 236 mi &middot; 8 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>3,255.5</b><div class="sub">min 3,254</div></td><td class="r nw">$180</td><td class="r nw"><b>$2.90M</b><div class="sub">$891/RT</div></td><td class="r nw">76.0%<div class="sub">1.02% canc.</div></td></tr><tr><td><b>4. JFK&ndash;LAX</b> <span class="sub">(Q2 #3)</span><div class="sub">New York&ndash;Los Angeles &middot; 2,475 mi &middot; 4 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>3,160</b><div class="sub">min 3,158</div></td><td class="r nw">$609</td><td class="r nw"><b>$49.76M</b><div class="sub">$15,746/RT</div></td><td class="r nw">78.4%<div class="sub">0.91% canc.</div></td></tr><tr><td><b>5. LAX&ndash;SEA</b><div class="sub">Los Angeles&ndash;Seattle &middot; 954 mi &middot; 6 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>2,499.5</b><div class="sub">min 2,497</div></td><td class="r nw">$263</td><td class="r nw"><span class="down">&minus;$2.28M</span><div class="sub">&minus;$911/RT</div></td><td class="r nw">76.5%<div class="sub">1.96% canc.</div></td></tr><tr><td><b>6. BOS&ndash;LGA</b><div class="sub">Boston&ndash;New York &middot; 184 mi &middot; 5 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>2,410</b><div class="sub">min 2,405</div></td><td class="r nw">$314</td><td class="r nw"><b>$39.26M</b><div class="sub">$16,291/RT</div></td><td class="r nw"><span class="down">70.2%</span><div class="sub">5.71% canc.</div></td></tr><tr class="pick"><td><b>7. HNL&ndash;OGG</b> <span class="sub">(Launch pick)</span><div class="sub">Honolulu&ndash;Kahului &middot; 100 mi &middot; 1 carrier</div></td><td class="nw">L–M</td><td class="r nw"><b>2,397</b><div class="sub">min 2,395</div></td><td class="r nw">$188</td><td class="r nw"><b>$28.18M</b><div class="sub">$11,758/RT</div></td><td class="r nw"><span class="up">91.4%</span><div class="sub">0.08% canc.</div></td></tr><tr><td><b>8. PDX&ndash;SEA</b><div class="sub">Portland&ndash;Seattle &middot; 129 mi &middot; 5 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>2,387</b><div class="sub">min 2,376</div></td><td class="r nw">$253</td><td class="r nw"><b>$30.79M</b><div class="sub">$12,898/RT</div></td><td class="r nw">77.0%<div class="sub">4.08% canc.</div></td></tr><tr><td><b>9. ATL&ndash;MCO</b><div class="sub">Atlanta&ndash;Orlando &middot; 404 mi &middot; 5 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>2,353.5</b><div class="sub">min 2,351</div></td><td class="r nw">$259</td><td class="r nw"><b>$21.81M</b><div class="sub">$9,266/RT</div></td><td class="r nw">83.6%<div class="sub">0.40% canc.</div></td></tr><tr><td><b>10. ATL&ndash;LGA</b><div class="sub">Atlanta&ndash;New York &middot; 762 mi &middot; 5 carriers</div></td><td class="nw">L–L</td><td class="r nw"><b>2,297</b><div class="sub">min 2,293</div></td><td class="r nw">$360</td><td class="r nw"><b>$33.26M</b><div class="sub">$14,480/RT</div></td><td class="r nw"><span class="down">74.5%</span><div class="sub">1.77% canc.</div></td></tr><tr class="total"><td colspan="2">Top 10 Busiest Unweighted Average</td><td class="r nw">2,850.8<div class="sub">avg RTs</div></td><td class="r nw">$293<div class="sub">avg fare</div></td><td class="r nw">$21.75M<div class="sub">$8,382/RT</div></td><td class="r nw">75.9%<div class="sub">2.69% canc.</div></td></tr></tbody></table>
+    <p class="note">Note: Round-trip count equals total non-canceled legs divided by 2; using paired directional minimums produces the exact same Top 10 order (differences &le;11 RTs). Including U.S. territories does not change the ranking (busiest territory route MCO&ndash;SJU flew 1,195 RTs).</p>
+  </section>
+
+  <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+    <h2>Q2: Hub-dominated business corridors generate $42M&ndash;$67M per quarter once thin-sample regional feeders are screened out</h2>
+    <p class="lead">Evidence-supported Q2 leaders (&ge;100 sampled round-trip passengers) averaged $36,710/RT profit and 80.3% on-time performance, led by ATL&ndash;CLT ($66.60M) and DCA&ndash;ORD ($53.54M).</p>
+    <p>Excluding upfront aircraft capital, total quarterly operating profit concentrates on legacy hub-to-hub and high-fare business routes where passenger-weighted fares reach $400&ndash;$609 across 762&ndash;3,160 round trips. Enforcing an evidence floor of &ge;100 sampled round-trip passengers &mdash; whose Top 10 membership is unchanged across any cutoff from 30 to 124 passengers &mdash; removes <b>five thin-sample Charlotte regional feeder artifacts</b> (1&ndash;16 sampled tickets each, generating $43.38M&ndash;$61.80M of phantom profit from connecting traffic on regional jets; Appendix A1). Across seven sensitivity checks on the &ge;100-passenger population, uncapped fares, paired flights, excluded diversions, and U.S. territories retain 10/10 routes, while unweighted fare averaging fails by swapping four routes due to single-passenger high-fare outliers ($472.95 unweighted vs. $379.55 passenger-weighted network average).</p>
+    <figure class="fig">
+      <svg class="viz-chart_q2_profit" viewBox="0 0 680 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Q1 2019 operating profit by route — Top 10 ($M)"><style>
+  .viz-chart_q2_profit {
+    --surface: #fcfcfb; --ink-primary: #0b0b0b;
+    --ink-secondary: #52514e; --ink-muted: #898781;
+    --grid: #e1e0d9; --baseline: #c3c2b7;
+    --c-blue: #2a78d6;
+  }
+  .viz-chart_q2_profit text { font-family: system-ui,-apple-system,'Segoe UI',sans-serif; }
+</style><rect x="0" y="0" width="680" height="366" fill="var(--surface)"/><text x="16" y="20" fill="var(--ink-primary)" font-size="14.5" font-weight="700">Q1 2019 operating profit by route — Top 10 ($M)</text><text x="16" y="37" fill="var(--ink-secondary)" font-size="12">Routes with &gt;=100 sampled RT pax; excludes $90M aircraft cost &amp; 5 thin CLT feeders (n=1–16)</text><path d="M148.0,50.0 L547.0,50.0 Q551.0,50.0 551.0,54.0 L551.0,62.0 Q551.0,66.0 547.0,66.0 L148.0,66.0 Z" fill="var(--c-blue)"/><text x="140" y="63.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">ATL–CLT (63%)</text><text x="557.0" y="63.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$66.60M</text><path d="M148.0,80.0 L468.0,80.0 Q472.0,80.0 472.0,84.0 L472.0,92.0 Q472.0,96.0 468.0,96.0 L148.0,96.0 Z" fill="var(--c-blue)"/><text x="140" y="93.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">DCA–ORD (46%)</text><text x="478.0" y="93.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$53.54M</text><path d="M148.0,110.0 L445.1,110.0 Q449.1,110.0 449.1,114.0 L449.1,122.0 Q449.1,126.0 445.1,126.0 L148.0,126.0 Z" fill="var(--c-blue)"/><text x="140" y="123.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">JFK–LAX (#4 busy)</text><text x="455.1" y="123.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$49.76M</text><path d="M148.0,140.0 L444.6,140.0 Q448.6,140.0 448.6,144.0 L448.6,152.0 Q448.6,156.0 444.6,156.0 L148.0,156.0 Z" fill="var(--c-blue)"/><text x="140" y="153.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">DFW–IAH (55%)</text><text x="454.6" y="153.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$49.67M</text><path d="M148.0,170.0 L431.1,170.0 Q435.1,170.0 435.1,174.0 L435.1,182.0 Q435.1,186.0 431.1,186.0 L148.0,186.0 Z" fill="var(--c-blue)"/><text x="140" y="183.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">ATL–MEM (67%)</text><text x="441.1" y="183.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$47.44M</text><path d="M148.0,200.0 L421.8,200.0 Q425.8,200.0 425.8,204.0 L425.8,212.0 Q425.8,216.0 421.8,216.0 L148.0,216.0 Z" fill="var(--c-blue)"/><text x="140" y="213.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">ATL–CHS (69%)</text><text x="431.8" y="213.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$45.91M</text><path d="M148.0,230.0 L416.2,230.0 Q420.2,230.0 420.2,234.0 L420.2,242.0 Q420.2,246.0 416.2,246.0 L148.0,246.0 Z" fill="var(--c-blue)"/><text x="140" y="243.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">CLT–RIC (69%)</text><text x="426.2" y="243.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$44.98M</text><path d="M148.0,260.0 L404.5,260.0 Q408.5,260.0 408.5,264.0 L408.5,272.0 Q408.5,276.0 404.5,276.0 L148.0,276.0 Z" fill="var(--c-blue)"/><text x="140" y="273.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">DCA–LGA (48%)</text><text x="414.5" y="273.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$43.05M</text><path d="M148.0,290.0 L400.5,290.0 Q404.5,290.0 404.5,294.0 L404.5,302.0 Q404.5,306.0 400.5,306.0 L148.0,306.0 Z" fill="var(--c-blue)"/><text x="140" y="303.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">ATL–DCA (43%)</text><text x="410.5" y="303.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$42.38M</text><path d="M148.0,320.0 L396.9,320.0 Q400.9,320.0 400.9,324.0 L400.9,332.0 Q400.9,336.0 396.9,336.0 L148.0,336.0 Z" fill="var(--c-blue)"/><text x="140" y="333.0" fill="var(--ink-secondary)" font-size="11" text-anchor="end">MSP–ORD (44%)</text><text x="406.9" y="333.0" fill="var(--ink-primary)" font-size="11" font-weight="600" text-anchor="start">$41.79M</text><line x1="400.9" y1="42" x2="400.9" y2="346" stroke="var(--baseline)" stroke-width="1" stroke-dasharray="3,3"/><text x="400.9" y="360.0" fill="var(--ink-muted)" font-size="10" text-anchor="middle">Top-10 cutoff ($41.8M)</text></svg>
+      <figcaption>Blue bars show Q1 2019 operating profit excluding upfront aircraft cost (parentheses on route labels show Q1 operating margin, except JFK&ndash;LAX #4 busiest at 18.8% margin, the sole overlap with Q1 Top 10); vertical dashed line marks the $41.8M Top-10 cutoff; five excluded Charlotte regional hub feeders (n = 1&ndash;16) appear in Appendix A1.</figcaption>
+    </figure>
+    <div class="tbl-title">Top 10 evidence-supported most profitable U.S. domestic round-trip routes, Q1 2019 (excluding upfront aircraft cost and cancellations)</div>
+    <table class="bridge tight striped"><thead><tr><th>Route &amp; Sample</th><th class="r">RTs &amp; Dist</th><th class="r">Total Rev (Tkt + Bag)</th><th class="r">Mileage (Fuel + Depr)</th><th class="r">Airport + Delay</th><th class="r">Total Cost</th><th class="r">Q1 Profit</th></tr></thead><tbody><tr><td><b>1. ATL&ndash;CLT</b><div class="sub">Atlanta&ndash;Charlotte<br>n=434 &middot; 84.1% OTP</div></td><td class="r nw"><b>1,538</b><div class="sub">226 mi &middot; L–L<br>64.9% occ.</div></td><td class="r nw"><b>$106.45M</b><div class="sub">$99.46M tkt ($498)<br>$6.99M bag</div></td><td class="r nw">$6.38M<div class="sub">$5.56M fuel<br>$0.82M depr.</div></td><td class="r nw">$33.47M<div class="sub">$30.76M air<br>$2.71M del.</div></td><td class="r nw"><b>$39.85M</b></td><td class="r nw"><b>$66.60M</b><div class="sub">$43,301/RT<br>62.6% mgn</div></td></tr><tr><td><b>2. DCA&ndash;ORD</b><div class="sub">Washington&ndash;Chicago<br>n=1,377 &middot; 77.3% OTP</div></td><td class="r nw"><b>1,847.5</b><div class="sub">612 mi &middot; L–L<br>64.8% occ.</div></td><td class="r nw"><b>$117.62M</b><div class="sub">$109.24M tkt ($456)<br>$8.38M bag</div></td><td class="r nw">$20.76M<div class="sub">$18.09M fuel<br>$2.67M depr.</div></td><td class="r nw">$43.32M<div class="sub">$36.95M air<br>$6.37M del.</div></td><td class="r nw"><b>$64.08M</b></td><td class="r nw"><b>$53.54M</b><div class="sub">$28,980/RT<br>45.5% mgn</div></td></tr><tr><td><b>3. JFK&ndash;LAX</b><div class="sub">New York&ndash;Los Angeles<br>n=5,829 &middot; 78.4% OTP</div></td><td class="r nw"><b>3,160</b><div class="sub">2,475 mi &middot; L–L<br>65.0% occ.</div></td><td class="r nw"><b>$264.71M</b><div class="sub">$250.33M tkt ($609)<br>$14.38M bag</div></td><td class="r nw">$143.59M<div class="sub">$125.14M fuel<br>$18.46M depr.</div></td><td class="r nw">$71.36M<div class="sub">$63.20M air<br>$8.16M del.</div></td><td class="r nw"><b>$214.95M</b></td><td class="r nw"><b>$49.76M</b><div class="sub">$15,746/RT<br>18.8% mgn</div></td></tr><tr><td><b>4. DFW&ndash;IAH</b><div class="sub">Dallas-Fort Worth&ndash;Houston<br>n=756 &middot; 74.8% OTP</div></td><td class="r nw"><b>1,477.5</b><div class="sub">224 mi &middot; L–L<br>65.1% occ.</div></td><td class="r nw"><b>$89.92M</b><div class="sub">$83.19M tkt ($432)<br>$6.73M bag</div></td><td class="r nw">$6.08M<div class="sub">$5.30M fuel<br>$0.78M depr.</div></td><td class="r nw">$34.17M<div class="sub">$29.55M air<br>$4.62M del.</div></td><td class="r nw"><b>$40.25M</b></td><td class="r nw"><b>$49.67M</b><div class="sub">$33,621/RT<br>55.2% mgn</div></td></tr><tr><td><b>5. ATL&ndash;MEM</b><div class="sub">Atlanta&ndash;Memphis<br>n=440 &middot; 87.9% OTP</div></td><td class="r nw"><b>840.5</b><div class="sub">332 mi &middot; L–L<br>64.7% occ.</div></td><td class="r nw"><b>$70.33M</b><div class="sub">$66.53M tkt ($612)<br>$3.80M bag</div></td><td class="r nw">$5.12M<div class="sub">$4.46M fuel<br>$0.66M depr.</div></td><td class="r nw">$17.77M<div class="sub">$16.81M air<br>$0.96M del.</div></td><td class="r nw"><b>$22.89M</b></td><td class="r nw"><b>$47.44M</b><div class="sub">$56,444/RT<br>67.5% mgn</div></td></tr><tr><td><b>6. ATL&ndash;CHS</b><div class="sub">Atlanta&ndash;Charleston<br>n=219 &middot; 91.6% OTP</div></td><td class="r nw"><b>824</b><div class="sub">259 mi &middot; L–L<br>64.5% occ.</div></td><td class="r nw"><b>$66.92M</b><div class="sub">$63.20M tkt ($595)<br>$3.72M bag</div></td><td class="r nw">$3.92M<div class="sub">$3.41M fuel<br>$0.50M depr.</div></td><td class="r nw">$17.09M<div class="sub">$16.48M air<br>$0.61M del.</div></td><td class="r nw"><b>$21.01M</b></td><td class="r nw"><b>$45.91M</b><div class="sub">$55,715/RT<br>68.6% mgn</div></td></tr><tr><td><b>7. CLT&ndash;RIC</b><div class="sub">Charlotte&ndash;Richmond<br>n=124 &middot; 84.7% OTP</div></td><td class="r nw"><b>761.5</b><div class="sub">257 mi &middot; L–L<br>65.5% occ.</div></td><td class="r nw"><b>$64.89M</b><div class="sub">$61.40M tkt ($615)<br>$3.49M bag</div></td><td class="r nw">$3.59M<div class="sub">$3.13M fuel<br>$0.46M depr.</div></td><td class="r nw">$16.32M<div class="sub">$15.23M air<br>$1.09M del.</div></td><td class="r nw"><b>$19.91M</b></td><td class="r nw"><b>$44.98M</b><div class="sub">$59,064/RT<br>69.3% mgn</div></td></tr><tr><td><b>8. DCA&ndash;LGA</b><div class="sub">Washington&ndash;New York<br>n=806 &middot; 68.8% OTP</div></td><td class="r nw"><b>1,679.5</b><div class="sub">214 mi &middot; L–L<br>65.3% occ.</div></td><td class="r nw"><b>$90.17M</b><div class="sub">$82.50M tkt ($376)<br>$7.67M bag</div></td><td class="r nw">$6.60M<div class="sub">$5.75M fuel<br>$0.85M depr.</div></td><td class="r nw">$40.52M<div class="sub">$33.59M air<br>$6.93M del.</div></td><td class="r nw"><b>$47.12M</b></td><td class="r nw"><b>$43.05M</b><div class="sub">$25,633/RT<br>47.7% mgn</div></td></tr><tr><td><b>9. ATL&ndash;DCA</b><div class="sub">Atlanta&ndash;Washington<br>n=2,118 &middot; 82.6% OTP</div></td><td class="r nw"><b>1,744</b><div class="sub">547 mi &middot; L–L<br>65.0% occ.</div></td><td class="r nw"><b>$98.50M</b><div class="sub">$90.56M tkt ($399)<br>$7.94M bag</div></td><td class="r nw">$17.51M<div class="sub">$15.26M fuel<br>$2.25M depr.</div></td><td class="r nw">$38.61M<div class="sub">$34.88M air<br>$3.73M del.</div></td><td class="r nw"><b>$56.12M</b></td><td class="r nw"><b>$42.38M</b><div class="sub">$24,299/RT<br>43.0% mgn</div></td></tr><tr><td><b>10. MSP&ndash;ORD</b><div class="sub">Minneapolis&ndash;Chicago<br>n=1,331 &middot; 72.4% OTP</div></td><td class="r nw"><b>1,720</b><div class="sub">334 mi &middot; L–L<br>65.9% occ.</div></td><td class="r nw"><b>$95.79M</b><div class="sub">$87.86M tkt ($388)<br>$7.93M bag</div></td><td class="r nw">$10.55M<div class="sub">$9.19M fuel<br>$1.36M depr.</div></td><td class="r nw">$43.45M<div class="sub">$34.40M air<br>$9.05M del.</div></td><td class="r nw"><b>$54.00M</b></td><td class="r nw"><b>$41.79M</b><div class="sub">$24,298/RT<br>43.6% mgn</div></td></tr><tr class="total"><td>Top 10 Total / Avg<div class="sub">80.3% avg OTP</div></td><td class="r nw">15,592.5</td><td class="r nw">$1,065.31M<div class="sub">$994.27M tkt<br>$71.04M bag</div></td><td class="r nw">$224.11M<div class="sub">$195.30M fuel<br>$28.81M depr.</div></td><td class="r nw">$356.09M<div class="sub">$311.85M air<br>$44.24M del.</div></td><td class="r nw">$580.19M</td><td class="r nw">$485.12M<div class="sub">route avg $36,710/RT<br>45.5% mgn</div></td></tr></tbody></table>
+    <p class="note">Note: Ticket revenue uses passenger-weighted round-trip fares (&le;$5,000) and Q1 realized occupancy; mileage splits $8.00/mi fuel/oil/maintenance/crew and $1.18/mi depreciation/insurance/other. Diverted flights (missing arrival delay) are bounded at &le;$83/RT on Q2 Top 10 (JFK&ndash;LAX $82.24/RT).</p>
+  </section>
+
+  <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+    <h2>Q3: Four firm non-fortress point-to-point routes plus one close call avoid the &minus;32.2% legacy hub fare trap</h2>
+    <p class="lead">Across 64 deep local-demand routes outside FAA slot-controlled hubs, the five launch picks project $21.46M/quarter ($85.85M/year) at 85.3% average punctuality and 1.04% cancellations.</p>
+    <p>Raw Q2 profit leaders fail as new-entrant investments for two empirical reasons. First, long-haul trunk routes cap single-aircraft frequency: on <b>JFK&ndash;LAX</b>, one dedicated airplane flies just ~81.5 round trips per quarter, earning <span class="num">$1.28M/quarter</span> (17.54-year payback) at pooled fares and just <span class="num">$0.28M/quarter</span> (79.84 years) at observed challenger fares. Second, legacy fortress-hub averages disguise steep entrant discounts: across 586 overlapping U.S. routes, bundled point-to-point challengers (Southwest, Alaska, JetBlue, Hawaiian) earn a <span class="num">&minus;32.2% median fare discount</span> on 96 legacy fortress hubs (&ge;70% single-legacy share; identically &minus;32.2% on 50 strictly nonstop head-to-head fortress routes) and <span class="num">&minus;21.3%</span> across 490 non-fortress routes. On <b>ATL&ndash;RDU</b>, Southwest realizes $296 vs. Delta&rsquo;s $440 (cutting quarterly profit from $7.69M to $3.74M); on <b>ATL&ndash;MSP</b>, Southwest&rsquo;s $240 fare loses <span class="num">&minus;$2,561/RT</span> (&minus;$0.41M/quarter); on <b>CLT&ndash;PHL</b>, Frontier realizes $100 vs. American&rsquo;s $569. Those boundary hub routes also require 60%&ndash;77% of local nonstop demand under the conservative 2.30% ticket-coverage bound.</p>
+    <p>Pre-committed operational and demand screens narrow the 2,824 U.S. routes to <b>64 investable markets</b> (active all 3 months, &ge;250 Q1 RTs, &ge;100 sampled passengers, &ge;50% mainline jet service, on-time &ge;78.1% U.S. median, cancellations &lt;3.0%, excluding FAA Level 3 slot-controlled hubs JFK/LGA/DCA, &le;50% local demand share at 2.30% coverage, unique metro city-pairs, max 2 routes/airport). Ranking by single-aircraft quarterly profit at challenger-realizable fares and a unified 65.0% load factor produces <b>four firm picks</b> surviving 7&ndash;10 of 11 sensitivity tests &mdash; <b>PHX&ndash;SAN</b> (10/11), <b>HNL&ndash;KOA</b> (9/11), <b>SMF&ndash;SNA</b> (7/11), and <b>HNL&ndash;OGG</b> (7/11; matching 4/5 even under pooled fares) &mdash; combining two contested duopolies (PHX&ndash;SAN, MCI&ndash;PHX) with three single-carrier non-legacy point-to-point monopolies (HNL&ndash;KOA, HNL&ndash;OGG, SMF&ndash;SNA) whose pooled and observed challenger fares match within <span class="num">$0.62</span>. Slot 5 (<b>MCI&ndash;PHX</b>) is a <b>labelled close call</b> (2/11 survival, +0.6 pp punctuality cushion, overlapping #6 OAK&ndash;SNA within sampling uncertainty). Excluding <span class="num">$11</span> frequent-flyer award tickets (commercial paid fares, S5) lifts <b>PHX&ndash;SNA</b> to #2 (<span class="num">$5.07M/quarter</span>, 4.43-year payback) because 26.3% of Southwest&rsquo;s sampled PHX&ndash;SNA passengers fly on $11 awards versus 0.1%&ndash;2.2% on the recommended five; excluding Santa Ana (S11) swaps <b>SMF&ndash;SNA</b> cleanly for <b>ATL&ndash;TPA</b> (or <b>ATL&ndash;AUS</b> on paid fares).</p>
+    <figure class="fig">
+      <svg class="viz-chart viz-q3-tradeoff" viewBox="0 0 680 410" width="100%" role="img" aria-label="1-aircraft quarterly profit versus Q1 on-time performance across 64 deep-O&amp;D routes" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .viz-q3-tradeoff { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .viz-q3-tradeoff .t { font-size: 13.5px; font-weight: 700; fill: #0b0b0b; }
+  .viz-q3-tradeoff .st { font-size: 11px; fill: #52514e; }
+  .viz-q3-tradeoff .ax { font-size: 10.5px; fill: #52514e; font-variant-numeric: tabular-nums; }
+  .viz-q3-tradeoff .ax-lbl { font-size: 11px; fill: #52514e; font-weight: 600; }
+  .viz-q3-tradeoff .lbl { font-size: 10.5px; fill: #0b0b0b; font-weight: 600; }
+  .viz-q3-tradeoff .lbl-m { font-size: 10px; fill: #52514e; }
+  .viz-q3-tradeoff .leg { font-size: 10.5px; fill: #52514e; }
+</style>
+<rect x="0" y="0" width="680" height="410" fill="#ffffff"/>
+<text x="16" y="20" class="t">1-aircraft quarterly profit ($M) vs. Q1 on-time performance (%)</text>
+<text x="16" y="36" class="st">64 deep-demand non-FAA-Level-3 routes (65% LF, challenger fares) plus hub &amp; scale contrasts</text>
+<circle cx="22" cy="53" r="5" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text x="31" y="56" class="leg">Recommended 5</text>
+<circle cx="142" cy="53" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="151" y="56" class="leg">Key swap-ins</text>
+<circle cx="244" cy="53" r="4" fill="#898781" fill-opacity="0.55"/>
+<text x="253" y="56" class="leg">Other eligible (n=55)</text>
+<circle cx="386" cy="53" r="4.5" fill="#ffffff" stroke="#898781" stroke-width="1.8"/>
+<text x="395" y="56" class="leg">Excluded contrast (pooled → challenger)</text>
+<line x1="58" y1="330.9" x2="652" y2="330.9" stroke="#c3c2b7" stroke-width="1.2"/>
+<text x="50" y="334.4" class="ax" text-anchor="end">$0M</text>
+<line x1="58" y1="268.7" x2="652" y2="268.7" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="272.2" class="ax" text-anchor="end">$2M</text>
+<line x1="58" y1="206.6" x2="652" y2="206.6" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="210.1" class="ax" text-anchor="end">$4M</text>
+<line x1="58" y1="144.4" x2="652" y2="144.4" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="147.9" class="ax" text-anchor="end">$6M</text>
+<line x1="58" y1="82.2" x2="652" y2="82.2" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="85.7" class="ax" text-anchor="end">$8M</text>
+<line x1="124.0" y1="362" x2="124.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="124.0" y="379" class="ax" text-anchor="middle">78%</text>
+<line x1="256.0" y1="362" x2="256.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="256.0" y="379" class="ax" text-anchor="middle">82%</text>
+<line x1="388.0" y1="362" x2="388.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="388.0" y="379" class="ax" text-anchor="middle">86%</text>
+<line x1="520.0" y1="362" x2="520.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="520.0" y="379" class="ax" text-anchor="middle">90%</text>
+<line x1="652.0" y1="362" x2="652.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="652.0" y="379" class="ax" text-anchor="middle">94%</text>
+<line x1="58" y1="362" x2="652" y2="362" stroke="#c3c2b7" stroke-width="1"/>
+<text x="355.0" y="400" class="ax-lbl" text-anchor="middle">Q1 2019 On-Time Performance (% flights &lt;=15 min delay)</text>
+<text x="15" y="219.0" class="ax-lbl" text-anchor="middle" transform="rotate(-90 15 219.0)">1-Aircraft Qtr Profit ($M)</text>
+<line x1="127.3" y1="76" x2="127.3" y2="362" stroke="#898781" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="131.3" y="87" class="lbl-m" text-anchor="start">78.1% OTP screen</text>
+<circle cx="230.3" cy="302.4" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="265.3" cy="320.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="540.8" cy="226.4" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="182.3" cy="326.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="339.6" cy="326.4" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="363.7" cy="295.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.7" cy="323.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="338.4" cy="260.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="240.8" cy="268.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="243.1" cy="330.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.6" cy="328.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="331.2" cy="259.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="219.0" cy="319.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="227.0" cy="273.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="328.3" cy="296.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="310.2" cy="326.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="184.5" cy="310.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="205.0" cy="326.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="580.5" cy="221.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="194.1" cy="308.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="171.9" cy="319.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="297.0" cy="311.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="168.3" cy="294.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="159.0" cy="311.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.4" cy="277.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="231.5" cy="291.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="141.7" cy="308.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="148.5" cy="323.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.2" cy="314.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="338.1" cy="275.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="242.0" cy="310.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="385.4" cy="255.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="271.7" cy="272.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="261.6" cy="284.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="193.8" cy="287.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="161.9" cy="326.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.3" cy="275.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="127.7" cy="329.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="320.9" cy="316.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="138.3" cy="325.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="131.0" cy="255.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="276.1" cy="319.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="214.4" cy="317.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="349.0" cy="313.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="434.5" cy="304.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="323.8" cy="298.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="129.3" cy="302.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="289.5" cy="321.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="243.4" cy="327.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="146.3" cy="303.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="264.0" cy="299.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.2" cy="296.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="184.7" cy="280.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="169.4" cy="309.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="158.4" cy="309.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<line x1="421.7" y1="95.8" x2="421.7" y2="209.6" stroke="#898781" stroke-width="1.3" stroke-dasharray="3,2"/>
+<path d="M 418.5,206.6 L 421.7,211.1 L 424.9,206.6" fill="none" stroke="#898781" stroke-width="1.3"/>
+<circle cx="421.7" cy="91.8" r="4.2" fill="#ffffff" stroke="#898781" stroke-width="1.6"/>
+<circle cx="421.7" cy="214.6" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="244.8" y1="207.9" x2="244.8" y2="338.6" stroke="#898781" stroke-width="1.3" stroke-dasharray="3,2"/>
+<path d="M 241.6,335.6 L 244.8,340.1 L 248.0,335.6" fill="none" stroke="#898781" stroke-width="1.3"/>
+<circle cx="244.8" cy="203.9" r="4.2" fill="#ffffff" stroke="#898781" stroke-width="1.6"/>
+<circle cx="244.8" cy="343.6" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="137.8" y1="295.0" x2="137.8" y2="317.2" stroke="#898781" stroke-width="1.3" stroke-dasharray="3,2"/>
+<path d="M 134.6,314.2 L 137.8,318.7 L 141.0,314.2" fill="none" stroke="#898781" stroke-width="1.3"/>
+<circle cx="137.8" cy="291.0" r="4.2" fill="#ffffff" stroke="#898781" stroke-width="1.6"/>
+<circle cx="137.8" cy="322.2" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<text x="429.7" y="94.8" class="lbl-m" text-anchor="start">ATL–RDU pooled ($7.7M)</text>
+<text x="413.7" y="217.6" class="lbl-m" text-anchor="end">ATL–RDU at WN ($3.7M)</text>
+<text x="240.8" y="194.9" class="lbl-m" text-anchor="end">ATL–MSP pooled ($4.1M)</text>
+<text x="252.8" y="347.1" class="lbl-m" text-anchor="start">ATL–MSP at WN (-$0.4M)</text>
+<text x="145.8" y="325.2" class="lbl-m" text-anchor="start">JFK–LAX ($0.3M / 80 yrs)</text>
+<circle cx="155.5" cy="246.5" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="163.5" y="249.5" class="lbl-m" text-anchor="start">OAK–SNA ($2.7M)</text>
+<circle cx="429.6" cy="252.1" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="437.6" y="255.6" class="lbl-m" text-anchor="start">ATL–TPA ($2.5M)</text>
+<circle cx="303.1" cy="253.0" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="311.1" y="246.0" class="lbl-m" text-anchor="start">AUS–PHX ($2.5M)</text>
+<circle cx="211.2" cy="258.5" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="219.2" y="272.5" class="lbl-m" text-anchor="start">PHX–SNA ($2.3M; $5.1M paid)</text>
+<circle cx="261.1" cy="141.0" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="270.1" y="145.0" class="lbl" text-anchor="start">PHX–SAN ($6.1M)</text>
+<circle cx="574.5" cy="191.9" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="564.5" y="183.9" class="lbl" text-anchor="end">HNL–KOA ($4.5M)</text>
+<circle cx="274.1" cy="203.6" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="283.1" y="197.6" class="lbl" text-anchor="start">SMF–SNA ($4.1M)</text>
+<circle cx="567.1" cy="210.2" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="557.1" y="224.2" class="lbl" text-anchor="end">HNL–OGG ($3.9M)</text>
+<circle cx="145.7" cy="240.6" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="154.7" y="231.6" class="lbl" text-anchor="start">MCI–PHX ($2.9M*)</text>
+</svg>
+      <figcaption>Orange points mark the five recommended routes (*MCI&ndash;PHX is the labelled close call for slot 5); blue points mark key sensitivity swap-ins; muted points show remaining eligible routes, with dashed arrows illustrating the pooled-to-challenger profit drop on fortress-hub and transcontinental traps.</figcaption>
+    </figure>
+    <div class="tbl-title">Five recommended launch routes: eligibility, local demand share, fares, and projected 1-aircraft quarterly profit (65% load factor)</div>
+    <table class="bridge tight striped"><thead><tr><th>Route, Conviction &amp; Incumbent Mix</th><th class="r">1-AC RTs</th><th class="r">Local Share<br>(2.30%)</th><th class="r">Challenger Fare</th><th class="r">Qtr Profit<br>(65% LF)</th><th class="r">OTP / Canc.</th><th class="r">11-Way</th></tr></thead><tbody><tr class="pick"><td><b>PHX&ndash;SAN</b><div class="sub">Phoenix – San Diego &middot; Firm #1 &middot; Duopoly<br>WN:66%, AA:34% &middot; 304 mi (L–L)</div></td><td class="r nw"><b>253.3</b><div class="sub">1,328 mkt</div></td><td class="r nw"><b>36.8%</b><div class="sub">23.8% @1.49%</div></td><td class="r nw"><b>$357.13</b><div class="sub">&plusmn;$6.99 (95% CI)</div></td><td class="r nw"><b>$6.11M</b><div class="sub">&plusmn;$0.24M</div></td><td class="r nw">82.2%<div class="sub">2.64% canc.</div></td><td class="r nw"><b>10/11</b></td></tr><tr class="pick"><td><b>HNL&ndash;KOA</b><div class="sub">Honolulu – Kailua/Kona &middot; Firm #2 &middot; P2P Monopoly<br>HA:100% &middot; 163 mi (L–M)</div></td><td class="r nw"><b>307.1</b><div class="sub">1,509 mkt</div></td><td class="r nw"><b>46.2%</b><div class="sub">29.9% @1.49%</div></td><td class="r nw"><b>$218.04</b><div class="sub">&plusmn;$3.41 (95% CI)</div></td><td class="r nw"><b>$4.47M</b><div class="sub">&plusmn;$0.15M</div></td><td class="r nw">91.7%<div class="sub">0.17% canc.</div></td><td class="r nw"><b>9/11</b></td></tr><tr class="pick"><td><b>SMF&ndash;SNA</b><div class="sub">Sacramento – Santa Ana &middot; Firm #3 &middot; P2P Monopoly&dagger;<br>WN:100% &middot; 404 mi (L–L)</div></td><td class="r nw"><b>222.9</b><div class="sub">573 mkt</div></td><td class="r nw"><b>42.5%</b><div class="sub">27.5% @1.49%</div></td><td class="r nw"><b>$329.25</b><div class="sub">pooled $329.87<br>&plusmn;$8.20 CI</div></td><td class="r nw"><b>$4.09M</b><div class="sub">&plusmn;$0.25M</div></td><td class="r nw">82.5%<div class="sub">0.17% canc.</div></td><td class="r nw"><b>7/11</b></td></tr><tr class="pick"><td><b>HNL&ndash;OGG</b><div class="sub">Honolulu – Kahului &middot; Firm #4 &middot; P2P Monopoly<br>HA:100% &middot; 100 mi (L–M)</div></td><td class="r nw"><b>327.2</b><div class="sub">2,397 mkt</div></td><td class="r nw"><b>23.1%</b><div class="sub">14.9% @1.49%</div></td><td class="r nw"><b>$188.49</b><div class="sub">&plusmn;$2.00 (95% CI)</div></td><td class="r nw"><b>$3.88M</b><div class="sub">&plusmn;$0.10M</div></td><td class="r nw">91.4%<div class="sub">0.08% canc.</div></td><td class="r nw"><b>7/11</b></td></tr><tr><td><b>MCI&ndash;PHX</b><div class="sub">Kansas City – Phoenix &middot; Close Call #5 &middot; Duopoly<br>WN:65%, AA:34%, YV:1% &middot; 1,044 mi (L–L)</div></td><td class="r nw"><b>149.6</b><div class="sub">506 mkt</div></td><td class="r nw"><b>40.9%</b><div class="sub">26.5% @1.49%</div></td><td class="r nw"><b>$429.01</b><div class="sub">&plusmn;$13.47 (95% CI)</div></td><td class="r nw"><b>$2.91M</b><div class="sub">&plusmn;$0.27M</div></td><td class="r nw">78.7%<div class="sub">2.13% canc.</div></td><td class="r nw"><b>2/11</b></td></tr><tr class="total"><td>5-Aircraft Portfolio ($450M Capital)<div class="sub">Avg profit $17,668/RT</div></td><td class="r nw">1,260.1<div class="sub">RTs/qtr</div></td><td class="r nw">23%&ndash;46%<div class="sub">all &le;50%</div></td><td class="r nw">$188&ndash;$429<div class="sub">route range</div></td><td class="r nw"><b>$21.46M</b><div class="sub">$85.85M/yr</div></td><td class="r nw">85.3%<div class="sub">1.04% canc.</div></td><td class="r nw">4 firm + 1</td></tr></tbody></table>
+    <p class="note">&dagger;SMF&ndash;SNA is outside FAA Level 3 slot control but subject to John Wayne Airport&rsquo;s local settlement departure/passenger caps, 10 PM&ndash;7 AM curfew, and 5,700-ft runway; see Watch Items and S11 in Appendix A2.</p>
+    <div class="subclaim">How sensitivity swap-ins and excluded fortress-hub / transcontinental traps compare</div>
+    <div class="tbl-title">Selected runner-up swap-ins and excluded benchmark routes (1-aircraft quarterly profit at 65% load factor)</div>
+    <table class="bridge tight striped"><thead><tr><th>Route &amp; Mix</th><th class="r">Pooled Fare</th><th class="r">Challenger Fare</th><th class="r">Pooled Qtr</th><th class="r">Challenger Qtr</th><th class="r">Local Share</th><th class="r">OTP</th><th>Role / Reason Excluded</th></tr></thead><tbody><tr><td><b>PHX&ndash;SNA</b><div class="sub">WN:56%, AA:44%</div></td><td class="r nw">$298</td><td class="r nw">$252<div class="sub">$338 paid</div></td><td class="r nw">$3.78M</td><td class="r nw"><b>$2.33M</b><div class="sub">$5.07M paid</div></td><td class="r nw">35.2%</td><td class="r nw">80.6%</td><td>Paid-fare swap-in (#2 in S5; 26.3% WN $11 awards)</td></tr><tr><td><b>OAK&ndash;SNA</b><div class="sub">WN:100%, OO:0%</div></td><td class="r nw">$273</td><td class="r nw">$273<div class="sub">$313 paid</div></td><td class="r nw">$2.71M</td><td class="r nw"><b>$2.71M</b><div class="sub">$3.92M paid</div></td><td class="r nw">43.8%</td><td class="r nw">79.0%</td><td>Mainline utilization swap-in (#6 base, #5 S5)</td></tr><tr><td><b>ATL&ndash;TPA</b><div class="sub">DL:66%, WN:29%, NK:5%</div></td><td class="r nw">$270</td><td class="r nw">$270<div class="sub">$280 paid</div></td><td class="r nw">$2.53M</td><td class="r nw"><b>$2.53M</b><div class="sub">$2.84M paid</div></td><td class="r nw">26.8%</td><td class="r nw">87.3%</td><td>SNA-excluded &amp; strict-punctuality swap-in (S11, S8)</td></tr><tr><td><b>ATL&ndash;AUS</b><div class="sub">DL:71%, WN:29%</div></td><td class="r nw">$387</td><td class="r nw">$351<div class="sub">$408 paid</div></td><td class="r nw">$3.24M</td><td class="r nw"><b>$2.44M</b><div class="sub">$3.72M paid</div></td><td class="r nw">45.4%</td><td class="r nw">85.9%</td><td>Paid-fare swap-in if SNA excluded (#4 in S5 ex-SNA)</td></tr><tr><td><b>HOU&ndash;MSY</b><div class="sub">WN:100%</div></td><td class="r nw">$428</td><td class="r nw">$428<div class="sub">$429 paid</div></td><td class="r nw">$8.44M</td><td class="r nw"><b>$8.44M</b><div class="sub">$8.48M paid</div></td><td class="r nw"><span class="down">86.2%</span></td><td class="r nw">78.8%</td><td>Metro-pooled O&amp;D #1 (86.2% airport share; 43.0% metro)</td></tr><tr><td><b>ATL&ndash;RDU</b><div class="sub">DL:81%, WN:19%</div></td><td class="r nw">$423</td><td class="r nw">$296<div class="sub">$305 paid</div></td><td class="r nw">$7.69M</td><td class="r nw"><b>$3.74M</b><div class="sub">$4.00M paid</div></td><td class="r nw"><span class="down">60.4%</span></td><td class="r nw">87.0%</td><td>Excluded legacy hub: WN $296 vs DL $440; 60.4% O&amp;D</td></tr><tr><td><b>ATL&ndash;MSP</b><div class="sub">DL:79%, WN:14%, NK:7%</div></td><td class="r nw">$458</td><td class="r nw">$240<div class="sub">$244 paid</div></td><td class="r nw">$4.09M</td><td class="r nw"><span class="down">&minus;$0.41M</span><div class="sub">&minus;$0.33M paid</div></td><td class="r nw">27.6%</td><td class="r nw">81.7%</td><td>Excluded legacy hub: WN $240 loses -$2,561/RT</td></tr><tr><td><b>CLT&ndash;PHL</b><div class="sub">AA:94%, F9:6%</div></td><td class="r nw">$479</td><td class="r nw">$381<div class="sub">$344 paid</div></td><td class="r nw">$7.85M</td><td class="r nw"><b>$5.12M</b><div class="sub">$4.10M paid</div></td><td class="r nw"><span class="down">76.5%</span></td><td class="r nw">82.5%</td><td>Excluded legacy fortress: AA 94% ($569 vs F9 $100); 76.5% O&amp;D</td></tr><tr><td><b>JFK&ndash;LAX</b><div class="sub">AA:33%, B6:28%, DL:25%, AS:14%</div></td><td class="r nw">$609</td><td class="r nw">$515<div class="sub">$520 paid</div></td><td class="r nw">$1.28M</td><td class="r nw"><b>$0.28M</b><div class="sub">$0.34M paid</div></td><td class="r nw">2.6%</td><td class="r nw">78.4%</td><td>Excluded slot hub &amp; transcon: 81.5 RTs/qtr, 79.8-yr payback</td></tr></tbody></table>
+  </section>
+
+  <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+    <h2>Q4: Fleet breakeven takes 3,732&ndash;7,587 round trips per route (5.24 years portfolio), with four picks absorbing 19%&ndash;33% fare drops</h2>
+    <p class="lead">PHX&ndash;SAN pays back its $90M aircraft in 3.68 years (3,732 RTs), followed by HNL&ndash;KOA (5.03 yrs), SMF&ndash;SNA (5.49 yrs), HNL&ndash;OGG (5.80 yrs), and close-call MCI&ndash;PHX (7.74 yrs).</p>
+    <p>Dividing the $90M upfront aircraft cost by single-round-trip profit at the unified 65.0% load factor (and rounding up to whole flights) yields a <span class="num">5.24-year</span> portfolio payback across the five dedicated airplanes. Three boundary checks test capital recovery speed and risk: (1) <b>excluding the bundled $1.18/mile depreciation/insurance cost</b> (bounding potential double-counting of aircraft capital) trims breakeven by 107&ndash;521 round trips per route and lowers portfolio payback to <span class="num">5.02 years</span>; (2) <b>demand-consistent Hawaii utilization upside</b> &mdash; applying Hawaiian Airlines&rsquo; observed 420.2 RTs/quarter on HNL&ndash;OGG (29.6% local share &rarr; <span class="num">4.51 years</span>) while capping HNL&ndash;KOA at 332.3 RTs/quarter to hold the 50% conservative demand ceiling (<span class="num">4.65 years</span>) &mdash; improves portfolio payback to <span class="num">4.91 years</span> (<span class="num">4.99 years</span> if applied to HNL&ndash;OGG alone); and (3) <b>using Q1 realized occupancy</b> instead of unified 65.0% shifts breakeven by just &minus;119 to +68 round trips, confirming minimal distortion from the synthetic occupancy field.</p>
+    <figure class="fig">
+      <svg class="viz-chart viz-q4-payback" viewBox="0 0 680 315" width="100%" role="img" aria-label="Years to recover 90 million dollar aircraft cost across demand scenarios for the 5 recommended routes" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .viz-q4-payback { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .viz-q4-payback .t { font-size: 13.5px; font-weight: 700; fill: #0b0b0b; }
+  .viz-q4-payback .st { font-size: 11px; fill: #52514e; }
+  .viz-q4-payback .ax { font-size: 10.5px; fill: #52514e; font-variant-numeric: tabular-nums; }
+  .viz-q4-payback .ax-lbl { font-size: 11px; fill: #52514e; font-weight: 600; }
+  .viz-q4-payback .rlbl { font-size: 11.5px; fill: #0b0b0b; font-weight: 600; }
+  .viz-q4-payback .vlbl { font-size: 10.5px; fill: #0b0b0b; font-weight: 600; }
+  .viz-q4-payback .vlbl-m { font-size: 10px; fill: #52514e; }
+  .viz-q4-payback .leg { font-size: 10.5px; fill: #52514e; }
+</style>
+<rect x="0" y="0" width="680" height="315" fill="#ffffff"/>
+<text x="16" y="20" class="t">Calendar years to recover $90M upfront aircraft cost by scenario</text>
+<text x="16" y="36" class="st">Recommended 5 routes (challenger fares, fitted tail utilization); base round-trip flights to breakeven labeled</text>
+<circle cx="22" cy="53" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="31" y="56" class="leg">Upside (75% LF)</text>
+<polygon points="134,48 139,53 134,58 129,53" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+<text x="144" y="56" class="leg">Demand-capped HA upside</text>
+<circle cx="304" cy="53" r="5.5" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text x="314" y="56" class="leg">Base (65% LF)</text>
+<circle cx="408" cy="53" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<text x="417" y="56" class="leg">Stress (-20% fare, 65% LF)</text>
+<line x1="112.0" y1="74" x2="112.0" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="112.0" y="287" class="ax" text-anchor="middle">0 yrs</text>
+<line x1="246.5" y1="74" x2="246.5" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="246.5" y="287" class="ax" text-anchor="middle">5 yrs</text>
+<line x1="381.0" y1="70" x2="381.0" y2="273" stroke="#898781" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="385.0" y="81" class="vlbl-m" text-anchor="start">10-yr trigger</text>
+<text x="381.0" y="287" class="ax" text-anchor="middle">10 yrs</text>
+<line x1="515.5" y1="74" x2="515.5" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="515.5" y="287" class="ax" text-anchor="middle">15 yrs</text>
+<line x1="650.0" y1="74" x2="650.0" y2="269" stroke="#e1e0d9" stroke-width="1"/>
+<text x="650.0" y="287" class="ax" text-anchor="middle">20 yrs</text>
+<line x1="112" y1="269" x2="650" y2="269" stroke="#c3c2b7" stroke-width="1"/>
+<text x="381.0" y="307" class="ax-lbl" text-anchor="middle">Payback horizon on $90M aircraft (calendar years)</text>
+<text x="102" y="100.5" class="rlbl" text-anchor="end">PHX–SAN</text>
+<line x1="186.8" y1="96.5" x2="273.1" y2="96.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="186.8" cy="96.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="179.8" y="100.0" class="vlbl-m" text-anchor="end">2.8</text>
+<circle cx="273.1" cy="96.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="281.1" y="100.0" class="vlbl-m" text-anchor="start">6.0 yrs</text>
+<circle cx="211.0" cy="96.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="211.0" y="87.0" class="vlbl" text-anchor="middle">3.68 yrs (3,732 RTs)</text>
+<text x="102" y="139.5" class="rlbl" text-anchor="end">HNL–KOA</text>
+<line x1="212.3" y1="135.5" x2="333.7" y2="135.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="212.3" cy="135.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="205.3" y="139.0" class="vlbl-m" text-anchor="end">3.7</text>
+<polygon points="237.1,130.0 242.6,135.5 237.1,141.0 231.6,135.5" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+<circle cx="333.7" cy="135.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="341.7" y="139.0" class="vlbl-m" text-anchor="start">8.2 yrs</text>
+<circle cx="247.3" cy="135.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="247.3" y="126.0" class="vlbl" text-anchor="middle">5.03 yrs (6,182 RTs)</text>
+<text x="102" y="178.5" class="rlbl" text-anchor="end">SMF–SNA</text>
+<line x1="217.7" y1="174.5" x2="388.8" y2="174.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="217.7" cy="174.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="210.7" y="178.0" class="vlbl-m" text-anchor="end">3.9</text>
+<circle cx="388.8" cy="174.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="396.8" y="178.0" class="vlbl-m" text-anchor="start">10.3 yrs</text>
+<circle cx="259.7" cy="174.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="259.7" y="165.0" class="vlbl" text-anchor="middle">5.49 yrs (4,900 RTs)</text>
+<text x="102" y="217.5" class="rlbl" text-anchor="end">HNL–OGG</text>
+<line x1="225.2" y1="213.5" x2="377.8" y2="213.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="225.2" cy="213.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="218.2" y="217.0" class="vlbl-m" text-anchor="end">4.2</text>
+<polygon points="233.3,208.0 238.8,213.5 233.3,219.0 227.8,213.5" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+<circle cx="377.8" cy="213.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="385.8" y="217.0" class="vlbl-m" text-anchor="start">9.9 yrs</text>
+<circle cx="268.0" cy="213.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="268.0" y="204.0" class="vlbl" text-anchor="middle">5.80 yrs (7,587 RTs)</text>
+<text x="102" y="256.5" class="rlbl" text-anchor="end">MCI–PHX *</text>
+<line x1="253.0" y1="252.5" x2="601.0" y2="252.5" stroke="#c3c2b7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="253.0" cy="252.5" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="246.0" y="256.0" class="vlbl-m" text-anchor="end">5.2</text>
+<circle cx="601.0" cy="252.5" r="5" fill="#898781" stroke="#ffffff" stroke-width="1.8"/>
+<text x="609.0" y="256.0" class="vlbl-m" text-anchor="start">18.2 yrs</text>
+<circle cx="320.2" cy="252.5" r="6.2" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="320.2" y="243.0" class="vlbl" text-anchor="middle">7.74 yrs (4,633 RTs)</text>
+</svg>
+      <figcaption>Horizontal ranges connect Upside (75% LF, left blue circle), Base Case (65% LF, orange circle with breakeven round-trip counts), and Moderate Fare Stress (&minus;20% fare, right muted circle); hollow blue diamonds show demand-capped Hawaii utilization upside. Asterisk (*) on MCI&ndash;PHX marks the labelled close call; dashed line marks the 10-year governance threshold.</figcaption>
+    </figure>
+    <div class="tbl-title">Summary unit economics, cost components, and breakeven schedules for the five recommended routes ($90M aircraft, 65% load factor)</div>
+    <table class="bridge tight striped"><thead><tr><th>Route &amp; Pace</th><th class="r">Rev / RT<br>(Tkt + Bag)</th><th class="r">Mileage / RT<br>(Fuel + Depr)</th><th class="r">Air + Delay<br>/ RT</th><th class="r">Profit / RT</th><th class="r">Base Breakeven<br>($90M, 65% LF)</th><th class="r">Ex-$1.18/mi &amp;<br>10-Yr Floors</th></tr></thead><tbody><tr class="pick"><td><b>PHX&ndash;SAN</b><div class="sub">304 mi &middot; 253.3 RTs/qtr</div></td><td class="r nw"><b>$50,977</b><div class="sub">$46,427 tkt<br>$4,550 bag</div></td><td class="r nw">$5,581<div class="sub">$4,864 fuel<br>$717 depr.</div></td><td class="r nw">$21,279<div class="sub">$20,000 air<br>$1,279 del.</div></td><td class="r nw"><b>$24,116</b><div class="sub">&plusmn;$932</div></td><td class="r nw"><b>3,732 RTs</b><div class="sub">3.68 yrs<br>3,640 obs occ</div></td><td class="r nw">3,625 RTs (3.58y)<div class="sub">$240 (-32.8%)<br>45.6% 10-yr LF</div></td></tr><tr class="pick"><td><b>HNL&ndash;KOA</b><div class="sub">163 mi &middot; 307.1 RTs/qtr</div></td><td class="r nw"><b>$32,895</b><div class="sub">$28,345 tkt<br>$4,550 bag</div></td><td class="r nw">$2,993<div class="sub">$2,608 fuel<br>$385 depr.</div></td><td class="r nw">$15,342<div class="sub">$15,000 air<br>$342 del.</div></td><td class="r nw"><b>$14,560</b><div class="sub">&plusmn;$483</div></td><td class="r nw"><b>6,182 RTs</b><div class="sub">5.03 yrs<br>4.65y HA cap &middot; 6,229 obs</div></td><td class="r nw">6,023 RTs (4.90y)<div class="sub">$162 (-25.5%)<br>50.7% 10-yr LF</div></td></tr><tr class="pick"><td><b>SMF&ndash;SNA</b><div class="sub">404 mi &middot; 222.9 RTs/qtr</div></td><td class="r nw"><b>$47,353</b><div class="sub">$42,803 tkt<br>$4,550 bag</div></td><td class="r nw">$7,417<div class="sub">$6,464 fuel<br>$953 depr.</div></td><td class="r nw">$21,565<div class="sub">$20,000 air<br>$1,565 del.</div></td><td class="r nw"><b>$18,371</b><div class="sub">&plusmn;$1,136</div></td><td class="r nw"><b>4,900 RTs</b><div class="sub">5.49 yrs<br>4,841 obs occ</div></td><td class="r nw">4,658 RTs (5.22y)<div class="sub">$266 (-19.3%)<br>53.6% 10-yr LF</div></td></tr><tr class="pick"><td><b>HNL&ndash;OGG</b><div class="sub">100 mi &middot; 327.2 RTs/qtr</div></td><td class="r nw"><b>$29,054</b><div class="sub">$24,504 tkt<br>$4,550 bag</div></td><td class="r nw">$1,836<div class="sub">$1,600 fuel<br>$236 depr.</div></td><td class="r nw">$15,354<div class="sub">$14,996 air<br>$358 del.</div></td><td class="r nw"><b>$11,864</b><div class="sub">&plusmn;$302</div></td><td class="r nw"><b>7,587 RTs</b><div class="sub">5.80 yrs<br>4.51y HA cap &middot; 7,655 obs</div></td><td class="r nw">7,439 RTs (5.68y)<div class="sub">$150 (-20.4%)<br>53.8% 10-yr LF</div></td></tr><tr><td><b>MCI&ndash;PHX</b><div class="sub">1,044 mi &middot; 149.6 RTs/qtr</div></td><td class="r nw"><b>$60,321</b><div class="sub">$55,771 tkt<br>$4,550 bag</div></td><td class="r nw">$19,168<div class="sub">$16,704 fuel<br>$2,464 depr.</div></td><td class="r nw">$21,725<div class="sub">$20,000 air<br>$1,725 del.</div></td><td class="r nw"><b>$19,428</b><div class="sub">&plusmn;$1,798</div></td><td class="r nw"><b>4,633 RTs</b><div class="sub">7.74 yrs<br>4,514 obs occ</div></td><td class="r nw">4,112 RTs (6.87y)<div class="sub"><span class="down">$395 (-7.9%)</span><br>60.3% 10-yr LF</div></td></tr><tr class="total"><td colspan="4">5-Aircraft Portfolio ($450M Capital; Demand-Capped Hawaii Upside: 4.91 yrs / 4.99 yrs OGG-only)</td><td class="r nw">$17,668<div class="sub">avg/RT</div></td><td class="r nw">27,034 RTs<div class="sub">5.24 yrs</div></td><td class="r nw">25,857 RTs (5.02y)<div class="sub">4 firm &ge;19% buffer</div></td></tr></tbody></table>
+    <div class="subclaim">Downside stress testing separates four resilient picks from close-call MCI&ndash;PHX</div>
+    <p>Across six fare and load-factor stress tests, the four firm picks withstand <span class="num">&minus;19.3% to &minus;32.8%</span> fare drops (or 45.6%&ndash;53.8% load factors) before reaching a 10-year payback. By contrast, close-call <b>MCI&ndash;PHX</b> absorbs only a <span class="num">&minus;7.9%</span> fare decline (to $395) or a 4.7-percentage-point load-factor drop (to 60.3%), stretching to 18.18 years under &minus;20% fare compression and 49.00 years under combined downside.</p>
+    <div class="tbl-title">Calendar years and breakeven round trips across six fare and load-factor stress scenarios</div>
+    <table class="bridge tight striped"><thead><tr><th>Route</th><th class="r">Upside<br>(75% LF)</th><th class="r">Base<br>(65% LF)</th><th class="r">Mild Fare<br>(&minus;10%)</th><th class="r">Low LF<br>(55% LF)</th><th class="r">Mod. Fare<br>(&minus;20%)</th><th class="r">Combined<br>(&minus;15%, 55%)</th></tr></thead><tbody><tr class="pick"><td class="nw"><b>PHX&ndash;SAN</b></td><td class="r nw"><span class="up">2.78 yrs</span><div class="sub">2,817 RTs</div></td><td class="r nw"><b>3.68 yrs</b><div class="sub">3,732 RTs</div></td><td class="r nw"><b>4.56 yrs</b><div class="sub">4,622 RTs</div></td><td class="r nw"><b>5.46 yrs</b><div class="sub">5,531 RTs</div></td><td class="r nw"><b>5.99 yrs</b><div class="sub">6,069 RTs</div></td><td class="r nw"><b>8.56 yrs</b><div class="sub">8,670 RTs</div></td></tr><tr class="pick"><td class="nw"><b>HNL&ndash;KOA</b></td><td class="r nw"><span class="up">3.73 yrs</span><div class="sub">4,587 RTs</div></td><td class="r nw"><b>5.03 yrs</b><div class="sub">6,182 RTs</div></td><td class="r nw"><b>6.25 yrs</b><div class="sub">7,676 RTs</div></td><td class="r nw"><b>7.71 yrs</b><div class="sub">9,475 RTs</div></td><td class="r nw"><b>8.24 yrs</b><div class="sub">10,123 RTs</div></td><td class="r nw"><span class="down">12.41 yrs</span><div class="sub">15,250 RTs</div></td></tr><tr class="pick"><td class="nw"><b>SMF&ndash;SNA</b></td><td class="r nw"><span class="up">3.93 yrs</span><div class="sub">3,508 RTs</div></td><td class="r nw"><b>5.49 yrs</b><div class="sub">4,900 RTs</div></td><td class="r nw"><b>7.16 yrs</b><div class="sub">6,388 RTs</div></td><td class="r nw"><b>9.11 yrs</b><div class="sub">8,119 RTs</div></td><td class="r nw"><span class="down">10.29 yrs</span><div class="sub">9,174 RTs</div></td><td class="r nw"><span class="down">17.86 yrs</span><div class="sub">15,920 RTs</div></td></tr><tr class="pick"><td class="nw"><b>HNL&ndash;OGG</b></td><td class="r nw"><span class="up">4.21 yrs</span><div class="sub">5,511 RTs</div></td><td class="r nw"><b>5.80 yrs</b><div class="sub">7,587 RTs</div></td><td class="r nw"><b>7.31 yrs</b><div class="sub">9,561 RTs</div></td><td class="r nw"><b>9.30 yrs</b><div class="sub">12,173 RTs</div></td><td class="r nw"><b>9.88 yrs</b><div class="sub">12,926 RTs</div></td><td class="r nw"><span class="down">16.05 yrs</span><div class="sub">21,010 RTs</div></td></tr><tr><td class="nw"><b>MCI&ndash;PHX</b></td><td class="r nw"><span class="up">5.24 yrs</span><div class="sub">3,135 RTs</div></td><td class="r nw"><b>7.74 yrs</b><div class="sub">4,633 RTs</div></td><td class="r nw"><span class="down">10.86 yrs</span><div class="sub">6,498 RTs</div></td><td class="r nw"><span class="down">14.82 yrs</span><div class="sub">8,869 RTs</div></td><td class="r nw"><span class="down">18.18 yrs</span><div class="sub">10,878 RTs</div></td><td class="r nw"><span class="down">49.00 yrs</span><div class="sub">29,324 RTs</div></td></tr></tbody></table>
+  </section>
+
+  <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+    <h2>Q5: Track six operational and commercial KPIs tied to pre-committed exit and route-swap triggers</h2>
+    <p class="lead">Every KPI pairs a Q1 2019 baseline with a 90-day or 6-month governance threshold calibrated strictly outside normal winter operating swings.</p>
+    <p>Because load factors and post-entry competitor pricing are unobserved before launch, post-entry governance must measure commercial realization separately from controllable punctuality and schedule completion &mdash; directly enforcing the <i>&ldquo;On time, for you&rdquo;</i> brand promise while protecting capital recovery.</p>
+    <div class="tbl-title">Recommended post-launch KPI suite for the five launch routes</div>
+    <table class="bridge compact striped">
+      <thead><tr><th>KPI</th><th>Definition &amp; Unit</th><th>Q1 Baseline (Launch 5)</th><th>Cadence</th><th>Governance Action</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Net Realized Round-Trip Fare</b></td><td>Passenger-weighted net fare excl. taxes, incl. bag revenue ($/RT pax)</td><td>$357, $218, $329, $188, $429 (plus $35 bag)</td><td>Weekly booking; quarterly gate</td><td>Audit fare erosion against 10-year floors; adjust yield management or redeploy aircraft.</td></tr>
+        <tr><td><b>2. Realized Load Factor</b></td><td>Revenue passengers divided by 200 seats per completed leg (%)</td><td>65.0% planning baseline (real LF unobserved)</td><td>Weekly; 6-mo steady-state gate</td><td>Replaces synthetic baseline; re-size marketing or exit if sustained below 46%&ndash;60% floor.</td></tr>
+        <tr><td><b>3. Contribution Margin / RT</b></td><td>Revenue minus fuel/maint, depr/ins, airport, and delay costs ($/RT &amp; %)</td><td>$11,864&ndash;$24,116/RT (avg $17,668/RT)</td><td>Monthly P&amp;L</td><td>Tracks combined fare, load, and delay impact on unit payback velocity.</td></tr>
+        <tr><td><b>4. Quarterly On-Time Rate &amp; Delay Cost</b></td><td>Share of legs with dep. &amp; arr. delay &le;15 min (%); penalties &gt;15 min ($/RT)</td><td>78.7%&ndash;91.7% OTP; $342&ndash;$1,725/RT delay</td><td>Daily ops; 90-day gate</td><td>Protects brand promise; widen turnaround padding or swap slots if OTP &lt;72% or delay &gt;$3,000/RT.</td></tr>
+        <tr><td><b>5. Own-Carrier Completion Factor</b></td><td>Share of scheduled legs completed without cancellation (%)</td><td>97.36%&ndash;99.92% (99.1%&ndash;99.9% ex-WN)</td><td>Daily ops; 90-day gate</td><td>Separates controllable mechanical/crew cancels from airport weather; trigger below 96.5%.</td></tr>
+        <tr><td><b>6. Aircraft Utilization &amp; Cash Recovery</b></td><td>Completed RTs per plane per quarter; cumulative operating cash vs. $90M (%)</td><td>149.6&ndash;327.2 RTs/qtr; 5.24-yr portfolio payback</td><td>Quarterly capital review</td><td>Measures true payback pace against 5-year target and 10-year redline.</td></tr>
+      </tbody>
+    </table>
+    <div class="subclaim">Pre-committed reversal triggers calibrated outside observed Q1 monthly swings</div>
+    <div class="tbl-title">Reversal triggers and non-overlapping fallback routes (quarter-to-quarter seasonality unobserved in Q1-only data)</div>
+    <table class="bridge tight striped">
+      <thead><tr><th>Trigger</th><th>Current (Launch 5)</th><th>Exit / Swap Threshold</th><th>Normal Variation (Q1 Bounds)</th><th>First Observable</th></tr></thead>
+      <tbody>
+        <tr><td><b>Realized Net RT Fare</b></td><td>$357, $218, $329, $188, $429</td><td>10-yr floor: &lt;$240, &lt;$162, &lt;$266, &lt;$150, &lt;$395</td><td>Ticket 95% CI &plusmn;$2&ndash;$13; QoQ unobserved (all $21&ndash;$110 below 95% lo)</td><td>Launch + 6 mo (steady-state Q2)</td></tr>
+        <tr><td><b>Realized Load Factor</b></td><td>65.0% unified baseline (true LF unobserved)</td><td>10-yr floor: &lt;46%, &lt;51%, &lt;54%, &lt;54%, &lt;60%</td><td>True LF noise unobserved (Q1 synthetic leg 95% CI &plusmn;1.6&ndash;2.3 pp)</td><td>Launch + 6 mo (steady-state Q2)</td></tr>
+        <tr><td><b>Quarterly OTP &amp; Delay Cost</b></td><td>78.7%&ndash;91.7% OTP; $342&ndash;$1,725/RT</td><td>&lt;72.0% full-qtr OTP or &gt;$3,000/RT delay</td><td>Q1 monthly swing 3.8&ndash;11.1 pp (worst mo 74.1%, $2,181/RT); QoQ unobserved</td><td>Launch + 90 days (end Q1)</td></tr>
+        <tr><td><b>Own-Carrier Completion</b></td><td>97.36%&ndash;99.92% (99.1%&ndash;99.9% ex-WN)</td><td>&lt;96.5% full-qtr completion (&gt;3.5% cancel)</td><td>Q1 monthly max 4.14% (98.6% Q1 WN [71/72; 39/40 in Mar]; AA &le;0.86%); QoQ unobserved</td><td>Launch + 90 days (end Q1)</td></tr>
+        <tr><td><b>Gate / Access Caps or Aircraft CapEx</b></td><td>Assumed available / $90M per aircraft</td><td>Non-overlapping swaps (max 2/airport): SNA &rarr; ATL&ndash;TPA/ATL&ndash;AUS; PHX &rarr; OAK&ndash;SNA/ATL&ndash;TPA; HNL &rarr; OAK&ndash;SNA/ATL&ndash;TPA/ATL&ndash;AUS; CapEx &gt;$115M (&gt;6.7-yr port.)</td><td>External contractual / OEM input</td><td>Pre-launch contracting (Day 0)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2>Watch Items</h2>
+  <ul>
+    <li><b>Unobserved true load factors:</b> The Q1 occupancy column displays uniform random noise centered at 65.0% with no systematic route variation. Real post-launch booking pace in months 1&ndash;6 is required to confirm actual demand stays above the 46%&ndash;60% ten-year load-factor floors.</li>
+    <li><b>Santa Ana (SNA) operating caps, curfew, and 5,700-ft runway on SMF&ndash;SNA:</b> Outside FAA Level 3 slot control, John Wayne Airport enforces local settlement caps on average daily departures and annual passengers, a 10 PM&ndash;7 AM curfew, and short-field runway limits. If contracting cannot secure compliant departures, execute the pre-committed swap to <b>ATL&ndash;TPA</b> (or <b>ATL&ndash;AUS</b> on paid fares).</li>
+    <li><b>Close-call margin and loyalty-award distortion on slot 5 (MCI&ndash;PHX vs. PHX&ndash;SNA):</b> MCI&ndash;PHX carries narrow buffers (&minus;7.9% fare margin to $395, +0.6 pp OTP above median, 2/11 survival) and drops to #10 under commercial paid fares ($50&ndash;$5,000), where <b>PHX&ndash;SNA</b> rises to #2 ($5.07M/quarter, 4.43-year payback) once 26.3% of Southwest&rsquo;s $11 loyalty-award tickets are stripped out (vs. 0.1%&ndash;2.2% across the launch five). Audit full-year paid fares before finalizing plane 5.</li>
+    <li><b>Incumbent pricing response on single-carrier point-to-point monopolies:</b> Unlike contested duopolies PHX&ndash;SAN and MCI&ndash;PHX, three picks (<b>HNL&ndash;KOA</b> and <b>HNL&ndash;OGG</b> at 100% Hawaiian; <b>SMF&ndash;SNA</b> at 100% Southwest) are single-carrier non-legacy monopolies. While each absorbs 19%&ndash;26% fare compression before hitting 10-year payback, incumbent matching could push recovery toward the &minus;20% stress scenario (8.2&ndash;10.3 years).</li>
+    <li><b>Carrier-specific cancellations on Phoenix routes:</b> Q1 cancellations on PHX&ndash;SAN (2.64%, March peak 4.14%) were 98.6% concentrated in Southwest (3.89% vs. American&rsquo;s 0.11%), with a similar split on MCI&ndash;PHX (Southwest 2.81% vs. American 0.86%). This signals carrier-specific disruption rather than airport congestion, underscoring the need to monitor own-carrier completion against the 96.5% floor.</li>
+    <li><b>Undocumented ticket sample coverage and Q2&ndash;Q4 seasonality:</b> Ticket-to-flight coverage spans 1.49% (mean across 87 pure point-to-point routes) to 2.30% (JFK&ndash;LAX upper bound); filtering under 2.30% builds conservative headroom, while summer leisure demand and non-winter weather across Q2&ndash;Q4 remain unobserved in Q1-only data.</li>
+  </ul>
+
+  <section class="appendix">
+    <h2>Appendix: Supporting Results</h2>
+
+    <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+      <h3>A1. Screening out five thin-sample Charlotte feeders stabilizes Q2 rankings across seven specification checks</h3>
+      <p class="lead">Unfiltered Q2 places five Charlotte regional feeder routes (1&ndash;16 sampled tickets each) above #10 MSP&ndash;ORD ($41.79M); on &ge;100 passengers, four structural sensitivities match 10/10.</p>
+      <div class="tbl-title">Excluded thin-sample Charlotte regional hub feeders exceeding Q2 #10 profit ($41.79M)</div><table class="bridge compact striped"><thead><tr><th>Route</th><th>City Pair</th><th class="r">Sampled Pax</th><th class="r">Avg Fare</th><th class="r">Q1 RTs</th><th class="r">Unfiltered Profit</th><th>Carrier Mix</th></tr></thead><tbody><tr><td class="nw"><b>CLT&ndash;FLO</b></td><td>Charlotte &ndash; Florence</td><td class="r nw">1</td><td class="r nw">$1,999</td><td class="r nw">252</td><td class="r nw">$61.80M</td><td>PT:100%</td></tr><tr><td class="nw"><b>CLT&ndash;GSP</b></td><td>Charlotte &ndash; Greenville</td><td class="r nw">3</td><td class="r nw">$718</td><td class="r nw">773.5</td><td class="r nw">$57.62M</td><td>OH:100%</td></tr><tr><td class="nw"><b>CLT&ndash;GSO</b></td><td>Charlotte &ndash; Greensboro</td><td class="r nw">1</td><td class="r nw">$686</td><td class="r nw">743.5</td><td class="r nw">$52.46M</td><td>OH:54%, MQ:36%, AA:10%</td></tr><tr><td class="nw"><b>CLT&ndash;ILM</b></td><td>Charlotte &ndash; Wilmington</td><td class="r nw">14</td><td class="r nw">$644</td><td class="r nw">732.5</td><td class="r nw">$50.71M</td><td>OH:72%, AA:28%</td></tr><tr><td class="nw"><b>CHS&ndash;CLT</b></td><td>Charleston &ndash; Charlotte</td><td class="r nw">16</td><td class="r nw">$581</td><td class="r nw">784.5</td><td class="r nw">$43.38M</td><td>OH:70%, AA:30%</td></tr></tbody></table><div class="tbl-title">Q2 Top 10 robustness across seven alternative specifications (evaluated strictly on &ge;100 sampled passengers)</div><table class="bridge compact striped"><thead><tr><th>Specification</th><th class="r">Overlap</th><th>Routes Out</th><th>Routes In</th></tr></thead><tbody><tr><td>Primary (pax-wt &lt;=$5k, &gt;=100 pax)</td><td class="r nw"><b>10/10</b></td><td>None</td><td>None</td></tr><tr><td>Commercial ($50-$5k, &gt;=100 pax)</td><td class="r nw"><b>9/10</b></td><td>DCA&ndash;LGA</td><td>DSM&ndash;ORD</td></tr><tr><td>Uncapped (pax-wt all, &gt;=100 pax)</td><td class="r nw"><b>10/10</b></td><td>None</td><td>None</td></tr><tr><td>Unweighted (&lt;=$5k, &gt;=100 pax)</td><td class="r nw"><b>6/10</b></td><td>ATL&ndash;CHS, ATL&ndash;MEM, CLT&ndash;RIC, MSP&ndash;ORD</td><td>ATL&ndash;LGA, EWR&ndash;SFO, HNL&ndash;OGG, JFK&ndash;SFO</td></tr><tr><td>Weighted Median (&lt;=$5k, &gt;=100 pax)</td><td class="r nw"><b>7/10</b></td><td>ATL&ndash;DCA, ATL&ndash;MEM, JFK&ndash;LAX</td><td>CLT&ndash;CMH, CLT&ndash;JAX, CLT&ndash;PIT</td></tr><tr><td>Paired min(AB,BA) (&gt;=100 pax)</td><td class="r nw"><b>10/10</b></td><td>None</td><td>None</td></tr><tr><td>Excl Diverted (&gt;=100 pax)</td><td class="r nw"><b>10/10</b></td><td>None</td><td>None</td></tr></tbody></table>
+    </section>
+
+    <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+      <h3>A2. Eleven-way launch sensitivity separates four firm picks from slot 5 and highlights commercial paid-fare swap-ins</h3>
+      <p class="lead">PHX&ndash;SAN (10/11), HNL&ndash;KOA (9/11), SMF&ndash;SNA (7/11), and HNL&ndash;OGG (7/11) dominate across utilization, fare, and punctuality variants; paid fares lift PHX&ndash;SNA to #2.</p>
+      <div class="tbl-title">Eleven-way launch route sensitivity (recommended five bolded; max two routes per airport)</div><table class="bridge compact striped"><thead><tr><th>Scenario</th><th>Top 5 Ranked Routes</th></tr></thead><tbody><tr><td>S1: Pooled Route Fare (Standard Spec, Deep O&amp;D 2.30%)</td><td><b>PHX&ndash;SAN</b>, <b>HNL&ndash;KOA</b>, <b>SMF&ndash;SNA</b>, ATL&ndash;MSP, <b>HNL&ndash;OGG</b></td></tr><tr><td>S2: Central 1.49% P2P O&amp;D Rate (&lt;=50%) + Challenger Fare</td><td><b>PHX&ndash;SAN</b>, CLT&ndash;PHL, <b>HNL&ndash;KOA</b>, DTW&ndash;MSP, DAL&ndash;MSY</td></tr><tr><td>S3: Central 1.49% P2P O&amp;D Rate (&lt;=50%) + Pooled Fare</td><td>CLT&ndash;PHL, ATL&ndash;RDU, <b>PHX&ndash;SAN</b>, CLT&ndash;TPA, DTW&ndash;MSP</td></tr><tr><td>S4: Mainline-Only Tail Utilization (n=3,400 tails)</td><td><b>PHX&ndash;SAN</b>, <b>HNL&ndash;OGG</b>, <b>SMF&ndash;SNA</b>, HNL&ndash;LIH, OAK&ndash;SNA</td></tr><tr><td>S5: Commercial Paid Fares ($50-$5k, Challenger)</td><td><b>PHX&ndash;SAN</b>, PHX&ndash;SNA, <b>HNL&ndash;KOA</b>, <b>SMF&ndash;SNA</b>, <b>HNL&ndash;OGG</b></td></tr><tr><td>S6: Weighted Median Fare (Deep O&amp;D 2.30%)</td><td><b>PHX&ndash;SAN</b>, ATL&ndash;MSP, <b>HNL&ndash;KOA</b>, ATL&ndash;SLC, <b>HNL&ndash;OGG</b></td></tr><tr><td>S7: Rank by Profit/RT (Fewest BE Flights, Challenger)</td><td><b>PHX&ndash;SAN</b>, <b>MCI&ndash;PHX</b>, <b>SMF&ndash;SNA</b>, ANC&ndash;SEA, <b>HNL&ndash;KOA</b></td></tr><tr><td>S8: Stricter Punctuality (OTP&gt;=80%, Canc&lt;2%)</td><td><b>HNL&ndash;KOA</b>, <b>SMF&ndash;SNA</b>, <b>HNL&ndash;OGG</b>, ATL&ndash;TPA, AUS&ndash;PHX</td></tr><tr><td>S9: Metro-Level O&amp;D Pooling (&lt;=50% @ 2.30%, Challenger)</td><td>HOU&ndash;MSY, <b>PHX&ndash;SAN</b>, <b>HNL&ndash;KOA</b>, DAL&ndash;MSY, <b>SMF&ndash;SNA</b></td></tr><tr><td>S10: Relaxed Punctuality (OTP&gt;=75%, Canc&lt;4%)</td><td><b>PHX&ndash;SAN</b>, <b>HNL&ndash;KOA</b>, <b>SMF&ndash;SNA</b>, <b>HNL&ndash;OGG</b>, LAX&ndash;PHX</td></tr><tr><td>S11: Excl SNA (Local Settlement-Capped Airport)</td><td><b>PHX&ndash;SAN</b>, <b>HNL&ndash;KOA</b>, <b>HNL&ndash;OGG</b>, <b>MCI&ndash;PHX</b>, ATL&ndash;TPA</td></tr></tbody></table><p class="note">Survival across all 11 scenarios: PHX&ndash;SAN (10/11), HNL&ndash;KOA (9/11), SMF&ndash;SNA (7/11), HNL&ndash;OGG (7/11), MCI&ndash;PHX (2/11). Under S5 Commercial Paid Fares excluding SNA, the Top 5 becomes PHX&ndash;SAN, HNL&ndash;KOA, HNL&ndash;OGG, ATL&ndash;AUS, and MCI&ndash;PHX.</p><div class="tbl-title">Commercial paid fares sensitivity (S5: $50&ndash;$5,000, excluding $11 loyalty awards) &mdash; Top 10 deep-demand routes</div><table class="bridge compact striped"><thead><tr><th class="r">#</th><th>Route</th><th class="r">All-Fare Chall.</th><th class="r">Paid-Fare Chall.</th><th class="r">All-Fare Qtr</th><th class="r">Paid-Fare Qtr</th><th class="r">OTP</th><th class="r">Canc.</th></tr></thead><tbody><tr class="pick"><td class="r">1</td><td class="nw"><b>PHX&ndash;SAN</b></td><td class="r nw">$357.13</td><td class="r nw">$365.09</td><td class="r nw">$6.11M</td><td class="r nw"><b>$6.37M</b></td><td class="r nw">82.2%</td><td class="r nw">2.64%</td></tr><tr><td class="r">2</td><td class="nw"><b>PHX&ndash;SNA</b></td><td class="r nw">$252.25</td><td class="r nw">$338.20</td><td class="r nw">$2.33M</td><td class="r nw"><b>$5.07M</b></td><td class="r nw">80.6%</td><td class="r nw">0.30%</td></tr><tr class="pick"><td class="r">3</td><td class="nw"><b>HNL&ndash;KOA</b></td><td class="r nw">$218.04</td><td class="r nw">$219.69</td><td class="r nw">$4.47M</td><td class="r nw"><b>$4.54M</b></td><td class="r nw">91.7%</td><td class="r nw">0.17%</td></tr><tr class="pick"><td class="r">4</td><td class="nw"><b>SMF&ndash;SNA</b></td><td class="r nw">$329.25</td><td class="r nw">$332.48</td><td class="r nw">$4.09M</td><td class="r nw"><b>$4.19M</b></td><td class="r nw">82.5%</td><td class="r nw">0.17%</td></tr><tr><td class="r">5</td><td class="nw"><b>OAK&ndash;SNA</b></td><td class="r nw">$272.54</td><td class="r nw">$312.92</td><td class="r nw">$2.71M</td><td class="r nw"><b>$3.92M</b></td><td class="r nw">79.0%</td><td class="r nw">0.46%</td></tr><tr class="pick"><td class="r">6</td><td class="nw"><b>HNL&ndash;OGG</b></td><td class="r nw">$188.49</td><td class="r nw">$188.63</td><td class="r nw">$3.88M</td><td class="r nw"><b>$3.89M</b></td><td class="r nw">91.4%</td><td class="r nw">0.08%</td></tr><tr><td class="r">7</td><td class="nw"><b>ATL&ndash;AUS</b></td><td class="r nw">$351.10</td><td class="r nw">$408.45</td><td class="r nw">$2.44M</td><td class="r nw"><b>$3.72M</b></td><td class="r nw">85.9%</td><td class="r nw">1.13%</td></tr><tr><td class="r">8</td><td class="nw"><b>HNL&ndash;ITO</b></td><td class="r nw">$209.35</td><td class="r nw">$210.08</td><td class="r nw">$3.54M</td><td class="r nw"><b>$3.56M</b></td><td class="r nw">91.8%</td><td class="r nw">0.04%</td></tr><tr><td class="r">9</td><td class="nw"><b>HNL&ndash;LIH</b></td><td class="r nw">$175.91</td><td class="r nw">$178.69</td><td class="r nw">$3.36M</td><td class="r nw"><b>$3.48M</b></td><td class="r nw">90.6%</td><td class="r nw">0.03%</td></tr><tr class="pick"><td class="r">10</td><td class="nw"><b>MCI&ndash;PHX</b></td><td class="r nw">$429.01</td><td class="r nw">$451.05</td><td class="r nw">$2.91M</td><td class="r nw"><b>$3.34M</b></td><td class="r nw">78.7%</td><td class="r nw">2.13%</td></tr></tbody></table>
+    </section>
+
+    <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+      <h3>A3. Aircraft utilization model tracks all five haul bands within 6.2%, while monthly Q1 swings anchor trigger bands</h3>
+      <p class="lead">Fitted quarterly capacity (63,495 block minutes; 74.2-minute turnaround per leg across 5,032 active tails) reproduces observed haul-band medians within &minus;6.16% to +3.15%.</p>
+      <div class="tbl-title">Dedicated aircraft utilization model accuracy across all five distance bands (5,032 active Q1 aircraft tails)</div><table class="bridge compact striped"><thead><tr><th>Distance Band</th><th class="r">Active Tails</th><th class="r">Obs. Median RTs</th><th class="r">Pred. Median RTs</th><th class="r">Mean Abs. Error</th><th class="r">Median Error</th></tr></thead><tbody><tr><td class="nw">&lt;500 mi</td><td class="r nw">908</td><td class="r nw">223.0</td><td class="r nw">227.1</td><td class="r nw">27.4</td><td class="r nw">+1.82%</td></tr><tr><td class="nw">500–999 mi</td><td class="r nw">2,102</td><td class="r nw">192.5</td><td class="r nw">188.6</td><td class="r nw">27.2</td><td class="r nw">-2.04%</td></tr><tr><td class="nw">1000–1499 mi</td><td class="r nw">1,673</td><td class="r nw">141.0</td><td class="r nw">145.4</td><td class="r nw">20.8</td><td class="r nw">+3.15%</td></tr><tr><td class="nw">1500–1999 mi</td><td class="r nw">187</td><td class="r nw">120.0</td><td class="r nw">112.6</td><td class="r nw">13.9</td><td class="r nw">-6.16%</td></tr><tr><td class="nw">2000+ mi</td><td class="r nw">162</td><td class="r nw">85.0</td><td class="r nw">85.1</td><td class="r nw">12.0</td><td class="r nw">+0.14%</td></tr></tbody></table><div class="tbl-title">Monthly Q1 2019 operational variation across the five recommended routes (OTP %, cancel %, delay $/RT)</div><table class="bridge compact striped"><thead><tr><th>Route</th><th class="r">Jan 2019</th><th class="r">Feb 2019</th><th class="r">Mar 2019</th><th class="r">OTP Swing</th><th class="r">Peak Canc.</th><th class="r">Peak Delay</th></tr></thead><tbody><tr><td class="nw"><b>PHX&ndash;SAN</b></td><td class="r nw">86.9%<div class="sub">1.19% / $925</div></td><td class="r nw">75.8%<div class="sub">2.52% / $1,978</div></td><td class="r nw">83.0%<div class="sub">4.14% / $1,015</div></td><td class="r nw">11.1 pp</td><td class="r nw">4.14%</td><td class="r nw">$1,978/RT</td></tr><tr><td class="nw"><b>HNL&ndash;KOA</b></td><td class="r nw">94.0%<div class="sub">0.19% / $248</div></td><td class="r nw">86.4%<div class="sub">0.22% / $517</div></td><td class="r nw">93.8%<div class="sub">0.09% / $286</div></td><td class="r nw">7.6 pp</td><td class="r nw">0.22%</td><td class="r nw">$517/RT</td></tr><tr><td class="nw"><b>SMF&ndash;SNA</b></td><td class="r nw">87.2%<div class="sub">0.25% / $975</div></td><td class="r nw">76.1%<div class="sub">0.28% / $2,122</div></td><td class="r nw">83.8%<div class="sub">0.00% / $1,656</div></td><td class="r nw">11.1 pp</td><td class="r nw">0.28%</td><td class="r nw">$2,122/RT</td></tr><tr><td class="nw"><b>HNL&ndash;OGG</b></td><td class="r nw">92.7%<div class="sub">0.00% / $318</div></td><td class="r nw">88.9%<div class="sub">0.07% / $448</div></td><td class="r nw">92.4%<div class="sub">0.18% / $318</div></td><td class="r nw">3.8 pp</td><td class="r nw">0.18%</td><td class="r nw">$448/RT</td></tr><tr><td class="nw"><b>MCI&ndash;PHX</b></td><td class="r nw">80.3%<div class="sub">1.88% / $1,366</div></td><td class="r nw">74.1%<div class="sub">1.40% / $2,181</div></td><td class="r nw">80.5%<div class="sub">2.80% / $1,687</div></td><td class="r nw">6.4 pp</td><td class="r nw">2.80%</td><td class="r nw">$2,181/RT</td></tr></tbody></table>
+    </section>
+
+    <section class="finding" data-claim="scratch/15_canonical_recompute.py">
+      <h3>A4. Data hygiene reconciliation, diverted-leg bounds, and U.S. territory checks confirm zero boundary distortion</h3>
+      <p class="lead">Removing 5,050 synthetic corrupted flight rows and 47,564 exact ticket duplicates leaves 99.54% flight-to-ticket route match coverage and negligible diversion or territory impact.</p>
+      <div class="tbl-title">Data hygiene reconciliation, diverted-flight upper bounds, and U.S. territory boundary checks</div><table class="bridge compact striped"><thead><tr><th>Dataset / Check</th><th>Row Reconciliation</th><th>Analytical Impact</th></tr></thead><tbody><tr><td class="nw"><b>Airport directory</b></td><td>55,369 raw &rarr; 821 unique U.S. medium/large</td><td>Filtering airport type before joining removes the closed Austin duplicate and 40 global code collisions.</td></tr><tr><td class="nw"><b>Q1 2019 flights</b></td><td>1,915,886 raw &rarr; 1,910,836 clean dates &rarr; 1,827,557 non-canceled U.S. med/large</td><td>Removes 5,050 corrupted slash-date copies (10x tail) and 50,534 canceled legs (2.69%).</td></tr><tr><td class="nw"><b>Diverted flights</b></td><td>4,261 non-canceled legs missing arrival delay</td><td>Counted late in on-time rates and $0 arrival penalty; a 180-minute arrival penalty adds &le;$83/RT on Q2 Top 10 (JFK&ndash;LAX $82.24) and &le;$49/RT on Launch 5 (MCI&ndash;PHX $48.91, SMF&ndash;SNA $43.19; &lt;0.3% of profit/RT).</td></tr><tr><td class="nw"><b>Round-trip tickets</b></td><td>1,167,285 raw &rarr; 708,600 round-trip &rarr; 640,894 deduped U.S. med/large</td><td>Removes 47,564 exact duplicates, cleans 1,290 currency-formatted strings, excludes 86 keypunch fares &gt;$5,000; matches 99.54% of flight legs (2,791/2,824 routes).</td></tr><tr><td class="nw"><b>U.S. territories boundary</b></td><td>Checked PR, VI, GU, MP, AS (undirected pairs)</td><td>Busiest territory route MCO&ndash;SJU flew 1,195 RTs (vs. Q1 #10 ATL&ndash;LGA 2,297); most profitable GUM&ndash;HNL earned $15.47M (vs. Q2 #10 MSP&ndash;ORD $41.79M). Zero Top-10 impact.</td></tr></tbody></table>
+    </section>
+  </section>
+
+  <section class="backmatter">
+    <h2>Methodology &amp; Technical Details</h2>
+    <div class="method">
+      <p><b>Data sources &amp; cleaning:</b> Analysis uses the four Q1 2019 source files (<code>Airport_Codes.csv</code>, <code>Flights.csv</code>, <code>Tickets.csv</code>, and <code>Airline_Challenge_Metadata.xlsx</code>) from the public Capital One Airline Data Challenge repository (retrieved December 6, 2026), combined with the documented challenge cost and revenue parameters. Filtering <code>Airport_Codes.csv</code> to U.S. medium and large airports with valid IATA codes yields 821 unique airports and eliminates the closed Austin duplicate. In <code>Flights.csv</code>, rows 1,910,837&ndash;1,915,886 (5,050 slash-dated rows) were verified as 505&times;10 synthetic corrupted copies containing all invalid distances, missing occupancies, and self-loops; excluding them leaves 1,910,836 clean ISO-dated flights (complete 90-day Q1 window, 2019-01-01 to 2019-03-31, zero natural-key duplicates) and 1,827,557 non-canceled U.S. medium/large legs across 2,824 undirected airport pairs. In <code>Tickets.csv</code>, filtering to round trips (708,600 rows), removing 47,564 exact duplicates, parsing 1,290 currency-formatted strings, filtering to U.S. medium/large endpoints (640,894 rows), and excluding null passenger/fare rows plus 86 extreme keypunch values &gt;$5,000 (max $38,400 on SLC&ndash;TWF) yields 99.54% flight-leg route coverage. All fare means, medians, and DB1B passenger frequency-bucket standard errors (<code>SUM(pax*(fare&minus;&mu;)&sup2;)/(N*(N&minus;1))</code>) apply mandatory <code>PASSENGERS</code> frequency-bucket weighting.</p>
+      <p><b>Statistical audits &amp; model validation:</b> A one-way ANOVA on <code>OCCUPANCY_RATE</code> across all 2,824 routes yields <code>F = 0.9601</code> (mean 0.65019, SD 0.2020, matching Uniform[0.30, 1.00] SD 0.2021), confirming synthetic i.i.d. noise; historical Q2 uses realized Q1 occupancy per challenge spec while forward Q3/Q4 projections shrink to an exact unified 65.0% load factor. Dedicated single-aircraft utilization was estimated via unbiased direct nonlinear least squares (NLS) on quarterly round-trip counts across 5,032 active Q1 aircraft tails (<code>RT = T / (2 * (flight time + turn))</code>, yielding <code>T = 63,495 min</code> [1,058.2 hrs] and <code>turn = 74.2 min/leg</code>; mainline-only NLS across 3,400 tails tested in S4; empirical Hawaiian Airlines inter-island median of 420.2 RTs/quarter across 16 tails evaluated under the 50% demand cap). Empirical ticket sampling coverage was bracketed across 87 pure point-to-point routes (Southwest/Hawaiian 100%, mean 1.49%, median 1.41%, p90 2.22%) up to the JFK&ndash;LAX upper bound (2.30%). Challenger-realizable fares were audited via <code>REPORTING_CARRIER</code> across 586 overlapping routes (bundled P2P carriers WN/AS/B6/HA vs. legacy AA/DL/UA: &minus;32.2% median discount across 96 fortress-hub routes with &ge;70% legacy share and &minus;32.2% across 50 strictly nonstop head-to-head fortress routes; &minus;21.3% across 490 non-fortress routes). Local airport constraints at John Wayne Airport (SNA) reflect the 1985 ANCA Settlement Agreement ADD/MAP limits, curfew, and 5,700-ft runway. Two independent pure-Python standard-library hand-traces (ATL&ndash;RDU and #1 PHX&ndash;SAN, zero SQL/pandas dependencies) reconciled all fares, revenue, cost components, profit, and breakeven counts to &lt;$0.01.</p>
+    </div>
+
+    <h2>Question &amp; Framing</h2>
+    <div class="method">
+      <p><b>As asked:</b> Complete the Capital One Airline Data Challenge (https://github.com/CapitalOneRecruiting/DA-Airline-Data-Challenge) answering five questions: (1) The 10 busiest round-trip routes in terms of number of round-trip flights in the quarter, excluding canceled flights; (2) The 10 most profitable round-trip routes (without considering the upfront airplane cost) in the quarter, showing profit, total revenue, total cost, summary values of other key components, and total round-trip flights, excluding canceled flights; (3) The 5 round-trip routes recommended to invest in based on chosen factors; (4) The number of round-trip flights it will take to breakeven on the upfront airplane cost for each of the 5 recommended routes, printing key summary components; and (5) Key Performance Indicators (KPIs) recommended to track in the future to measure the success of the 5 recommended routes.</p>
+      <table class="bridge compact">
+        <thead><tr><th>Framing decision</th><th>Resolved as</th></tr></thead>
+        <tr><td>Period</td><td>Complete Q1 2019 (January 1 &ndash; March 31, 2019; 90 calendar days), after removing the 5,050-row corrupted slash-date duplicate tail.</td></tr>
+        <tr><td>Metrics</td><td>Completed round-trip flights (total non-canceled legs / 2, verified against paired directional minimums); Q1 operating profit, total revenue (ticket + bag), and total cost (fuel/maint + depr/ins + airport + delay) in USD; projected 1-aircraft quarterly profit at 65% LF and challenger fares; breakeven round trips (rounded up) and calendar years on $90M upfront aircraft cost.</td></tr>
+        <tr><td>Scope &amp; grain</td><td>Undirected airport pairs between 821 U.S. medium and large airports (excluding U.S. territories in primary scope, tested separately), non-canceled flights only, passenger-weighted round-trip tickets (&le;$5,000), &ge;100 sampled passengers for Q2 evidence floor, 64 deep-demand non-slot-controlled routes for Q3 selection (max 2 routes/airport).</td></tr>
+        <tr><td>Scope refinements / not answered</td><td>True route load factors (occupancy column is synthetic uniform noise), exact ticket subsample rate (bracketed 1.49%&ndash;2.30%), depreciation share inside $1.18/mi (bounded via ex-$1.18/mi check), Q2&ndash;Q4 seasonality, incumbent price reaction, and terminal gate / SNA settlement access cannot be observed in Q1-only data and are framed as pre-launch checks and post-launch triggers.</td></tr>
+      </table>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,584 @@
+{
+ "cells_excl_oct": 20,
+ "cells_excl_oct_retail_higher_any": 19,
+ "cells_excl_oct_retail_higher_same": 2,
+ "restaurant_users": 70822,
+ "retail_users": 435,
+ "pooled_excl_oct": [
+  {
+   "line": "Restaurant",
+   "k": 1,
+   "cohorts": 5,
+   "users": 58663,
+   "any": 0.248266,
+   "any_lo": 0.244786,
+   "any_hi": 0.251778,
+   "same": 0.24714,
+   "same_lo": 0.243666,
+   "same_hi": 0.250648
+  },
+  {
+   "line": "Restaurant",
+   "k": 2,
+   "cohorts": 5,
+   "users": 54440,
+   "any": 0.342193,
+   "any_lo": 0.338219,
+   "any_hi": 0.34619,
+   "same": 0.341605,
+   "same_lo": 0.337633,
+   "same_hi": 0.3456
+  },
+  {
+   "line": "Restaurant",
+   "k": 3,
+   "cohorts": 4,
+   "users": 41611,
+   "any": 0.31768,
+   "any_lo": 0.313224,
+   "any_hi": 0.322171,
+   "same": 0.317272,
+   "same_lo": 0.312817,
+   "same_hi": 0.32176
+  },
+  {
+   "line": "Restaurant",
+   "k": 4,
+   "cohorts": 3,
+   "users": 32494,
+   "any": 0.285068,
+   "any_lo": 0.280185,
+   "any_hi": 0.290002,
+   "same": 0.284545,
+   "same_lo": 0.279665,
+   "same_hi": 0.289476
+  },
+  {
+   "line": "Restaurant",
+   "k": 5,
+   "cohorts": 2,
+   "users": 22008,
+   "any": 0.274037,
+   "any_lo": 0.268184,
+   "any_hi": 0.279969,
+   "same": 0.273628,
+   "same_lo": 0.267778,
+   "same_hi": 0.279557
+  },
+  {
+   "line": "Restaurant",
+   "k": 6,
+   "cohorts": 1,
+   "users": 8157,
+   "any": 0.269584,
+   "any_lo": 0.260065,
+   "any_hi": 0.279321,
+   "same": 0.269462,
+   "same_lo": 0.259943,
+   "same_hi": 0.279197
+  },
+  {
+   "line": "Retail store",
+   "k": 1,
+   "cohorts": 5,
+   "users": 372,
+   "any": 0.36828,
+   "any_lo": 0.320843,
+   "any_hi": 0.418409,
+   "same": 0.177419,
+   "same_lo": 0.141953,
+   "same_hi": 0.21948
+  },
+  {
+   "line": "Retail store",
+   "k": 2,
+   "cohorts": 5,
+   "users": 326,
+   "any": 0.457055,
+   "any_lo": 0.403792,
+   "any_hi": 0.511318,
+   "same": 0.266871,
+   "same_lo": 0.221773,
+   "same_hi": 0.317399
+  },
+  {
+   "line": "Retail store",
+   "k": 3,
+   "cohorts": 4,
+   "users": 238,
+   "any": 0.37395,
+   "any_lo": 0.314937,
+   "any_hi": 0.436967,
+   "same": 0.176471,
+   "same_lo": 0.133289,
+   "same_hi": 0.229931
+  },
+  {
+   "line": "Retail store",
+   "k": 4,
+   "cohorts": 3,
+   "users": 179,
+   "any": 0.307263,
+   "any_lo": 0.244316,
+   "any_hi": 0.378309,
+   "same": 0.122905,
+   "same_lo": 0.082582,
+   "same_hi": 0.179074
+  },
+  {
+   "line": "Retail store",
+   "k": 5,
+   "cohorts": 2,
+   "users": 124,
+   "any": 0.330645,
+   "any_lo": 0.254025,
+   "any_hi": 0.417444,
+   "same": 0.120968,
+   "same_lo": 0.074694,
+   "same_hi": 0.190021
+  },
+  {
+   "line": "Retail store",
+   "k": 6,
+   "cohorts": 1,
+   "users": 43,
+   "any": 0.27907,
+   "any_lo": 0.167465,
+   "any_hi": 0.426913,
+   "same": 0.139535,
+   "same_lo": 0.065556,
+   "same_hi": 0.272639
+  }
+ ],
+ "cohort_level": {
+  "iii_cohort_level": [
+   {
+    "cohort": "2020-03-01",
+    "mean_gap_any": 0.099041,
+    "mean_gap_same": -0.114594,
+    "cells": 5
+   },
+   {
+    "cohort": "2020-04-01",
+    "mean_gap_any": 0.032041,
+    "mean_gap_same": -0.177272,
+    "cells": 5
+   },
+   {
+    "cohort": "2020-05-01",
+    "mean_gap_any": 0.064809,
+    "mean_gap_same": -0.075623,
+    "cells": 4
+   },
+   {
+    "cohort": "2020-06-01",
+    "mean_gap_any": 0.123757,
+    "mean_gap_same": -0.038915,
+    "cells": 3
+   },
+   {
+    "cohort": "2020-07-01",
+    "mean_gap_any": 0.132266,
+    "mean_gap_same": -0.054338,
+    "cells": 2
+   },
+   {
+    "cohort": "2020-08-01",
+    "mean_gap_any": 0.160956,
+    "mean_gap_same": -0.073787,
+    "cells": 1
+   }
+  ],
+  "iii_cohorts_retail_higher_any": 6,
+  "iii_cohorts_retail_higher_same": 0,
+  "iii_cohorts_compared": 6,
+  "iii_incl_oct_cohorts_retail_higher_any": 7,
+  "iii_incl_oct_cohorts_retail_higher_same": 0,
+  "iii_sign_test_one_sided_p_any": 0.015625
+ },
+ "line_mix": {
+  "iv_retail_first_returners_retail_only_restaurant_only_both": [
+   60,
+   109,
+   108
+  ],
+  "iv_orphans_retail_only_restaurant_only_both": [
+   2953,
+   335,
+   23
+  ],
+  "iv_retail_first_users_total": 435,
+  "iv_restaurant_first_users_buying_retail_later": 906
+ },
+ "month1_artifact": {
+  "month1_by_first_purchase_day_band": [
+   {
+    "line": "Restaurant",
+    "band": "01-10",
+    "users": 11147,
+    "month1": 0.330044
+   },
+   {
+    "line": "Restaurant",
+    "band": "11-20",
+    "users": 20403,
+    "month1": 0.242121
+   },
+   {
+    "line": "Restaurant",
+    "band": "21-31",
+    "users": 16405,
+    "month1": 0.160073
+   },
+   {
+    "line": "Retail store",
+    "band": "01-10",
+    "users": 74,
+    "month1": 0.540541
+   },
+   {
+    "line": "Retail store",
+    "band": "11-20",
+    "users": 136,
+    "month1": 0.330882
+   },
+   {
+    "line": "Retail store",
+    "band": "21-31",
+    "users": 101,
+    "month1": 0.257426
+   }
+  ],
+  "early_return_rows_by_calendar_side": {
+   "same_month_1_7d": 935,
+   "next_month_1_7d": 0,
+   "next_month_8_14d": 393,
+   "next_month_15_21d": 1716,
+   "next_month_22_28d": 3562
+  },
+  "late_month_starters_day24plus_return_within_7d": {
+   "users": 9980,
+   "rate": 0.0
+  },
+  "next_month_purchase_min_gap_days_and_p1": [
+   10,
+   14.0
+  ],
+  "month2_by_first_purchase_day_band_control": [
+   {
+    "line": "Restaurant",
+    "band": "01-10",
+    "users": 7296,
+    "month2": 0.335663
+   },
+   {
+    "line": "Restaurant",
+    "band": "11-20",
+    "users": 14711,
+    "month2": 0.333356
+   },
+   {
+    "line": "Restaurant",
+    "band": "21-31",
+    "users": 13568,
+    "month2": 0.336306
+   },
+   {
+    "line": "Retail store",
+    "band": "01-10",
+    "users": 43,
+    "month2": 0.44186
+   },
+   {
+    "line": "Retail store",
+    "band": "11-20",
+    "users": 100,
+    "month2": 0.5
+   },
+   {
+    "line": "Retail store",
+    "band": "21-31",
+    "users": 79,
+    "month2": 0.443038
+   }
+  ],
+  "return_rate_by_days_since_first_by_band": [
+   {
+    "band": "01-10",
+    "users": 11221,
+    "d1_7": 0.0,
+    "d8_14": 0.012298,
+    "d15_21": 0.078603,
+    "d29_35": 0.101595,
+    "month0": 0.135549
+   },
+   {
+    "band": "11-20",
+    "users": 20539,
+    "d1_7": 0.020741,
+    "d8_14": 0.05604,
+    "d15_21": 0.059789,
+    "d29_35": 0.072837,
+    "month0": 0.077901
+   },
+   {
+    "band": "21-31",
+    "users": 16506,
+    "d1_7": 0.015449,
+    "d8_14": 0.014419,
+    "d15_21": 0.016115,
+    "d29_35": 0.105901,
+    "month0": 0.019023
+   }
+  ]
+ },
+ "sep_vs_oct": [
+  {
+   "line": "Restaurant",
+   "cohort": "2020-03-01",
+   "sep_k": 6,
+   "sep": 0.269584,
+   "oct": 0.179846
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-04-01",
+   "sep_k": 5,
+   "sep": 0.267706,
+   "oct": 0.185691
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-05-01",
+   "sep_k": 4,
+   "sep": 0.274366,
+   "oct": 0.182243
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-06-01",
+   "sep_k": 3,
+   "sep": 0.303499,
+   "oct": 0.192607
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-07-01",
+   "sep_k": 2,
+   "sep": 0.31686,
+   "oct": 0.232832
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-08-01",
+   "sep_k": 1,
+   "sep": 0.243538,
+   "oct": 0.230291
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-03-01",
+   "sep_k": 6,
+   "sep": 0.27907,
+   "oct": 0.186047
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-04-01",
+   "sep_k": 5,
+   "sep": 0.283951,
+   "oct": 0.222222
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-05-01",
+   "sep_k": 4,
+   "sep": 0.272727,
+   "oct": 0.109091
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-06-01",
+   "sep_k": 3,
+   "sep": 0.389831,
+   "oct": 0.20339
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-07-01",
+   "sep_k": 2,
+   "sep": 0.443182,
+   "oct": 0.25
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-08-01",
+   "sep_k": 1,
+   "sep": 0.404494,
+   "oct": 0.348315
+  }
+ ],
+ "purchases_per_day_by_month": {
+  "2020-04-01": 387.5,
+  "2020-05-01": 620.4,
+  "2020-06-01": 1032.0,
+  "2020-07-01": 1211.7,
+  "2020-08-01": 1568.2,
+  "2020-09-01": 1887.0,
+  "2020-10-01": 987.2
+ },
+ "orphans": {
+  "f_orphan_retail_first_seen_per_day": {
+   "2020-04-01": 28.3,
+   "2020-05-01": 24.1,
+   "2020-06-01": 15.8,
+   "2020-07-01": 11.3,
+   "2020-08-01": 14.7,
+   "2020-09-01": 16.0,
+   "2020-10-01": 6.0
+  },
+  "f_retail_first_purchases_per_day": {
+   "2020-03-01": 2.1,
+   "2020-04-01": 2.7,
+   "2020-05-01": 1.8,
+   "2020-06-01": 2.0,
+   "2020-07-01": 2.8,
+   "2020-08-01": 2.9,
+   "2020-09-01": 1.0
+  },
+  "f_orphan_retail_users_rows_totalretailrows": [
+   2976,
+   7690,
+   10358
+  ],
+  "f_orphan_users_rows_all": [
+   3311,
+   10145
+  ]
+ },
+ "venue_relabel": {
+  "b_venue_relabel_pooled_k1_3": [
+   {
+    "line": "Restaurant",
+    "k": 1,
+    "users": 62667,
+    "retained": 15308,
+    "rate": 0.244275
+   },
+   {
+    "line": "Restaurant",
+    "k": 2,
+    "users": 66820,
+    "retained": 21480,
+    "rate": 0.321461
+   },
+   {
+    "line": "Restaurant",
+    "k": 3,
+    "users": 54440,
+    "retained": 16205,
+    "rate": 0.297667
+   },
+   {
+    "line": "Retail store",
+    "k": 1,
+    "users": 390,
+    "retained": 139,
+    "rate": 0.35641
+   },
+   {
+    "line": "Retail store",
+    "k": 2,
+    "users": 415,
+    "retained": 180,
+    "rate": 0.433735
+   },
+   {
+    "line": "Retail store",
+    "k": 3,
+    "users": 326,
+    "retained": 112,
+    "rate": 0.343558
+   }
+  ],
+  "b_users_relabelled": 12,
+  "b_retail_cohort_size_after_relabel": 435
+ },
+ "noise": {
+  "e_retail_cell_users_min_max": [
+   20,
+   89
+  ],
+  "e_retail_ci_halfwidth_any_median_max": [
+   0.114378,
+   0.178422
+  ],
+  "e_restaurant_ci_halfwidth_any_median_max": [
+   0.008334,
+   0.012032
+  ],
+  "e_retail_mde_two_cohorts_n60_p35": 0.244
+ },
+ "complete_cohorts_only": [
+  {
+   "line": "Restaurant",
+   "k": 1,
+   "any": 0.248266,
+   "users": 58663
+  },
+  {
+   "line": "Restaurant",
+   "k": 2,
+   "any": 0.338699,
+   "users": 46283
+  },
+  {
+   "line": "Restaurant",
+   "k": 3,
+   "any": 0.311801,
+   "users": 33454
+  },
+  {
+   "line": "Restaurant",
+   "k": 4,
+   "any": 0.282368,
+   "users": 24337
+  },
+  {
+   "line": "Restaurant",
+   "k": 5,
+   "any": 0.267706,
+   "users": 13851
+  },
+  {
+   "line": "Retail store",
+   "k": 1,
+   "any": 0.36828,
+   "users": 372
+  },
+  {
+   "line": "Retail store",
+   "k": 2,
+   "any": 0.448763,
+   "users": 283
+  },
+  {
+   "line": "Retail store",
+   "k": 3,
+   "any": 0.353846,
+   "users": 195
+  },
+  {
+   "line": "Retail store",
+   "k": 4,
+   "any": 0.286765,
+   "users": 136
+  },
+  {
+   "line": "Retail store",
+   "k": 5,
+   "any": 0.283951,
+   "users": 81
+  }
+ ]
+}

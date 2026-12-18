@@ -1,0 +1,70 @@
+{
+  "chart_q2_profit": {
+    "form": "hbar",
+    "title": "Q1 2019 operating profit by route \u2014 Top 10 ($M)",
+    "subtitle": "Routes with >=100 sampled RT pax; excludes $90M aircraft cost & 5 thin CLT feeders (n=1\u201316)",
+    "width": 680,
+    "pad_l": 148,
+    "value_format": "${:.2f}M",
+    "x_domain": [
+      0,
+      78
+    ],
+    "reference_line": {
+      "value": 41.79,
+      "label": "Top-10 cutoff ($41.8M)"
+    },
+    "rows": [
+      {
+        "label": "ATL\u2013CLT (63%)",
+        "value": 66.6,
+        "color": "blue"
+      },
+      {
+        "label": "DCA\u2013ORD (46%)",
+        "value": 53.54,
+        "color": "blue"
+      },
+      {
+        "label": "JFK\u2013LAX (#4 busy)",
+        "value": 49.76,
+        "color": "blue"
+      },
+      {
+        "label": "DFW\u2013IAH (55%)",
+        "value": 49.67,
+        "color": "blue"
+      },
+      {
+        "label": "ATL\u2013MEM (67%)",
+        "value": 47.44,
+        "color": "blue"
+      },
+      {
+        "label": "ATL\u2013CHS (69%)",
+        "value": 45.91,
+        "color": "blue"
+      },
+      {
+        "label": "CLT\u2013RIC (69%)",
+        "value": 44.98,
+        "color": "blue"
+      },
+      {
+        "label": "DCA\u2013LGA (48%)",
+        "value": 43.05,
+        "color": "blue"
+      },
+      {
+        "label": "ATL\u2013DCA (43%)",
+        "value": 42.38,
+        "color": "blue"
+      },
+      {
+        "label": "MSP\u2013ORD (44%)",
+        "value": 41.79,
+        "color": "blue"
+      }
+    ]
+  }
+}

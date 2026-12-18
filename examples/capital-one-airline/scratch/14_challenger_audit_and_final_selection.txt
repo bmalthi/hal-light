@@ -1,0 +1,118 @@
+=== 1. HAWAIIAN AIRLINES (HA) INTER-ISLAND VS MAINLAND TAIL UTILIZATION ===
+                     fleet  n_tails  med_days  med_air_min  med_rt_qtr  min_rt_qtr  max_rt_qtr
+ HA Inter-Island (<500 mi)       16      84.0         26.7       420.3       329.5       464.0
+HA Transpacific (2000+ mi)       34      74.0        328.7        59.5        47.5        90.0
+
+=== 2. REPORTING_CARRIER FARE BREAKDOWN FOR TOP CANDIDATES ===
+  route carr  rows    pax  pax_pct  wt_fare
+ATL-AUS   DL   204  588.0     66.4    406.8
+ATL-AUS   WN    99  298.0     33.6    351.1
+ATL-DCA   DL   322 1475.0     69.8    437.2
+ATL-DCA   WN   106  347.0     16.4    280.1
+ATL-DCA   YX   114  235.0     11.1    349.3
+ATL-DCA   OH    32   42.0      2.0    320.3
+ATL-DCA   AA    14   15.0      0.7    384.9
+ATL-DFW   DL   299  944.0     45.8    429.7
+ATL-DFW   AA   230  912.0     44.3    351.8
+ATL-DFW   NK    55  205.0      9.9     69.4
+ATL-RDU   DL   272  843.0     86.8    440.2
+ATL-RDU   WN    50  105.0     10.8    296.2
+ATL-RDU   AA    21   23.0      2.4    367.1
+ATL-TPA   DL   252 1331.0     65.5    283.6
+ATL-TPA   WN   125  574.0     28.2    276.5
+ATL-TPA   NK    43  127.0      6.3     80.7
+AUS-PHX   WN   119  441.0     57.0    372.1
+AUS-PHX   AA    99  333.0     43.0    407.0
+CLT-PHL   AA   214  413.0     75.6    569.3
+CLT-PHL   F9    35  107.0     19.6    100.4
+CLT-PHL   OH    25   26.0      4.8    598.5
+CLT-TPA   AA   157  530.0     86.5    439.6
+CLT-TPA   F9    14   50.0      8.2     53.2
+CLT-TPA   DL    26   33.0      5.4    435.2
+DAL-MSY   WN   156  738.0    100.0    336.2
+DTW-MSP   DL   191  483.0     67.2    559.5
+DTW-MSP   NK    43  206.0     28.7     55.8
+DTW-MSP   OO    27   30.0      4.2    589.8
+HNL-ITO   HA   204 2188.0    100.0    209.3
+HNL-KOA   HA   176 1287.0    100.0    218.0
+HNL-LIH   HA   136 2176.0    100.0    175.9
+HNL-OGG   HA   187 2576.0    100.0    188.5
+HOU-MSY   WN   155  730.0    100.0    427.9
+IAH-PHL   UA   150  257.0     44.4    527.8
+IAH-PHL   AA   124  212.0     36.6    453.7
+IAH-PHL   YV    79  110.0     19.0    601.2
+IAH-PHX   UA   104  278.0     53.1    504.9
+IAH-PHX   AA    85  166.0     31.7    419.5
+IAH-PHX   YV    58   80.0     15.3    497.7
+MCI-PHX   WN   179  603.0     76.3    444.6
+MCI-PHX   AA    76  187.0     23.7    372.3
+OAK-SNA   WN   197 1301.0    100.0    272.5
+PHX-SAN   WN   127  964.0     75.2    362.9
+PHX-SAN   AA    98  318.0     24.8    338.7
+PHX-SNA   WN   146 1005.0     64.6    252.2
+PHX-SNA   AA   150  551.0     35.4    380.3
+SMF-SNA   WN   204 1394.0    100.0    329.3
+
+=== 3. PRIMARY UNIVERSE (DEEP O&D <=50% @ 2.31%, NON-SLOT, CHALLENGER-VIABLE, n=63) ===
+  route      city_a      city_b airport_pair_type  avg_dist_oneway  rt_equiv_half  tk_rt_eq_clean  od_149_nls  od_231_nls  fare_prim  fare_chall  prof_rt_pool_65  prof_rt_chall_65  qtr_pool_nls  qtr_chall_nls  otp_rate  cancel_rate               carrier_mix
+PHX-SAN     Phoenix   San Diego               L-L            304.0         1328.0          2060.5        23.8        36.9      357.1       357.1          24116.0           24116.0          6.11           6.11      82.2         2.64             WN:66%,AA:34%
+HNL-KOA    Honolulu Kailua/Kona               L-M            163.0         1509.0          1990.0        29.9        46.3      218.0       218.0          14560.0           14560.0          4.47           4.47      91.7         0.17                   HA:100%
+SMF-SNA  Sacramento   Santa Ana               L-L            404.0          573.0          1569.5        27.5        42.6      329.9       329.3          18451.0           18371.0          4.11           4.09      82.5         0.17                   WN:100%
+HNL-OGG    Honolulu     Kahului               L-M            100.0         2397.0          4248.5        14.9        23.1      188.5       188.5          11864.0           11864.0          3.88           3.88      91.4         0.08                   HA:100%
+HNL-ITO    Honolulu        Hilo               L-M            216.0         1169.5          2836.0        19.6        30.4      209.3       209.3          12330.0           12330.0          3.54           3.54      91.8         0.04                   HA:100%
+HNL-LIH    Honolulu       Lihue               L-M            102.0         1569.0          3124.5        20.5        31.7      175.9       175.9          10208.0           10208.0          3.36           3.36      90.6         0.03                   HA:100%
+MCI-PHX Kansas City     Phoenix               L-L           1044.0          506.0          1095.0        26.5        41.0      429.0       429.0          19428.0           19428.0          2.91           2.91      78.7         2.13       WN:65%,AA:34%,YV:1%
+OAK-SNA     Oakland   Santa Ana               L-L            371.0          651.0          1570.5        28.4        43.9      272.5       272.5          11824.0           11824.0          2.71           2.71      79.0         0.46             WN:100%,OO:0%
+ATL-TPA     Atlanta       Tampa               L-L            406.0         1719.0          2555.0        17.4        26.9      269.9       269.9          11076.0           11076.0          2.53           2.53      87.3         1.06       DL:66%,WN:29%,NK:5%
+AUS-PHX      Austin     Phoenix               L-L            872.0          700.0          1116.0        28.7        44.4      387.7       372.1          17233.0           15200.0          2.84           2.51      83.4         1.75             WN:51%,AA:49%
+ATL-AUS     Atlanta      Austin               L-L            813.0          834.5          1128.0        29.4        45.5      387.2       351.1          18978.0           14281.0          3.24           2.44      85.9         1.13             DL:71%,WN:29%
+CMH-MCO    Columbus     Orlando               L-L            802.0          447.5          1464.5        22.9        35.5      359.8       359.8          14028.0           14028.0          2.43           2.43      78.2         2.08 WN:73%,NK:20%,F9:6%,YX:1%
+
+=== 4. GENUINELY DISCRIMINATING 10-WAY SENSITIVITY MATRIX (MAX 2 ROUTES PER AIRPORT) ===
+  BASE (Deep O&D<=50%@2.31%, Challenger Fare, NLS, Non-Slot): Top5=['PHX-SAN', 'HNL-KOA', 'SMF-SNA', 'HNL-OGG', 'MCI-PHX'] | #6-7=['OAK-SNA', 'ATL-TPA']
+  S1: Pooled Route Fare (Standard Spec, Deep O&D 2.31%)     : Top5=['PHX-SAN', 'HNL-KOA', 'SMF-SNA', 'ATL-MSP', 'HNL-OGG'] | #6-7=['PHX-SNA', 'ATL-DTW']
+  S2: Central 1.49% P2P O&D Rate (<=50%) + Challenger Fare  : Top5=['PHX-SAN', 'CLT-PHL', 'HNL-KOA', 'DTW-MSP', 'DAL-MSY'] | #6-7=['SMF-SNA', 'HNL-OGG']
+  S3: Central 1.49% P2P O&D Rate (<=50%) + Pooled Fare      : Top5=['CLT-PHL', 'ATL-RDU', 'PHX-SAN', 'CLT-TPA', 'DTW-MSP'] | #6-7=['ATL-PBI', 'HNL-KOA']
+  S4: Mainline-Only NLS Utilization (n=3,400 tails)         : Top5=['PHX-SAN', 'HNL-OGG', 'SMF-SNA', 'HNL-LIH', 'OAK-SNA'] | #6-7=['MCI-PHX', 'ATL-TPA']
+  S5: Commercial Paid Fares ($50-$5k, Challenger)           : Top5=['PHX-SAN', 'PHX-SNA', 'HNL-KOA', 'SMF-SNA', 'HNL-OGG'] | #6-7=['ATL-AUS', 'ATL-BWI']
+  S6: Weighted Median Fare (Deep O&D 2.31%)                 : Top5=['PHX-SAN', 'ATL-MSP', 'HNL-KOA', 'ATL-SLC', 'HNL-OGG'] | #6-7=['PHX-SNA', 'SMF-SNA']
+  S7: Rank by Profit/RT (Fewest BE Flights, Challenger)     : Top5=['PHX-SAN', 'MCI-PHX', 'SMF-SNA', 'ANC-SEA', 'HNL-KOA'] | #6-7=['ATL-AUS', 'CMH-MCO']
+  S8: Stricter Punctuality (OTP>=80%, Canc<2%)              : Top5=['HNL-KOA', 'SMF-SNA', 'HNL-OGG', 'ATL-TPA', 'AUS-PHX'] | #6-7=['ATL-AUS', 'PHX-SNA']
+  S9: Include Slot-Controlled Airports (allow DCA/JFK/LGA)  : Top5=['PHX-SAN', 'HNL-KOA', 'SMF-SNA', 'HNL-OGG', 'MCI-PHX'] | #6-7=['OAK-SNA', 'ATL-TPA']
+  S10: Relaxed Punctuality (OTP>=75%, Canc<4%)              : Top5=['PHX-SAN', 'HNL-KOA', 'SMF-SNA', 'HNL-OGG', 'LAX-PHX'] | #6-7=['OAK-SNA', 'CLT-DFW']
+
+Survival counts across 10 genuinely discriminating non-base alternatives (out of 10):
+  PHX-SAN : 9/10 [BASE TOP 5]
+  HNL-KOA : 8/10 [BASE TOP 5]
+  HNL-OGG : 7/10 [BASE TOP 5]
+  SMF-SNA : 7/10 [BASE TOP 5]
+  ATL-MSP : 2/10
+  CLT-PHL : 2/10
+  DTW-MSP : 2/10
+  MCI-PHX : 2/10 [BASE TOP 5]
+  ANC-SEA : 1/10
+  ATL-RDU : 1/10
+  ATL-SLC : 1/10
+  ATL-TPA : 1/10
+  AUS-PHX : 1/10
+  CLT-TPA : 1/10
+  DAL-MSY : 1/10
+  HNL-LIH : 1/10
+  LAX-PHX : 1/10
+  OAK-SNA : 1/10
+  PHX-SNA : 1/10
+
+=== 5. ALSO CHECK S2 (1.49% PURE-P2P RATE + CHALLENGER FARE, MAX 2/AIRPORT) TOP 12 ===
+  route      city_a         city_b airport_pair_type  avg_dist_oneway  rt_equiv_half  tk_rt_eq_clean  od_149_nls  od_231_nls  fare_prim  fare_chall  prof_rt_pool_65  prof_rt_chall_65  qtr_pool_nls  qtr_chall_nls  otp_rate  cancel_rate         carrier_mix
+PHX-SAN     Phoenix      San Diego               L-L            304.0         1328.0          2060.5        23.8        36.9      357.1       357.1          24116.0           24116.0          6.11           6.11      82.2         2.64       WN:66%,AA:34%
+CLT-PHL   Charlotte   Philadelphia               L-L            449.0          805.5           836.5        49.6        76.7      479.1       381.1          36748.0           24006.0          7.85           5.13      82.5         0.74        AA:94%,F9:6%
+HNL-KOA    Honolulu    Kailua/Kona               L-M            163.0         1509.0          1990.0        29.9        46.3      218.0       218.0          14560.0           14560.0          4.47           4.47      91.7         0.17             HA:100%
+DTW-MSP     Detroit    Minneapolis               L-L            528.0          741.5           902.5        43.8        67.8      418.0       379.3          26840.0           21817.0          5.47           4.45      84.3         1.20       DL:89%,NK:11%
+DAL-MSY      Dallas    New Orleans               L-L            436.0          614.5           993.5        44.4        68.8      336.2       336.2          18969.0           18969.0          4.32           4.32      81.5         2.46             WN:100%
+SMF-SNA  Sacramento      Santa Ana               L-L            404.0          573.0          1569.5        27.5        42.6      329.9       329.3          18451.0           18371.0          4.11           4.09      82.5         0.17             WN:100%
+HNL-OGG    Honolulu        Kahului               L-M            100.0         2397.0          4248.5        14.9        23.1      188.5       188.5          11864.0           11864.0          3.88           3.88      91.4         0.08             HA:100%
+ATL-RDU     Atlanta Raleigh/Durham               L-L            356.0         1240.5          1185.0        39.1        60.6      423.3       296.2          32163.0           15650.0          7.69           3.74      87.0         0.20       DL:81%,WN:19%
+CLT-MCO   Charlotte        Orlando               L-L            468.0          960.0          1290.5        32.6        50.4      326.9       320.9          16742.0           15962.0          3.63           3.46      79.8         0.05        AA:91%,F9:9%
+ATL-MCI     Atlanta    Kansas City               L-L            692.0          918.5           864.0        41.1        63.6      361.7       346.6          17976.0           16019.0          3.29           2.93      85.0         1.45       DL:73%,WN:27%
+MCI-PHX Kansas City        Phoenix               L-L           1044.0          506.0          1095.0        26.5        41.0      429.0       429.0          19428.0           19428.0          2.91           2.91      78.7         2.13 WN:65%,AA:34%,YV:1%
+OAK-SNA     Oakland      Santa Ana               L-L            371.0          651.0          1570.5        28.4        43.9      272.5       272.5          11824.0           11824.0          2.71           2.71      79.0         0.46       WN:100%,OO:0%

@@ -1,0 +1,168 @@
+=== CHECK 1: SAMPLING RATE DENOMINATOR / NUMERATOR COVERAGE & O&D ABSORPTION ===
+                                              bucket  tk_rows    rt_pax   ow_pax  tk_dir_legs  pct_of_tk  pct_of_fl_200seat_legs
+                   US-med/large WITH nonstop flights   725233 1049572.0 812519.0    2911663.0      81.12                   1.225
+US-med/large CONNECTING-ONLY (no nonstop in Flights)   333430  208095.0 155861.0     572051.0      15.94                   0.241
+                                    Non-US-med/large    35149   36897.0  31894.0     105688.0       2.94                   0.044
+
+Mainline vs Regional legs in Flights.csv (US med/large non-canceled):
+carrier_type    legs  pct_legs
+    Regional  693914     37.97
+    Mainline 1133643     62.03
+
+Rec 5 & Runner-ups: req_od_share_smooth at 1.51% (map.md) vs 2.31% (cons, in 10_master_final.csv) vs 1.24% (matched-only):
+  CLT-PHL : ac_rt_qtr=207.6 | tk_rt_eq= 836.5 | @1.51%= 48.7% | @2.31%= 74.5% | tk_all/fl=0.80%
+  ATL-RDU : ac_rt_qtr=233.5 | tk_rt_eq=1185.0 | @1.51%= 38.7% | @2.31%= 59.2% | tk_all/fl=0.73%
+  PHX-SAN : ac_rt_qtr=248.0 | tk_rt_eq=2060.5 | @1.51%= 23.6% | @2.31%= 36.1% | tk_all/fl=1.18%
+  CLT-TPA : ac_rt_qtr=204.2 | tk_rt_eq= 821.5 | @1.51%= 48.8% | @2.31%= 74.6% | tk_all/fl=0.70%
+  DTW-MSP : ac_rt_qtr=197.6 | tk_rt_eq= 902.5 | @1.51%= 43.0% | @2.31%= 65.8% | tk_all/fl=0.94%
+  ATL-DCA : ac_rt_qtr=195.9 | tk_rt_eq=2451.0 | @1.51%= 15.7% | @2.31%= 24.0% | tk_all/fl=1.08%
+  ATL-PBI : ac_rt_qtr=197.6 | tk_rt_eq= 792.0 | @1.51%= 49.0% | @2.31%= 74.9% | tk_all/fl=0.60%
+  HNL-KOA : ac_rt_qtr=303.8 | tk_rt_eq=1990.0 | @1.51%= 30.0% | @2.31%= 45.9% | tk_all/fl=1.02%
+  HOU-MSY : ac_rt_qtr=250.7 | tk_rt_eq= 891.5 | @1.51%= 55.2% | @2.31%= 84.4% | tk_all/fl=0.84%
+  ATL-MSP : ac_rt_qtr=152.6 | tk_rt_eq=1724.5 | @1.51%= 17.4% | @2.31%= 26.6% | tk_all/fl=1.10%
+  SMF-SNA : ac_rt_qtr=216.9 | tk_rt_eq=1569.5 | @1.51%= 27.1% | @2.31%= 41.5% | tk_all/fl=2.10%
+
+=== CHECK 2: SMOOTH AIRCRAFT UTILIZATION — JENSEN BIAS & MAINLINE-ONLY FIT ===
+All tails (n=5032):
+  Original 1/RT OLS : T=59,247 min (987.5 hrs), turn=68.3 min
+  Direct NLS on RT  : T=63,491 min (1058.2 hrs), turn=74.2 min
+  Direct L1 on RT   : T=64,741 min (1079.0 hrs), turn=77.8 min
+Mainline-only tails (n=3400 of 5032):
+  Mainline NLS on RT: T=52,339 min (872.3 hrs), turn=36.7 min
+  Mainline L1 on RT : T=52,429 min (873.8 hrs), turn=37.4 min
+
+Haul-band median error comparison (All 5,032 tails):
+  <500     : obs_all=223.0 (obs_ml=232.0) | 1/RT_OLS err= -0.82% | NLS err= +1.82% | L1 err= +1.24% | ML_L1 err= +4.90%
+  500-999  : obs_all=192.5 (obs_ml=191.8) | 1/RT_OLS err= -5.28% | NLS err= -2.04% | L1 err= -2.19% | ML_L1 err= +2.98%
+  1000-1499: obs_all=141.0 (obs_ml=141.0) | 1/RT_OLS err= -1.08% | NLS err= +3.15% | L1 err= +3.48% | ML_L1 err= +2.43%
+  1500-1999: obs_all=120.0 (obs_ml=120.0) | 1/RT_OLS err=-10.57% | NLS err= -6.16% | L1 err= -5.51% | ML_L1 err=-10.89%
+  2000+    : obs_all= 85.0 (obs_ml= 85.0) | 1/RT_OLS err= -5.06% | NLS err= +0.14% | L1 err= +1.14% | ML_L1 err= -8.27%
+
+Impact of utilization model on Rec 5 O&D share & Top 8 ranking:
+  Original 1/RT OLS: Top5=['CLT-PHL', 'ATL-RDU', 'PHX-SAN', 'CLT-TPA', 'DTW-MSP'] | #6-8=['ATL-DCA', 'ATL-PBI', 'HNL-KOA']
+    Rec5 O&D shares: {'CLT-PHL': '48.7%', 'ATL-RDU': '38.7%', 'PHX-SAN': '23.6%', 'CLT-TPA': '48.8%', 'DTW-MSP': '43.0%'}
+  All-tails NLS    : Top5=['ATL-RDU', 'PHX-SAN', 'DTW-MSP', 'ATL-DCA', 'HNL-KOA'] | #6-8=['DTW-SLC', 'ATL-CMH', 'ATL-BDL']
+    Rec5 O&D shares: {'CLT-PHL': '50.2%', 'ATL-RDU': '39.6%', 'PHX-SAN': '24.1%', 'CLT-TPA': '50.3%', 'DTW-MSP': '44.3%'}
+  All-tails L1     : Top5=['CLT-PHL', 'ATL-RDU', 'PHX-SAN', 'DTW-MSP', 'ATL-DCA'] | #6-8=['HNL-KOA', 'ATL-BDL', 'ATL-CMH']
+    Rec5 O&D shares: {'CLT-PHL': '49.9%', 'ATL-RDU': '39.3%', 'PHX-SAN': '23.9%', 'CLT-TPA': '50.1%', 'DTW-MSP': '44.2%'}
+  Mainline NLS     : Top5=['ATL-RDU', 'PHX-SAN', 'DTW-MSP', 'HNL-KOA', 'ATL-DCA'] | #6-8=['HNL-OGG', 'ATL-CMH', 'ATL-STL']
+    Rec5 O&D shares: {'CLT-PHL': '55.3%', 'ATL-RDU': '45.5%', 'PHX-SAN': '28.4%', 'CLT-TPA': '55.1%', 'DTW-MSP': '48.1%'}
+  Mainline L1      : Top5=['ATL-RDU', 'PHX-SAN', 'DTW-MSP', 'HNL-KOA', 'ATL-DCA'] | #6-8=['HNL-OGG', 'ATL-CMH', 'ATL-STL']
+    Rec5 O&D shares: {'CLT-PHL': '55.0%', 'ATL-RDU': '45.3%', 'PHX-SAN': '28.2%', 'CLT-TPA': '54.9%', 'DTW-MSP': '47.9%'}
+
+=== CHECK 3: REPORTING_CARRIER FARE BREAKDOWN ON REC 5 + RUNNER-UPS ===
+  route carr  rows  sum_pax  pax_pct  wt_mean_fare  min_f  max_f  max_row_pax
+ATL-DCA   DL   322   1475.0     69.8         437.2   11.0 1568.0        178.0
+ATL-DCA   WN   106    347.0     16.4         280.1   11.0  614.0         17.0
+ATL-DCA   YX   114    235.0     11.1         349.3   11.0  928.0         16.0
+ATL-DCA   OH    32     42.0      2.0         320.3   11.0  626.0          4.0
+ATL-DCA   AA    14     15.0      0.7         384.9  200.0  944.0          2.0
+ATL-RDU   DL   272    843.0     86.8         440.2   11.0 1724.0         37.0
+ATL-RDU   WN    50    105.0     10.8         296.2   11.0  583.0         17.0
+ATL-RDU   AA    21     23.0      2.4         367.1   11.0  697.0          2.0
+CLT-PHL   AA   214    413.0     72.2         569.3   11.0 1401.0         22.0
+CLT-PHL   F9    35    107.0     18.7         100.4   33.0  277.0         26.0
+CLT-PHL   OH    25     26.0      4.5         598.5  251.0  977.0          2.0
+CLT-PHL   YX    12     13.0      2.3         674.2  371.0 1241.0          2.0
+CLT-PHL   DL    12     13.0      2.3         333.4   44.0  534.0          2.0
+CLT-TPA   AA   157    530.0     86.5         439.6   11.0 1239.0         45.0
+CLT-TPA   F9    14     50.0      8.2          53.2   33.0  154.0         13.0
+CLT-TPA   DL    26     33.0      5.4         435.2   11.0 1091.0          5.0
+DTW-MSP   DL   191    483.0     66.1         559.5   11.0 1384.0         22.0
+DTW-MSP   NK    43    206.0     28.2          55.8   11.0  258.0         73.0
+DTW-MSP   OO    27     30.0      4.1         589.8   11.0 1184.0          2.0
+DTW-MSP   WN    12     12.0      1.6         335.4   11.0  708.0          1.0
+HNL-KOA   HA   176   1287.0    100.0         218.0    0.0  719.0        175.0
+HOU-MSY   WN   155    730.0    100.0         427.9   11.0  911.0        173.0
+PHX-SAN   WN   127    964.0     75.2         362.9   11.0  526.0        145.0
+PHX-SAN   AA    98    318.0     24.8         338.7   11.0  756.0         25.0
+SMF-SNA   WN   204   1394.0    100.0         329.3   11.0 1528.0        141.0
+
+=== CHECK 4: SE FORMULA COMPARISON (CLUSTER VS PAX FREQUENCY BUCKET) & DTW-MSP BIG ROWS ===
+  CLT-PHL : Fare=$479.14 | 95%CI_cl=±$ 70.16 vs 95%CI_pax=±$29.09 | QtrProf=$7.62M ± $1.91M (cl) vs ± $0.82M (pax)
+  ATL-RDU : Fare=$423.25 | 95%CI_cl=±$ 36.27 vs 95%CI_pax=±$12.13 | QtrProf=$7.57M ± $1.12M (cl) vs ± $0.41M (pax)
+  PHX-SAN : Fare=$357.13 | 95%CI_cl=±$ 50.40 vs 95%CI_pax=±$ 6.99 | QtrProf=$6.13M ± $1.65M (cl) vs ± $0.28M (pax)
+  CLT-TPA : Fare=$408.69 | 95%CI_cl=±$ 68.06 vs 95%CI_pax=±$22.13 | QtrProf=$5.47M ± $1.83M (cl) vs ± $0.62M (pax)
+  DTW-MSP : Fare=$417.97 | 95%CI_cl=±$100.57 vs 95%CI_pax=±$24.87 | QtrProf=$5.24M ± $2.58M (cl) vs ± $0.67M (pax)
+  ATL-DCA : Fare=$399.18 | 95%CI_cl=±$ 32.03 vs 95%CI_pax=±$ 8.15 | QtrProf=$4.76M ± $0.83M (cl) vs ± $0.25M (pax)
+  ATL-PBI : Fare=$385.29 | 95%CI_cl=±$ 33.14 vs 95%CI_pax=±$16.52 | QtrProf=$4.65M ± $0.86M (cl) vs ± $0.45M (pax)
+  HNL-KOA : Fare=$218.04 | 95%CI_cl=±$ 12.94 vs 95%CI_pax=±$ 3.41 | QtrProf=$4.39M ± $0.52M (cl) vs ± $0.18M (pax)
+
+Top 10 largest PASSENGERS rows on DTW-MSP:
+     ITIN_ID ORIGIN DESTINATION REPORTING_CARRIER  pax   fare
+201912936648    MSP         DTW                NK 73.0   29.0
+201912936647    MSP         DTW                NK 31.0   28.0
+201911803467    DTW         MSP                DL 22.0  432.0
+201912126898    MSP         DTW                DL 21.0 1106.0
+201911803402    DTW         MSP                DL 20.0  252.0
+201911803437    DTW         MSP                DL 15.0  362.0
+201912126861    MSP         DTW                DL 15.0  912.0
+201912126652    MSP         DTW                DL 14.0  312.0
+201912126638    MSP         DTW                DL 13.0  262.0
+201911803439    DTW         MSP                DL 11.0  372.0
+
+=== CHECK 5: Q2 SENSITIVITY MATRIX WITH >=100 PAX EVIDENCE FLOOR APPLIED ===
+  Primary (pax-wt <=5k)    (10/10): ATL-CLT, DCA-ORD, JFK-LAX, DFW-IAH, ATL-MEM, ATL-CHS, CLT-RIC, DCA-LGA, ATL-DCA, MSP-ORD
+  Commercial ($50-5k)      ( 9/10): JFK-LAX, ATL-CLT, DCA-ORD, DFW-IAH, ATL-MEM, ATL-CHS, MSP-ORD, DSM-ORD, CLT-RIC, ATL-DCA
+     OUT=['DCA-LGA'] | IN=['DSM-ORD']
+  Uncapped (pax-wt all)    (10/10): ATL-CLT, DCA-ORD, JFK-LAX, DFW-IAH, ATL-MEM, ATL-CHS, CLT-RIC, DCA-LGA, ATL-DCA, MSP-ORD
+  Unweighted (<=5k)        ( 6/10): JFK-LAX, JFK-SFO, EWR-SFO, DCA-ORD, ATL-CLT, DCA-LGA, ATL-LGA, ATL-DCA, HNL-OGG, DFW-IAH
+     OUT=['ATL-CHS', 'ATL-MEM', 'CLT-RIC', 'MSP-ORD'] | IN=['ATL-LGA', 'EWR-SFO', 'HNL-OGG', 'JFK-SFO']
+  Weighted Median (<=5k)   ( 7/10): ATL-CLT, DFW-IAH, ATL-CHS, CLT-RIC, MSP-ORD, DCA-ORD, CLT-PIT, CLT-JAX, DCA-LGA, CLT-CMH
+     OUT=['ATL-DCA', 'ATL-MEM', 'JFK-LAX'] | IN=['CLT-CMH', 'CLT-JAX', 'CLT-PIT']
+  Paired min(AB,BA)        (10/10): ATL-CLT, DCA-ORD, JFK-LAX, DFW-IAH, ATL-MEM, ATL-CHS, CLT-RIC, DCA-LGA, ATL-DCA, MSP-ORD
+  Excl Diverted            (10/10): ATL-CLT, DCA-ORD, DFW-IAH, JFK-LAX, ATL-MEM, ATL-CHS, CLT-RIC, DCA-LGA, ATL-DCA, MSP-ORD
+
+Check tk_pax_prim of CLT-MYR and SLC-TWF:
+  route  rt_equiv_half  tk_pax_prim   fare_prim   fare_comm  fare_uncapped  tot_prof_prim  tot_prof_comm  tot_prof_uncap
+CLT-MYR          677.0          6.0  545.166667  652.000000     545.166667   3.771887e+07   4.707095e+07    3.771887e+07
+CLT-GSO          743.5          1.0  686.000000  686.000000     686.000000   5.245611e+07   5.245611e+07    5.245611e+07
+CLT-ILM          732.5         14.0  644.000000  644.000000     644.000000   5.071304e+07   5.071304e+07    5.071304e+07
+CLT-GSP          773.5          3.0  718.333333  718.333333     718.333333   5.762033e+07   5.762033e+07    5.762033e+07
+SLC-TWF          291.0         23.0  250.695652  250.695652    1840.250000   4.823814e+06   4.823814e+06    6.662569e+07
+CLT-FLO          252.0          1.0 1999.000000 1999.000000    1999.000000   6.180396e+07   6.180396e+07    6.180396e+07
+
+=== CHECK 6A: DIVERTED LEGS ON REC 5 & Q2 TOP 10 ===
+  route  total_legs  rt_equiv_half  diverted_legs  delay_cost_per_rt  prof_per_rt_prim  div_pct  extra_cost_if_180m_per_rt
+JFK-LAX        6320         3160.0           21.0        2580.949367      15745.525026    0.332                       82.0
+DCA-ORD        3695         1847.5            7.0        3450.284168      28979.660241    0.189                       47.0
+MSP-ORD        3440         1720.0            4.0        5263.255814      24297.537693    0.116                       29.0
+DCA-LGA        3359         1679.5            3.0        4126.853230      25633.093493    0.089                       22.0
+DTW-MSP        1483          741.5            3.0        2352.157788      26499.449574    0.202                       50.0
+ATL-DCA        3488         1744.0            3.0        2137.930046      24299.138368    0.086                       21.0
+ATL-CLT        3076         1538.0            2.0        1761.622237      43300.973005    0.065                       16.0
+ATL-MEM        1681          840.5            2.0        1142.801904      56443.736617    0.119                       29.0
+CLT-RIC        1523          761.5            1.0        1430.564675      59063.941208    0.066                       16.0
+ATL-RDU        2481         1240.5            1.0         873.579202      32425.241208    0.040                       10.0
+DFW-IAH        2955         1477.5            1.0        3127.461929      33620.886553    0.034                        8.0
+PHX-SAN        2656         1328.0            1.0        1278.896837      24728.606637    0.038                        9.0
+ATL-CHS        1648          824.0            1.0         745.266990      55715.357708    0.061                       15.0
+CLT-PHL        1611          805.5            0.0        1847.206704      36720.534293    0.000                        0.0
+CLT-TPA        1786          893.0            0.0        1942.357223      26798.884472    0.000                        0.0
+
+=== CHECK 6B: PHX-SAN CANCELLATIONS BY MONTH, CARRIER, & PRE/POST MAR-13 (737 MAX) ===
+ fl_month OP_CARRIER max_window  sched_legs  canc_legs  canc_pct
+        1         AA  Pre-Mar13         300        0.0      0.00
+        1         WN  Pre-Mar13         628       11.0      1.75
+        2         AA  Pre-Mar13         276        0.0      0.00
+        2         WN  Pre-Mar13         558       21.0      3.76
+        3         AA Post-Mar13         202        1.0      0.50
+        3         WN Post-Mar13         394       20.0      5.08
+        3         AA  Pre-Mar13         124        0.0      0.00
+        3         WN  Pre-Mar13         246       19.0      7.72
+
+=== CHECK 6C: CORRECTED US+TERRITORIES UNDIRECTED Q1 & Q2 CHECK ===
+  route cpair    rts  sum_pax  fare  prof_m
+MCO-SJU PR-US 1195.0   1610.0 230.0  -12.25
+FLL-SJU PR-US  875.0   1116.0 225.2   -7.15
+JFK-SJU PR-US  705.0   1309.0 431.1    6.21
+MIA-SJU PR-US  528.0    448.0 413.4    9.06
+ATL-SJU PR-US  371.0    522.0 363.3    0.73
+
+Top 5 US-Territory routes by Q1 profit (CORRECTED undirected, tk_pax>=100):
+  route cpair   rts  sum_pax   fare  prof_m
+GUM-HNL GU-US  88.5    147.0 2095.6   15.47
+MIA-SJU PR-US 528.0    448.0  413.4    9.06
+JFK-SJU PR-US 705.0   1309.0  431.1    6.21
+IAH-SJU PR-US 198.5    175.0  591.4    4.54
+CLT-SJU PR-US 206.0    133.0  495.5    4.30

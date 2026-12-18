@@ -1,0 +1,174 @@
+=== CANONICAL SUMMARY ===
+{
+  "airports_raw": 55369,
+  "airports_us_med_large_unique": 821,
+  "flights_raw": 1915886,
+  "flights_slash_dups_removed": 5050,
+  "flights_iso_clean": 1910836,
+  "flights_us_med_large_all": 1878091,
+  "flights_us_med_large_cancelled": 50534,
+  "flights_us_med_large_noncanc": 1827557,
+  "flights_diverted_noncanc": 4261,
+  "routes_us_med_large": 2824,
+  "routes_matched_tickets": 2791,
+  "pct_legs_matched_tickets": 99.54,
+  "tickets_raw": 1167285,
+  "tickets_rt_raw": 708600,
+  "tickets_rt_exact_dups_removed": 47564,
+  "tickets_rt_us_med_large": 640894,
+  "tickets_currency_parsed_rt": 1290,
+  "tickets_gt5000_excluded_us": 86,
+  "occ_mean": 0.65019,
+  "occ_sd": 0.202,
+  "occ_anova_f": 0.9601,
+  "us_route_median_otp_pct": 78.1,
+  "us_network_cancel_pct": 2.69,
+  "nls_T_min": 63495.0,
+  "nls_T_hrs": 1058.2,
+  "nls_turn_min": 74.2,
+  "ha_inter_med_rt_qtr": 420.2,
+  "pure_p2p_sample_rate_mean_pct": 1.49,
+  "pure_p2p_sample_rate_med_pct": 1.41,
+  "pure_p2p_sample_rate_p90_pct": 2.22,
+  "cons_jfk_lax_sample_rate_pct": 2.3,
+  "h2h_fortress_n": 96,
+  "h2h_fortress_med_disc_pct": -32.2,
+  "h2h_comp_n": 490,
+  "h2h_comp_med_disc_pct": -21.3,
+  "eligible_routes_final": 64,
+  "portfolio_capex_m": 450.0,
+  "portfolio_qtr_prof_m": 21.46,
+  "portfolio_ann_prof_m": 85.85,
+  "portfolio_payback_yrs": 5.24,
+  "portfolio_payback_ex_depr_yrs": 5.02,
+  "portfolio_payback_ha_ogg_only_yrs": 4.99,
+  "portfolio_payback_ha_capped_yrs": 4.91,
+  "jfk_lax_qtr_pool_m": 1.28,
+  "jfk_lax_be_yrs_pool": 17.54,
+  "jfk_lax_qtr_chall_m": 0.28,
+  "jfk_lax_be_yrs_chall": 79.84,
+  "q2_excluded_thin_count": 5,
+  "portfolio_avg_otp_pct": 85.3,
+  "portfolio_avg_cancel_pct": 1.04,
+  "portfolio_avg_prof_rt_65": 17668.0,
+  "q1_top10_avg_otp_pct": 75.9,
+  "q1_top10_avg_prof_rt": 8382.0,
+  "q2_top10_avg_otp_pct": 80.3,
+  "q2_top10_avg_prof_rt": 36710.0
+}
+
+=== UTILIZATION MODEL VALIDATION (ALL 5 BANDS) ===
+           n_tails  obs_med_rt  pred_med_rt  mae_rt  err_pct
+haul_band                                                   
+<500           908       223.0       227.06   27.44     1.82
+500-999       2102       192.5       188.57   27.19    -2.04
+1000-1499     1673       141.0       145.44   20.79     3.15
+1500-1999      187       120.0       112.61   13.92    -6.16
+2000+          162        85.0        85.12   12.00     0.14
+
+=== Q2 SENSITIVITY MATRIX (STRICTLY ON >=100 PAX POPULATION) ===
+  Primary (pax-wt <=$5k, >=100 pax)   : 10/10 | OUT=[] | IN=[]
+  Commercial ($50-$5k, >=100 pax)     :  9/10 | OUT=['DCA-LGA'] | IN=['DSM-ORD']
+  Uncapped (pax-wt all, >=100 pax)    : 10/10 | OUT=[] | IN=[]
+  Unweighted (<=$5k, >=100 pax)       :  6/10 | OUT=['ATL-CHS', 'ATL-MEM', 'CLT-RIC', 'MSP-ORD'] | IN=['ATL-LGA', 'EWR-SFO', 'HNL-OGG', 'JFK-SFO']
+  Weighted Median (<=$5k, >=100 pax)  :  7/10 | OUT=['ATL-DCA', 'ATL-MEM', 'JFK-LAX'] | IN=['CLT-CMH', 'CLT-JAX', 'CLT-PIT']
+  Paired min(AB,BA) (>=100 pax)       : 10/10 | OUT=[] | IN=[]
+  Excl Diverted (>=100 pax)           : 10/10 | OUT=[] | IN=[]
+
+=== US TERRITORIES (CORRECTED UNDIRECTED) ===
+Top 3 volume: [{'route': 'MCO-SJU', 'cpair': 'PR-US', 'rts': 1195.0, 'sum_pax': 1610.0, 'fare': 230.0, 'prof_m': -12.25}, {'route': 'FLL-SJU', 'cpair': 'PR-US', 'rts': 875.0, 'sum_pax': 1116.0, 'fare': 225.2, 'prof_m': -7.15}, {'route': 'JFK-SJU', 'cpair': 'PR-US', 'rts': 705.0, 'sum_pax': 1309.0, 'fare': 431.1, 'prof_m': 6.21}]
+Top 3 profit (>=100 pax): [{'route': 'GUM-HNL', 'cpair': 'GU-US', 'rts': 88.5, 'sum_pax': 147.0, 'fare': 2095.6, 'prof_m': 15.47}, {'route': 'MIA-SJU', 'cpair': 'PR-US', 'rts': 528.0, 'sum_pax': 448.0, 'fare': 413.4, 'prof_m': 9.06}, {'route': 'JFK-SJU', 'cpair': 'PR-US', 'rts': 705.0, 'sum_pax': 1309.0, 'fare': 431.1, 'prof_m': 6.21}]
+
+=== Q3/Q4 RECOMMENDED 5 (UNIFIED 65% LF, UNBIASED NLS, DEEP O&D <=50%@2.30%, CHALLENGER FARES) ===
+  route airport_pair_type  dist_mi  q1_rts  od_149_pct  od_230_pct  fare_prim  fare_chall  fare_ci95_bucket  prof_rt_65  ci95_prof_rt_65  ac_rt_nls  qtr_prof_m  ci95_qtr_prof_m  be_rts_65  be_yrs_65  be_rts_obs_occ  be_rts_ex_depr  be_yrs_ex_depr  ha_rt_capped  be_yrs_ha_capped  div_bound_180m_rt  otp_pct  cancel_pct  survival_11
+PHX-SAN               L-L      304  1328.0        23.8        36.8     357.13      357.13              6.99     24116.0            932.0      253.3        6.11             0.24       3732       3.68            3640            3625            3.58           NaN               NaN               9.32     82.2        2.64           10
+HNL-KOA               L-M      163  1509.0        29.9        46.2     218.04      218.04              3.41     14560.0            483.0      307.1        4.47             0.15       6182       5.03            6229            6023            4.90         332.3              4.65               0.00     91.7        0.17            9
+SMF-SNA               L-L      404   573.0        27.5        42.5     329.87      329.25              8.20     18371.0           1136.0      222.9        4.09             0.25       4900       5.49            4841            4658            5.22           NaN               NaN              43.19     82.5        0.17            7
+HNL-OGG               L-M      100  2397.0        14.9        23.1     188.49      188.49              2.00     11864.0            302.0      327.2        3.88             0.10       7587       5.80            7655            7439            5.68         420.2              4.51               5.16     91.4        0.08            7
+MCI-PHX               L-L     1044   506.0        26.5        40.9     429.01      429.01             13.47     19428.0           1798.0      149.6        2.91             0.27       4633       7.74            4514            4112            6.87           NaN               NaN              48.91     78.7        2.13            2
+
+=== Q3 11-WAY DISCRIMINATING SENSITIVITY ===
+  S1: Pooled Route Fare (Standard Spec, Deep O&D 2.30%)   : ['PHX-SAN', 'HNL-KOA', 'SMF-SNA', 'ATL-MSP', 'HNL-OGG']
+  S2: Central 1.49% P2P O&D Rate (<=50%) + Challenger Fare: ['PHX-SAN', 'CLT-PHL', 'HNL-KOA', 'DTW-MSP', 'DAL-MSY']
+  S3: Central 1.49% P2P O&D Rate (<=50%) + Pooled Fare    : ['CLT-PHL', 'ATL-RDU', 'PHX-SAN', 'CLT-TPA', 'DTW-MSP']
+  S4: Mainline-Only NLS Utilization (n=3,400 tails)       : ['PHX-SAN', 'HNL-OGG', 'SMF-SNA', 'HNL-LIH', 'OAK-SNA']
+  S5: Commercial Paid Fares ($50-$5k, Challenger)         : ['PHX-SAN', 'PHX-SNA', 'HNL-KOA', 'SMF-SNA', 'HNL-OGG']
+  S6: Weighted Median Fare (Deep O&D 2.30%)               : ['PHX-SAN', 'ATL-MSP', 'HNL-KOA', 'ATL-SLC', 'HNL-OGG']
+  S7: Rank by Profit/RT (Fewest BE Flights, Challenger)   : ['PHX-SAN', 'MCI-PHX', 'SMF-SNA', 'ANC-SEA', 'HNL-KOA']
+  S8: Stricter Punctuality (OTP>=80%, Canc<2%)            : ['HNL-KOA', 'SMF-SNA', 'HNL-OGG', 'ATL-TPA', 'AUS-PHX']
+  S9: Metro-Level O&D Pooling (<=50% @ 2.30%, Challenger) : ['HOU-MSY', 'PHX-SAN', 'HNL-KOA', 'DAL-MSY', 'SMF-SNA']
+  S10: Relaxed Punctuality (OTP>=75%, Canc<4%)            : ['PHX-SAN', 'HNL-KOA', 'SMF-SNA', 'HNL-OGG', 'LAX-PHX']
+  S11: Excl SNA (ANCA Settlement-Capped Airport)          : ['PHX-SAN', 'HNL-KOA', 'HNL-OGG', 'MCI-PHX', 'ATL-TPA']
+Survival counts (out of 11): {'PHX-SAN': 10, 'HNL-KOA': 9, 'HNL-OGG': 7, 'SMF-SNA': 7, 'ATL-MSP': 2, 'ATL-TPA': 2, 'CLT-PHL': 2, 'DAL-MSY': 2, 'DTW-MSP': 2, 'MCI-PHX': 2, 'ANC-SEA': 1, 'ATL-RDU': 1, 'ATL-SLC': 1, 'AUS-PHX': 1, 'CLT-TPA': 1, 'HNL-LIH': 1, 'HOU-MSY': 1, 'LAX-PHX': 1, 'OAK-SNA': 1, 'PHX-SNA': 1}
+
+=== S5 COMMERCIAL PAID FARES TOP 10 ($50-$5k, EX-$11 AWARDS) ===
+  route  fare_chall  fare_chall_comm  qtr_chall_nls  qtr_chall_comm  otp_rate  cancel_rate
+PHX-SAN    357.1272         365.0937           6.11            6.37      82.2         2.64
+PHX-SNA    252.2488         338.1997           2.33            5.07      80.6         0.30
+HNL-KOA    218.0412         219.6883           4.47            4.54      91.6         0.17
+SMF-SNA    329.2539         332.4826           4.09            4.19      82.6         0.17
+OAK-SNA    272.5350         312.9246           2.71            3.92      79.0         0.46
+HNL-OGG    188.4903         188.6321           3.88            3.89      91.4         0.08
+ATL-AUS    351.1007         408.4510           2.44            3.72      85.9         1.13
+HNL-ITO    209.3464         210.0817           3.54            3.56      91.8         0.04
+HNL-LIH    175.9122         178.6852           3.36            3.48      90.6         0.03
+MCI-PHX    429.0085         451.0514           2.91            3.34      78.7         2.13
+S5 Excl SNA Top 5: ['PHX-SAN', 'HNL-KOA', 'HNL-OGG', 'ATL-AUS', 'MCI-PHX']
+
+=== Q3 METRO-LEVEL O&D FLIP TEST (FULL TOP 5) ===
+  route  od_230_nls  od_metro_230  qtr_chall_nls  prof_rt_chall_65  otp_rate
+HOU-MSY       0.862         0.430    8441567.328         32983.135     0.788
+PHX-SAN       0.368         0.368    6107635.299         24116.203     0.822
+HNL-KOA       0.462         0.462    4471477.837         14560.328     0.916
+DAL-MSY       0.686         0.397    4318533.946         18969.294     0.815
+SMF-SNA       0.425         0.082    4094771.775         18371.044     0.826
+
+=== Q4 STRESS MATRIX (UNIFIED 65% LF BASE) ===
+Calendar Years:
+scenario  Base (0% fare, 65% LF)  Combined Downside (-15% fare, 55% LF)  Low Load Factor (0% fare, 55% LF)  Mild Compression (-10% fare, 65% LF)  Moderate Compression (-20% fare, 65% LF)  Upside (0% fare, 75% LF)
+route                                                                                                                                                                                                               
+PHX-SAN                     3.68                                   8.56                               5.46                                  4.56                                      5.99                      2.78
+HNL-KOA                     5.03                                  12.41                               7.71                                  6.25                                      8.24                      3.73
+SMF-SNA                     5.49                                  17.86                               9.11                                  7.16                                     10.29                      3.93
+HNL-OGG                     5.80                                  16.05                               9.30                                  7.31                                      9.88                      4.21
+MCI-PHX                     7.74                                  49.00                              14.82                                 10.86                                     18.18                      5.24
+Breakeven RTs:
+scenario  Base (0% fare, 65% LF)  Combined Downside (-15% fare, 55% LF)  Low Load Factor (0% fare, 55% LF)  Mild Compression (-10% fare, 65% LF)  Moderate Compression (-20% fare, 65% LF)  Upside (0% fare, 75% LF)
+route                                                                                                                                                                                                               
+PHX-SAN                     3732                                   8670                               5531                                  4622                                      6069                      2817
+HNL-KOA                     6182                                  15250                               9475                                  7676                                     10123                      4587
+SMF-SNA                     4900                                  15920                               8119                                  6388                                      9174                      3508
+HNL-OGG                     7587                                  21010                              12173                                  9561                                     12926                      5511
+MCI-PHX                     4633                                  29324                               8869                                  6498                                     10878                      3135
+
+=== TRIGGER BASELINES (F_ZERO, F_10YR, LF_10YR, MONTHLY OTP/DELAY/CANCEL) ===
+  route  fare_chall  fare_ci95_bucket  f_10yr  fare_drop_to_10yr_pct  lf_zero_pct  lf_10yr_pct  otp_pct  otp_min_mo  otp_max_mo  cancel_pct  cancel_max_mo  delay_per_rt  delay_max_mo
+PHX-SAN      357.13              6.99     240                  -32.8         34.2         45.6     82.2        75.8        86.9        2.64           4.14        1279.0        1978.0
+HNL-KOA      218.04              3.41     162                  -25.5         36.2         50.7     91.7        86.4        94.0        0.17           0.22         342.0         517.0
+SMF-SNA      329.25              8.20     266                  -19.3         39.8         53.6     82.5        76.1        87.2        0.17           0.28        1565.0        2122.0
+HNL-OGG      188.49              2.00     150                  -20.4         38.5         53.8     91.4        88.9        92.7        0.08           0.18         358.0         448.0
+MCI-PHX      429.01             13.47     395                   -7.9         44.1         60.3     78.7        74.1        80.5        2.13           2.80        1725.0        2181.0
+
+=== CARRIER CANCELLATIONS ON REC 5 ===
+  route OP_CARRIER  sched_legs  canc_legs  canc_pct
+HNL-KOA         HA        3023          5      0.17
+HNL-OGG         HA        4798          4      0.08
+MCI-PHX         WN         677         19      2.81
+MCI-PHX         AA         347          3      0.86
+MCI-PHX         YV          10          0      0.00
+PHX-SAN         WN        1826         71      3.89
+PHX-SAN         AA         902          1      0.11
+SMF-SNA         WN        1148          2      0.17
+
+=== PURE-PYTHON STDLIB HAND-TRACE PASS (PHX-SAN) ===
+{
+  "valid_pax": 1289.0,
+  "pooled_fare": 357.1272,
+  "wn_fare": 362.9419,
+  "noncanc_rt": 1328.0,
+  "cost_per_rt": 26860.34,
+  "prof_rt_65": 24116.2,
+  "be_rts_65": 3732,
+  "otp_pct": 82.154,
+  "cancel_pct": 2.639
+}

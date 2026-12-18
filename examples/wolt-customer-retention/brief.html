@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolt cohort retention by product line, March–October 2020</title>
+<style>
+  :root {
+    --ink: #222222;
+    --muted: #5c6470;
+    --accent: #2b6cb0;
+    --accent-soft: #f4f7fc;
+    --structural: #b54b2c;
+    --rule: #e4e7ec;
+    --row-alt: #f8f9fa;
+    --page: #ffffff;
+    --canvas: #f7f6f2;
+    --good: #1d7a3a;
+    --good-soft: #f6fbf6;
+    --good-rule: #cfe8cf;
+    --bad: #b42318;
+    --warn: #8a5a00;
+    --warn-rule: #d0a000;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .page {
+    max-width: 780px;
+    margin: 32px auto;
+    background: var(--page);
+    padding: 46px 56px 52px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  }
+  .kicker {
+    color: var(--structural);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 6px 0 6px;
+    font-size: 26px;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+  }
+  .byline {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .rule-bar {
+    width: 64px;
+    height: 3px;
+    background: var(--structural);
+    margin: 10px 0 18px;
+  }
+  .bottomline {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0;
+  }
+  .bottomline b { color: #000; }
+  h2 {
+    margin: 28px 0 6px;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .lead {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  h3,
+  .subclaim {
+    margin: 16px 0 4px;
+    color: var(--accent);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tbl-title {
+    margin: 12px 0 4px;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .appendix {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix > h2 {
+    margin: 0 0 14px;
+    color: var(--structural);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .appendix .finding h3,
+  .appendix > h3 {
+    margin: 22px 0 6px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .backmatter {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--structural);
+  }
+  .appendix + .backmatter {
+    margin-top: 32px;
+    border-top: 1.5px solid var(--rule);
+  }
+  .backmatter > h2 {
+    margin: 22px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .backmatter > h2:first-child {
+    margin-top: 0;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 0 0 7px; }
+  .num {
+    color: #000;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .caveat {
+    color: var(--warn);
+    border-bottom: 1px dotted var(--warn-rule);
+  }
+  .finding { margin: 0 0 10px; }
+  .fig {
+    margin: 12px 0 16px;
+    text-align: center;
+  }
+  .fig svg,
+  .fig img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    --surface: #ffffff;
+  }
+  .fig figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: left;
+  }
+  table.bridge {
+    width: 100%;
+    margin: 8px 0 14px;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    font-size: 15px;
+  }
+  table.bridge th,
+  table.bridge td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.bridge thead th,
+  table.bridge tr:first-child:not(:has(td)) th {
+    border-bottom: 1.2px solid var(--ink);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  table.bridge tbody tr:last-child td,
+  table.bridge tr:last-child td {
+    border-bottom: 0;
+  }
+  table.bridge.striped tbody tr:nth-child(even):not(.pick) td {
+    background: var(--row-alt);
+  }
+  /* ── Table helpers: opt-in classes on top of table.bridge ─────────────────── */
+  table.bridge th.r,
+  table.bridge td.r {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  table.bridge.compact { font-size: 14px; }
+  table.bridge.tight { font-size: 12.5px; }
+  table.bridge.tight th { font-size: 10.5px; letter-spacing: 0; }
+  table.bridge.tight th,
+  table.bridge.tight td { padding: 6px 4px; }
+  /* items across the top, measures down the side: fixed widths stop one long cell
+     from pushing the table past its box */
+  table.bridge.across { table-layout: fixed; }
+  table.bridge.across th:first-child,
+  table.bridge.across td:first-child { width: 30%; }
+  table.bridge tr.total td {
+    border-top: 1.5px solid var(--ink);
+    font-weight: 700;
+  }
+  table.bridge tr.pick td { background: var(--accent-soft); }
+  .nw { white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .note {
+    margin: -4px 0 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .scroll { overflow-x: auto; }
+  /* external context: a figure fetched this run that frames a finding. Dashed and
+     grey so it never reads as one of the run's own results. */
+  .ext {
+    margin: 8px 0 14px;
+    padding: 10px 14px;
+    background: #fafafa;
+    border: 1px dashed #c9d1da;
+    font-size: 15px;
+  }
+  .ext .src { color: var(--muted); font-size: 12.5px; }
+  .up { color: var(--good); font-weight: 700; }
+  .down { color: var(--bad); font-weight: 700; }
+  .rec {
+    margin: 12px 0 18px;
+    padding: 14px 18px;
+    background: var(--good-soft);
+    border: 0;
+    border-left: 4px solid var(--good);
+    border-radius: 0;
+  }
+  .rec h2 {
+    margin-top: 0;
+    border: 0;
+    color: var(--good);
+  }
+  .method {
+    color: #3d4654;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  em { color: #000; }
+  code {
+    padding: 1px 4px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  @media screen and (max-width: 680px) {
+    body { font-size: 16px; }
+    .page { margin: 0; padding: 28px 22px 34px; border-radius: 0; }
+    table.bridge { font-size: 14px; }
+    table.bridge th,
+    table.bridge td { padding: 7px 6px; }
+    table.bridge.tight th,
+    table.bridge.tight td { padding: 5px 3px; }
+    .num { white-space: normal; }
+    .finding, .rec, .method { overflow-x: auto; }
+  }
+  /* ── Print / PDF ──────────────────────────────────────────────────────────
+     The on-screen "card" is a screen affordance; on paper the sheet IS the card.
+     The print rules preserve the document layout during browser export. */
+  @media print {
+    :root { color-scheme: light; }
+    @page { margin: 12mm; }
+    html, body { background: #fff !important; }
+    body {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important; /* keep callout & chart fills, not white */
+    }
+    .page {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: #fff;
+    }
+    /* never split a finding, chart, table row, or callout across a page fold */
+    .finding, .fig, figure, table.bridge, tr, img, svg,
+    .rec, .bottomline, .ext { break-inside: avoid; page-break-inside: avoid; }
+    .scroll { overflow: visible; }
+    /* don't strand a heading at the foot of a page */
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    /* opt-in hard page break: <div class="new-page"></div> */
+    .new-page { break-before: page; page-break-before: always; }
+  }
+  pre.sql { font: 11.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f6f8fa; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="kicker">Customer retention · cohort analysis</div>
+  <h1>About a third of new Restaurant customers order again in months 2–3; recorded Retail starters return to Wolt more often in months 1–2, but mostly to order food</h1>
+  <div class="byline">Monthly retention by first-purchase cohort and product line · first purchases 12 Mar–21 Sep 2020, later purchases 21 Apr–31 Oct 2020 · prepared 7 Dec 2026</div>
+  <div class="rule-bar"></div>
+
+  <section class="bottomline">
+    <p>Of the 70,822 customers whose first order was from a restaurant, <b>about 1 in 3 order again in each of months 2 and 3</b> (34.2%, 31.8%), easing to 27.4% by month 5. Month 1 reads 24.8%, but it is most likely understated: almost no repeat orders appear in the first weeks after a first order, for a reason not yet confirmed.
+    The 435 customers whose first recorded order was Retail come back to Wolt more often in months 1–2 (45.7% vs 34.2% in month 2), but <b>only 26.7% order Retail in month 2</b>. Most of those who return come back for restaurants.
+    <b>Before using month 1 or the Retail curves for targets, resolve two data issues</b>: early repeat orders appear to be missing, and most Retail buyers have no first-purchase record. Every cohort also dropped together in October 2020, which is a calendar-month effect rather than customers ageing.</p>
+  </section>
+
+  <section class="finding" data-claim="scratch/05_run_retention.py">
+    <h2>Restaurant: about a third of each cohort orders again in months 2–3, easing to just over a quarter by month 5</h2>
+    <p class="lead">Pooled across cohorts, October excluded: month 2 34.2% → month 3 31.8% → month 4 28.5% → month 5 27.4%. Each point is based on 22,008–54,440 users and is precise to ±0.6 points or better.</p>
+    <p>The shape repeats from cohort to cohort. Month-2 retention sits between 31.7% and 36.2% for every cohort from March to July, so newer cohorts retain neither clearly better nor clearly worse. Individual Restaurant cells are precise to about ±0.8 points. Restaurant-first customers who come back almost always order from restaurants: counting only Restaurant orders changes no cell by more than 0.2 points.</p>
+    <figure class="fig">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" width="680" role="img" aria-labelledby="fig1-t fig1-d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="fig1-t">Restaurant cohorts: share ordering again, by month since first purchase</title><desc id="fig1-d">Cohort heatmap of monthly retention for Restaurant first-purchase cohorts, March to September 2020.</desc><rect width="680" height="366" fill="#fcfcfb"/><text x="16.0" y="24.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="700">Restaurant cohorts: share ordering again, by month since first purchase</text><text x="16.0" y="42.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">70,822 users whose first purchase was Restaurant · any order on Wolt · Mar–Oct 2020</text><text x="201.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 1*</text><text x="271.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 2</text><text x="341.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 3</text><text x="411.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 4</text><text x="481.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 5</text><text x="551.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 6</text><text x="621.0" y="77.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 7</text><text x="16.0" y="100.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Mar 2020†</text><text x="82.0" y="100.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=8,157</text><rect x="167.0" y="85.0" width="68.0" height="28.0" fill="#f0efec"/><text x="201.0" y="103.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">n/a</text><rect x="237.0" y="85.0" width="68.0" height="28.0" fill="#256abf"/><text x="271.0" y="103.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">36%</text><rect x="307.0" y="85.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="341.0" y="103.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">34%</text><rect x="377.0" y="85.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="411.0" y="103.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">29%</text><rect x="447.0" y="85.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="481.0" y="103.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">28%</text><rect x="517.0" y="85.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="551.0" y="103.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">27%</text><rect x="587.0" y="85.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="588.5" y="86.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="621.0" y="103.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">18%</text><text x="16.0" y="130.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Apr 2020</text><text x="82.0" y="130.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=13,851</text><rect x="167.0" y="115.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="201.0" y="133.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">28%</text><rect x="237.0" y="115.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="271.0" y="133.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">35%</text><rect x="307.0" y="115.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="341.0" y="133.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">31%</text><rect x="377.0" y="115.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="411.0" y="133.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">29%</text><rect x="447.0" y="115.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="481.0" y="133.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">27%</text><rect x="517.0" y="115.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="518.5" y="116.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="551.0" y="133.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">19%</text><text x="16.0" y="160.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">May 2020</text><text x="82.0" y="160.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=10,486</text><rect x="167.0" y="145.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="201.0" y="163.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">26%</text><rect x="237.0" y="145.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="271.0" y="163.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">35%</text><rect x="307.0" y="145.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="341.0" y="163.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">32%</text><rect x="377.0" y="145.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="411.0" y="163.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">27%</text><rect x="447.0" y="145.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="448.5" y="146.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="481.0" y="163.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">18%</text><text x="16.0" y="190.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Jun 2020</text><text x="82.0" y="190.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=9,117</text><rect x="167.0" y="175.0" width="68.0" height="28.0" fill="#9ec5f4"/><text x="201.0" y="193.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">23%</text><rect x="237.0" y="175.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="271.0" y="193.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">35%</text><rect x="307.0" y="175.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="341.0" y="193.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">30%</text><rect x="377.0" y="175.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="378.5" y="176.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="411.0" y="193.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">19%</text><text x="16.0" y="220.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Jul 2020</text><text x="82.0" y="220.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=12,829</text><rect x="167.0" y="205.0" width="68.0" height="28.0" fill="#9ec5f4"/><text x="201.0" y="223.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">23%</text><rect x="237.0" y="205.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="271.0" y="223.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">32%</text><rect x="307.0" y="205.0" width="68.0" height="28.0" fill="#9ec5f4"/><rect x="308.5" y="206.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="341.0" y="223.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">23%</text><text x="16.0" y="250.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Aug 2020</text><text x="82.0" y="250.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=12,380</text><rect x="167.0" y="235.0" width="68.0" height="28.0" fill="#9ec5f4"/><text x="201.0" y="253.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">24%</text><rect x="237.0" y="235.0" width="68.0" height="28.0" fill="#9ec5f4"/><rect x="238.5" y="236.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="271.0" y="253.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">23%</text><text x="16.0" y="280.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Sep 2020†</text><text x="82.0" y="280.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=4,002</text><rect x="167.0" y="265.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="168.5" y="266.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="201.0" y="283.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">19%</text><text x="16.0" y="318.0" font-size="10.5" fill="#52514e" text-anchor="start" font-weight="600">Share returning:</text><rect x="108.0" y="308.0" width="14" height="12" fill="#cde2fb"/><text x="125.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">&lt;15%</text><rect x="159.0" y="308.0" width="14" height="12" fill="#b7d3f6"/><text x="176.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">15–20</text><rect x="216.0" y="308.0" width="14" height="12" fill="#9ec5f4"/><text x="233.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">20–25</text><rect x="273.0" y="308.0" width="14" height="12" fill="#86b6ef"/><text x="290.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">25–30</text><rect x="330.0" y="308.0" width="14" height="12" fill="#6da7ec"/><text x="347.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">30–35</text><rect x="387.0" y="308.0" width="14" height="12" fill="#256abf"/><text x="404.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">35–45</text><rect x="444.0" y="308.0" width="14" height="12" fill="#184f95"/><text x="461.0" y="318.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">≥45%</text><rect x="16.8" y="328.8" width="12.4" height="10.4" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="34.0" y="338.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">October 2020 (all cohorts drop together)</text><rect x="248.0" y="328.0" width="14" height="12" fill="#f0efec"/><text x="266.0" y="338.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">month only partly in the data</text><text x="428.0" y="338.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">† cohort covers part of its month</text><text x="16.0" y="356.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">* Month 1 is likely understated: almost no repeat orders appear in the first weeks after a first order.</text></svg>
+      <figcaption>Each row is the month of a customer's first order; each column is the number of calendar months after it. Outlined cells fall in October 2020. Grey cells fall in a month the purchase file only partly covers.</figcaption>
+    </figure>
+  </section>
+
+  <section class="finding" data-claim="scratch/09_revisions.py">
+    <h2>Retail: in months 1–2 the 435 recorded Retail-first customers return to Wolt more often than Restaurant customers, but at most about 6 in 10 of those returning buy Retail, and under half from month 3</h2>
+    <p class="lead">Month 2, October excluded: back on Wolt 45.7% (95% range 40.4–51.1) vs 34.2% for Restaurant; back in Retail 26.7% (22.2–31.7).</p>
+    <p>Retail-first customers beat Restaurant-first customers on "any order" in all 6 comparable cohorts (across months 1–5, 19 of 20 matched cells). On "a Retail order" they trail in all 6 (18 of 20 cells). Of the 277 Retail-first customers who ordered again, 217 (78%) ordered from a restaurant. Each Retail cohort has only 20–89 users, so a single cell can move by about ±11 points by chance. Read the pooled curves below rather than individual cells.</p>
+    <figure class="fig">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" role="img" aria-labelledby="fig2a-t fig2a-d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="fig2a-t">Retail cohorts: share ordering again, by month since first purchase</title><desc id="fig2a-d">Cohort heatmap for Retail first-purchase cohorts: share returning with any order on Wolt.</desc><rect width="680" height="340" fill="#fcfcfb"/><text x="16.0" y="24.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="700">Retail cohorts: share ordering again, by month since first purchase</text><text x="16.0" y="42.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">435 users whose first recorded purchase is Retail · cohorts of 20–89 users,</text><text x="16.0" y="58.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">so a single cell can move by about ±11 points by chance</text><text x="16.0" y="92.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="700">A · Back on Wolt (any order)</text><text x="201.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 1*</text><text x="271.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 2</text><text x="341.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 3</text><text x="411.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 4</text><text x="481.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 5</text><text x="551.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 6</text><text x="621.0" y="113.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 7</text><text x="16.0" y="136.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Mar 2020†</text><text x="82.0" y="136.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=43</text><rect x="167.0" y="121.0" width="68.0" height="28.0" fill="#f0efec"/><text x="201.0" y="139.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">n/a</text><rect x="237.0" y="121.0" width="68.0" height="28.0" fill="#184f95"/><text x="271.0" y="139.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">51%</text><rect x="307.0" y="121.0" width="68.0" height="28.0" fill="#184f95"/><text x="341.0" y="139.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">47%</text><rect x="377.0" y="121.0" width="68.0" height="28.0" fill="#256abf"/><text x="411.0" y="139.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">37%</text><rect x="447.0" y="121.0" width="68.0" height="28.0" fill="#256abf"/><text x="481.0" y="139.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">42%</text><rect x="517.0" y="121.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="551.0" y="139.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">28%</text><rect x="587.0" y="121.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="588.5" y="122.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="621.0" y="139.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">19%</text><text x="16.0" y="166.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Apr 2020</text><text x="82.0" y="166.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=81</text><rect x="167.0" y="151.0" width="68.0" height="28.0" fill="#256abf"/><text x="201.0" y="169.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">38%</text><rect x="237.0" y="151.0" width="68.0" height="28.0" fill="#256abf"/><text x="271.0" y="169.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">37%</text><rect x="307.0" y="151.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="341.0" y="169.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">32%</text><rect x="377.0" y="151.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="411.0" y="169.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">30%</text><rect x="447.0" y="151.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="481.0" y="169.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">28%</text><rect x="517.0" y="151.0" width="68.0" height="28.0" fill="#9ec5f4"/><rect x="518.5" y="152.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="551.0" y="169.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">22%</text><text x="16.0" y="196.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">May 2020</text><text x="82.0" y="196.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=55</text><rect x="167.0" y="181.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="201.0" y="199.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">27%</text><rect x="237.0" y="181.0" width="68.0" height="28.0" fill="#184f95"/><text x="271.0" y="199.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">55%</text><rect x="307.0" y="181.0" width="68.0" height="28.0" fill="#256abf"/><text x="341.0" y="199.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">36%</text><rect x="377.0" y="181.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="411.0" y="199.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">27%</text><rect x="447.0" y="181.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="448.5" y="182.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="481.0" y="199.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">11%</text><text x="16.0" y="226.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Jun 2020</text><text x="82.0" y="226.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=59</text><rect x="167.0" y="211.0" width="68.0" height="28.0" fill="#256abf"/><text x="201.0" y="229.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">39%</text><rect x="237.0" y="211.0" width="68.0" height="28.0" fill="#184f95"/><text x="271.0" y="229.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">47%</text><rect x="307.0" y="211.0" width="68.0" height="28.0" fill="#256abf"/><text x="341.0" y="229.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">39%</text><rect x="377.0" y="211.0" width="68.0" height="28.0" fill="#9ec5f4"/><rect x="378.5" y="212.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="411.0" y="229.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">20%</text><text x="16.0" y="256.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Jul 2020</text><text x="82.0" y="256.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=88</text><rect x="167.0" y="241.0" width="68.0" height="28.0" fill="#256abf"/><text x="201.0" y="259.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">36%</text><rect x="237.0" y="241.0" width="68.0" height="28.0" fill="#256abf"/><text x="271.0" y="259.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">44%</text><rect x="307.0" y="241.0" width="68.0" height="28.0" fill="#86b6ef"/><rect x="308.5" y="242.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="341.0" y="259.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">25%</text><text x="16.0" y="286.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Aug 2020</text><text x="82.0" y="286.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=89</text><rect x="167.0" y="271.0" width="68.0" height="28.0" fill="#256abf"/><text x="201.0" y="289.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">40%</text><rect x="237.0" y="271.0" width="68.0" height="28.0" fill="#6da7ec"/><rect x="238.5" y="272.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="271.0" y="289.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">35%</text><text x="16.0" y="316.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Sep 2020†</text><text x="82.0" y="316.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=20</text><rect x="167.0" y="301.0" width="68.0" height="28.0" fill="#86b6ef"/><rect x="168.5" y="302.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="201.0" y="319.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">25%</text></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" role="img" aria-labelledby="fig2b-t" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="fig2b-t">Retail cohorts: share ordering Retail again, by month since first purchase</title><rect width="680" height="330" fill="#fcfcfb"/><text x="16.0" y="20.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="700">B · Back in Retail (a Retail order)</text><text x="201.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 1*</text><text x="271.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 2</text><text x="341.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 3</text><text x="411.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 4</text><text x="481.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 5</text><text x="551.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 6</text><text x="621.0" y="41.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="600">Month 7</text><text x="16.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Mar 2020†</text><text x="82.0" y="64.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=43</text><rect x="167.0" y="49.0" width="68.0" height="28.0" fill="#f0efec"/><text x="201.0" y="67.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">n/a</text><rect x="237.0" y="49.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="271.0" y="67.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">33%</text><rect x="307.0" y="49.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="341.0" y="67.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">26%</text><rect x="377.0" y="49.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="411.0" y="67.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">9%</text><rect x="447.0" y="49.0" width="68.0" height="28.0" fill="#b7d3f6"/><text x="481.0" y="67.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">16%</text><rect x="517.0" y="49.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="551.0" y="67.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">14%</text><rect x="587.0" y="49.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="588.5" y="50.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="621.0" y="67.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">2%</text><text x="16.0" y="94.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Apr 2020</text><text x="82.0" y="94.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=81</text><rect x="167.0" y="79.0" width="68.0" height="28.0" fill="#b7d3f6"/><text x="201.0" y="97.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">16%</text><rect x="237.0" y="79.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="271.0" y="97.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">15%</text><rect x="307.0" y="79.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="341.0" y="97.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">10%</text><rect x="377.0" y="79.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="411.0" y="97.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">10%</text><rect x="447.0" y="79.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="481.0" y="97.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">10%</text><rect x="517.0" y="79.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="518.5" y="80.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="551.0" y="97.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">5%</text><text x="16.0" y="124.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">May 2020</text><text x="82.0" y="124.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=55</text><rect x="167.0" y="109.0" width="68.0" height="28.0" fill="#cde2fb"/><text x="201.0" y="127.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">15%</text><rect x="237.0" y="109.0" width="68.0" height="28.0" fill="#256abf"/><text x="271.0" y="127.0" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">36%</text><rect x="307.0" y="109.0" width="68.0" height="28.0" fill="#9ec5f4"/><text x="341.0" y="127.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">20%</text><rect x="377.0" y="109.0" width="68.0" height="28.0" fill="#b7d3f6"/><text x="411.0" y="127.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">18%</text><rect x="447.0" y="109.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="448.5" y="110.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="481.0" y="127.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">0%</text><text x="16.0" y="154.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Jun 2020</text><text x="82.0" y="154.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=59</text><rect x="167.0" y="139.0" width="68.0" height="28.0" fill="#9ec5f4"/><text x="201.0" y="157.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">24%</text><rect x="237.0" y="139.0" width="68.0" height="28.0" fill="#6da7ec"/><text x="271.0" y="157.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">32%</text><rect x="307.0" y="139.0" width="68.0" height="28.0" fill="#9ec5f4"/><text x="341.0" y="157.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">20%</text><rect x="377.0" y="139.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="378.5" y="140.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="411.0" y="157.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">12%</text><text x="16.0" y="184.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Jul 2020</text><text x="82.0" y="184.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=88</text><rect x="167.0" y="169.0" width="68.0" height="28.0" fill="#b7d3f6"/><text x="201.0" y="187.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">18%</text><rect x="237.0" y="169.0" width="68.0" height="28.0" fill="#86b6ef"/><text x="271.0" y="187.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">25%</text><rect x="307.0" y="169.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="308.5" y="170.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="341.0" y="187.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">14%</text><text x="16.0" y="214.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Aug 2020</text><text x="82.0" y="214.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=89</text><rect x="167.0" y="199.0" width="68.0" height="28.0" fill="#b7d3f6"/><text x="201.0" y="217.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">17%</text><rect x="237.0" y="199.0" width="68.0" height="28.0" fill="#cde2fb"/><rect x="238.5" y="200.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="271.0" y="217.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">8%</text><text x="16.0" y="244.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Sep 2020†</text><text x="82.0" y="244.0" font-size="10.5" fill="#72706b" text-anchor="start" font-weight="400">n=20</text><rect x="167.0" y="229.0" width="68.0" height="28.0" fill="#b7d3f6"/><rect x="168.5" y="230.5" width="65.0" height="25.0" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="201.0" y="247.0" font-size="11.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">15%</text><text x="16.0" y="282.0" font-size="10.5" fill="#52514e" text-anchor="start" font-weight="600">Share returning:</text><rect x="108.0" y="272.0" width="14" height="12" fill="#cde2fb"/><text x="125.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">&lt;15%</text><rect x="159.0" y="272.0" width="14" height="12" fill="#b7d3f6"/><text x="176.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">15–20</text><rect x="216.0" y="272.0" width="14" height="12" fill="#9ec5f4"/><text x="233.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">20–25</text><rect x="273.0" y="272.0" width="14" height="12" fill="#86b6ef"/><text x="290.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">25–30</text><rect x="330.0" y="272.0" width="14" height="12" fill="#6da7ec"/><text x="347.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">30–35</text><rect x="387.0" y="272.0" width="14" height="12" fill="#256abf"/><text x="404.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">35–45</text><rect x="444.0" y="272.0" width="14" height="12" fill="#184f95"/><text x="461.0" y="282.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">≥45%</text><rect x="16.8" y="292.8" width="12.4" height="10.4" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><text x="34.0" y="302.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">October 2020 (all cohorts drop together)</text><rect x="248.0" y="292.0" width="14" height="12" fill="#f0efec"/><text x="266.0" y="302.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">month only partly in the data</text><text x="428.0" y="302.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">† cohort covers part of its month</text><text x="16.0" y="320.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="400">* Month 1 is likely understated: almost no repeat orders appear in the first weeks after a first order.</text></svg>
+      <figcaption>Panel A counts any later order on Wolt; panel B counts only Retail orders. Both panels use the same colour scale as the Restaurant chart. Outlined cells fall in October 2020.</figcaption>
+    </figure>
+  </section>
+
+  <section class="finding" data-claim="scratch/09_revisions.py">
+    <h2>Recorded Retail-first customers stay on Wolt at a clearly higher rate only in months 1–2; their Retail repeat rate trails Restaurant every month</h2>
+    <p class="lead">Back on Wolt: month 1 36.8% vs 24.8% (+12.0 points), month 2 +11.5 points; month 3 37.4% vs 31.8%, where the ranges overlap. Back in the same line: 17.7% vs 24.7% in month 1 and 12.1% vs 27.4% in month 5.</p>
+    <p>The Retail figures rest on 124–372 users per point. Their 95% ranges are about ±5 points at month 1 and widen to ±8 by month 5. From month 3 the "back on Wolt" ranges for Retail and Restaurant overlap, so no difference is detectable at this sample size. The month-1 gap also holds within each first-order date band (shown below), so the day-of-month pattern of the early-order gap does not produce it.</p>
+    <figure class="fig">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" role="img" aria-labelledby="fig3-t fig3-d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="fig3-t">Pooled retention by month since first purchase (October 2020 excluded)</title><desc id="fig3-d">Line chart of pooled monthly retention for Restaurant and Retail first-purchase cohorts, months 1 to 5.</desc><rect width="680" height="360" fill="#fcfcfb"/><text x="16.0" y="24.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="700">Pooled retention by month since first purchase (October 2020 excluded)</text><text x="16.0" y="42.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">Users-weighted across cohorts · whiskers = 95% interval · Retail = 435 users whose first</text><text x="16.0" y="58.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">recorded purchase is Retail · hollow month-1 points are likely lower bounds</text><rect x="62.0" y="74" width="60" height="240" fill="#72706b" opacity="0.09"/><text x="92.0" y="88.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="600">Month 1 likely</text><text x="92.0" y="101.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="600">understated</text><line x1="58" y1="314.0" x2="510" y2="314.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="317.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">0%</text><line x1="58" y1="274.0" x2="510" y2="274.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="277.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">10%</text><line x1="58" y1="234.0" x2="510" y2="234.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="237.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">20%</text><line x1="58" y1="194.0" x2="510" y2="194.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="197.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">30%</text><line x1="58" y1="154.0" x2="510" y2="154.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="157.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">40%</text><line x1="58" y1="114.0" x2="510" y2="114.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="117.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">50%</text><line x1="58" y1="74.0" x2="510" y2="74.0" stroke="#e1e0d9" stroke-width="1"/><text x="50.0" y="77.5" font-size="10.5" fill="#72706b" text-anchor="end" font-weight="400">60%</text><text x="92.0" y="332.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">Month 1</text><text x="188.0" y="332.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">Month 2</text><text x="284.0" y="332.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">Month 3</text><text x="380.0" y="332.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">Month 4</text><text x="476.0" y="332.0" font-size="10.5" fill="#72706b" text-anchor="middle" font-weight="400">Month 5</text><text x="284.0" y="350.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400">Calendar months after the first-purchase month</text><text transform="rotate(-90 14 194.0)" x="14.0" y="194.0" font-size="10.5" fill="#52514e" text-anchor="middle" font-weight="400">Share of cohort ordering</text><path d="M 92.0,214.7 L 188.0,177.1 L 284.0,186.9 L 380.0,200.0 L 476.0,204.4" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/><line x1="92.0" y1="216.1" x2="92.0" y2="213.3" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="89.0" y1="216.1" x2="95.0" y2="216.1" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="89.0" y1="213.3" x2="95.0" y2="213.3" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><circle cx="92.0" cy="214.7" r="4" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/><line x1="188.0" y1="178.7" x2="188.0" y2="175.5" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="185.0" y1="178.7" x2="191.0" y2="178.7" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="185.0" y1="175.5" x2="191.0" y2="175.5" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><circle cx="188.0" cy="177.1" r="4" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/><line x1="284.0" y1="188.7" x2="284.0" y2="185.1" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="281.0" y1="188.7" x2="287.0" y2="188.7" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="281.0" y1="185.1" x2="287.0" y2="185.1" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><circle cx="284.0" cy="186.9" r="4" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/><line x1="380.0" y1="201.9" x2="380.0" y2="198.0" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="377.0" y1="201.9" x2="383.0" y2="201.9" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="377.0" y1="198.0" x2="383.0" y2="198.0" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><circle cx="380.0" cy="200.0" r="4" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/><line x1="476.0" y1="206.7" x2="476.0" y2="202.0" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="473.0" y1="206.7" x2="479.0" y2="206.7" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><line x1="473.0" y1="202.0" x2="479.0" y2="202.0" stroke="#2a78d6" stroke-width="1.2" opacity="0.75"/><circle cx="476.0" cy="204.4" r="4" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/><text x="166.0" y="169.1" font-size="10.5" fill="#2a78d6" text-anchor="middle" font-weight="700">34%</text><text x="490.0" y="220.4" font-size="10.5" fill="#2a78d6" text-anchor="middle" font-weight="700">27%</text><path d="M 87.0,166.7 L 183.0,131.2 L 279.0,164.4 L 375.0,191.1 L 471.0,181.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/><line x1="87.0" y1="185.7" x2="87.0" y2="146.6" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="84.0" y1="185.7" x2="90.0" y2="185.7" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="84.0" y1="146.6" x2="90.0" y2="146.6" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="87.0" cy="166.7" r="4" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/><line x1="183.0" y1="152.5" x2="183.0" y2="109.5" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="180.0" y1="152.5" x2="186.0" y2="152.5" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="180.0" y1="109.5" x2="186.0" y2="109.5" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="183.0" cy="131.2" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><line x1="279.0" y1="188.0" x2="279.0" y2="139.2" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="276.0" y1="188.0" x2="282.0" y2="188.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="276.0" y1="139.2" x2="282.0" y2="139.2" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="279.0" cy="164.4" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><line x1="375.0" y1="216.3" x2="375.0" y2="162.7" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="372.0" y1="216.3" x2="378.0" y2="216.3" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="372.0" y1="162.7" x2="378.0" y2="162.7" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="375.0" cy="191.1" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><line x1="471.0" y1="212.4" x2="471.0" y2="147.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="468.0" y1="212.4" x2="474.0" y2="212.4" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="468.0" y1="147.0" x2="474.0" y2="147.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="471.0" cy="181.7" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><text x="183.0" y="119.2" font-size="10.5" fill="#b3471b" text-anchor="middle" font-weight="700">46%</text><text x="485.0" y="169.7" font-size="10.5" fill="#b3471b" text-anchor="middle" font-weight="700">33%</text><path d="M 97.0,243.0 L 193.0,207.3 L 289.0,243.4 L 385.0,264.8 L 481.0,265.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"/><line x1="97.0" y1="257.2" x2="97.0" y2="226.2" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="94.0" y1="257.2" x2="100.0" y2="257.2" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="94.0" y1="226.2" x2="100.0" y2="226.2" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="97.0" cy="243.0" r="4" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/><line x1="193.0" y1="225.3" x2="193.0" y2="187.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="190.0" y1="225.3" x2="196.0" y2="225.3" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="190.0" y1="187.0" x2="196.0" y2="187.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="193.0" cy="207.3" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><line x1="289.0" y1="260.7" x2="289.0" y2="222.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="286.0" y1="260.7" x2="292.0" y2="260.7" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="286.0" y1="222.0" x2="292.0" y2="222.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="289.0" cy="243.4" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><line x1="385.0" y1="281.0" x2="385.0" y2="242.4" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="382.0" y1="281.0" x2="388.0" y2="281.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="382.0" y1="242.4" x2="388.0" y2="242.4" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="385.0" cy="264.8" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><line x1="481.0" y1="284.1" x2="481.0" y2="238.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="478.0" y1="284.1" x2="484.0" y2="284.1" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><line x1="478.0" y1="238.0" x2="484.0" y2="238.0" stroke="#eb6834" stroke-width="1.2" opacity="0.75"/><circle cx="481.0" cy="265.6" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/><text x="215.0" y="211.3" font-size="10.5" fill="#b3471b" text-anchor="middle" font-weight="700">27%</text><text x="495.0" y="283.6" font-size="10.5" fill="#b3471b" text-anchor="middle" font-weight="700">12%</text><text x="501.0" y="185.7" font-size="11" fill="#52514e" text-anchor="start" font-weight="600">Retail: back on Wolt</text><text x="506.0" y="208.4" font-size="11" fill="#52514e" text-anchor="start" font-weight="600">Restaurant</text><text x="511.0" y="269.6" font-size="11" fill="#52514e" text-anchor="start" font-weight="600">Retail: back in Retail</text></svg>
+      <figcaption>Whiskers show the 95% range for each point. The Restaurant ranges are narrower than the dots. Hollow month-1 points are likely lower bounds. Month 6 is left off because only the March cohort reaches it outside October.</figcaption>
+    </figure>
+  </section>
+
+  <section class="finding" data-claim="scratch/10_month1_artifact.py">
+    <h2>Two patterns in the triangle come from the calendar and a data artifact, not from customers ageing</h2>
+    <p class="lead">October: every Restaurant cohort fell from 24.4%–31.7% in September to 18.0%–23.3% in October, and purchases per day dropped from 1,887 to 987.</p>
+    <p><b>October is a calendar-month drop.</b> Cohorts aged 1 to 7 months all fell in the same month, which ageing cannot produce. The October file has every day present, with no break inside the month. October cells are therefore kept in the triangles but left out of the pooled curves. The cause is not in this data.</p>
+    <p><b>Month 1 is likely understated.</b> Very few repeat orders appear in the first one to three weeks after a first order. Within 7 days only 0.0%, 2.1% and 1.5% of customers return, by first-order date band, against 10.6% in days 29–35 for late-month starters. No order in the following calendar month ever falls within 10 days of a first order. The later in the month the first order, the more of this gap falls in month 1, so month-1 retention drops with first-order date while month 2 stays flat. With complete, correctly dated data the effect would run the other way, because late-month starters reach their month 1 sooner.</p>
+    <div class="tbl-title">Restaurant retention by day of month of the first order (first orders 21 Apr–31 Aug 2020)</div>
+    <table class="bridge compact">
+      <thead><tr><th>First order on day</th><th class="r">Users</th><th class="r">Month 1</th><th class="r">Month 2 (first orders to 31 Jul)</th></tr></thead>
+      <tbody>
+        <tr><td>1–10</td><td class="r">11,147</td><td class="r">33.0%</td><td class="r">33.6%</td></tr>
+        <tr><td>11–20</td><td class="r">20,403</td><td class="r">24.2%</td><td class="r">33.3%</td></tr>
+        <tr><td>21–31</td><td class="r">16,405</td><td class="r">16.0%</td><td class="r">33.6%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">If, as is most likely, early repeat orders are missing from the extract (not yet confirmed), the reported month 1 (24.8%) is a floor. Early-month starters, who are least affected, show 33.0%; that is the least-affected reading, not the true value. Retail shows the same gradient (54.1% / 33.1% / 25.7%, 74–136 users per band) and stays above Restaurant in every band.</p>
+  </section>
+
+  <section class="finding">
+    <h2>The charts assume calendar-month cohorts, one recorded first purchase per user, and "retained" meaning any order in that month</h2>
+    <ul>
+      <li><b>Cohort:</b> the calendar month (UTC) of the user's first purchase in the first-purchase file, and that purchase's product line as recorded. Every user appears there exactly once (71,257 users).</li>
+      <li><b>Retained in month k:</b> at least one order in the purchase file in the k-th calendar month after the cohort month. The main measure counts any product line ("still uses Wolt"). For Retail the same-line measure is shown alongside, because the prompt's "retention for the Retail product line" supports either reading.</li>
+      <li><b>Denominator:</b> all users in the cohort, every month. Nobody is removed for being inactive, and months with zero returners are kept as zeros.</li>
+      <li><b>The purchase file holds every later order of these users.</b> It shares no purchase IDs with the first-purchase file and has no order dated before a user's first purchase. Several orders in one month count once.</li>
+      <li><b>Dates are day-first</b> (dd.mm.yy, e.g. 21.04.20). This is confirmed because the first field runs up to 31 and the second only to 10.</li>
+      <li><b>Only fully observed months are reported.</b> April 2020 is incomplete because purchases start on 21 April, so the March cohort's month 1 shows n/a. The March (from 12 March) and September (to 21 September) cohorts cover only part of their month. They are kept and flagged; dropping them moves the pooled Restaurant curve by at most 0.6 points.</li>
+      <li><b>Calendar months, not 30-day windows.</b> A customer who first ordered on 31 March has April as month 1. This choice is what exposes the month-1 gap described above.</li>
+      <li><b>Users with no first-purchase record are left out</b> because they cannot be placed in a cohort: 3,311 users and 10,145 purchase rows.</li>
+    </ul>
+  </section>
+
+  <section class="finding" data-claim="scratch/08_rivals_and_sensitivity.py">
+    <h2>The data has six problems; two of them change how the charts should be read</h2>
+    <div class="tbl-title">Data problems found, their size, and how each was handled</div>
+    <div class="scroll">
+    <table class="bridge compact">
+      <thead><tr><th>Problem</th><th>Size</th><th>Handling</th></tr></thead>
+      <tbody>
+        <tr><td>Very few repeat orders in the first weeks after a first order</td><td>Returns within 7 days: 0.0%–2.1% in every first-order date band; no next-month order within 10 days of a first order; month 1 falls 33.0% → 16.0% by first-order date band</td><td>Month 1 marked as a likely lower bound; month-1 differences between cohorts not interpreted</td></tr>
+        <tr><td>Most Retail buyers have no first-purchase record</td><td>2,976 Retail buyers (74% of Retail purchase rows) have no first-purchase record, against 435 Retail-first users. 2,953 of them only ever buy Retail. They keep appearing at 11.3–16.0 a day through Jul–Sep, against 1.0–2.9 recorded Retail first purchases a day</td><td>Retail results scoped to the 435 recorded users and labelled as possibly unrepresentative</td></tr>
+        <tr><td>The two files cover different windows</td><td>First purchases 12 Mar–21 Sep; later purchases 21 Apr–31 Oct</td><td>Partly observed months shown as n/a; partial-month cohorts flagged</td></tr>
+        <tr><td>October drop across all cohorts</td><td>Purchases per day 1,887 (Sep) → 987 (Oct)</td><td>Marked in the triangles; excluded from the pooled curves</td></tr>
+        <tr><td>Product line inconsistent for some venues</td><td>11 venues carry both labels in the first-purchase file (12 users disagree with the venue's label elsewhere)</td><td>Kept as recorded; relabelling moves pooled Retail month 1 (October included) from 36.2% to 35.6% and leaves month 2 unchanged</td></tr>
+        <tr><td>Text-encoded dates and repeated user–venue–day orders</td><td>Two-digit years; 3,980 extra same-day rows with distinct purchase IDs</td><td>Parsed with an explicit format; no effect at the user-month level</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="finding">
+    <h2>The order history before March and the extract logic would settle the two open questions; business context would explain the swings</h2>
+    <ul>
+      <li><b>The complete order history</b> (before 12 March 2020 and after 21 September) or a users table with sign-up and first-order dates. This would show whether the 2,976 unrecorded Retail buyers are older customers or missing first purchases, and would give a representative Retail cohort.</li>
+      <li><b>How the purchase file was extracted</b>, confirmed by its owner or re-pulled from the raw order log. This would show whether early repeat orders are missing and give a true month 1.</li>
+      <li><b>Order details:</b> basket value, delivery fee, discounts and voucher codes, cancellations and refunds. With these, retention could be measured in value as well as headcount, and promotion-driven returns separated out.</li>
+      <li><b>Business calendar:</b> marketing campaigns, pay-day or month-end promotions, app releases, venue launches and closures, market and city launches, and local restrictions or weather. First orders spike mid-month and repeat orders in the last week of May–September; this calendar could explain those spikes and the October drop.</li>
+      <li><b>Customer and venue attributes:</b> city or country, acquisition channel, device, referral, and the Retail sub-type (grocery or other shops). This would show where retention differs and why recorded Retail starters move to restaurants.</li>
+      <li><b>Service quality:</b> delivery time, ratings and support contacts, which are the usual operational candidates for churn.</li>
+      <li><b>Business definitions and targets:</b> the official definition of an active customer, the expected ordering frequency for each line (Retail may suit a weekly or 30-day view), retention targets, and a longer horizon (November 2020 onward) to see whether October recovers.</li>
+    </ul>
+  </section>
+
+  <section class="rec">
+    <h2>Recommendation</h2>
+    <p>Use months 2–5 of the Restaurant curve now; they are precise and consistent across cohorts. Confirm the purchase extract with its owner before quoting month 1. Treat the Retail curves as indicative until the 2,976 Retail buyers without a first-purchase record are explained. The quickest next steps: re-pull orders for one month from the raw order log, which would show whether early repeat orders are missing; pull the order history before March 2020, which would show where the unrecorded Retail buyers came from; and add November 2020 to test whether October was a one-off.</p>
+  </section>
+
+  <h2>Watch Items</h2>
+  <ul>
+    <li>If a re-pulled order log shows repeat orders in the first weeks after a first order, month 1 will rise, probably towards the 33.0% that early-month starters show. If the first-purchase dates are wrong instead, month 1 could move either way.</li>
+    <li>If the unrecorded Retail buyers turn out to be new customers, the Retail cohort grows roughly eightfold and its curves could move either way. The "Retail starters drift to restaurants" pattern may not hold for customers who only buy Retail.</li>
+    <li>If November 2020 does not recover from October, the drop is a real decline rather than a one-month dip, and the later points of every curve are lower than the pooled curve suggests.</li>
+    <li>From month 3 onward, Retail vs Restaurant differences on "any order" sit inside chance for this sample size.</li>
+  </ul>
+
+  <section class="appendix">
+    <h2>Appendix: Supporting Results</h2>
+    <section class="finding" data-claim="scratch/09_revisions.py">
+      <h3>Pooled retention values behind Figure 3, with and without October</h3>
+      <div class="tbl-title">Pooled retention by first-purchase line and month since first purchase, % of cohort users (95% range beneath)</div>
+      <div class="scroll">
+      <table class="bridge compact">
+        <thead><tr><th>First line</th><th>Month</th><th class="r">Users</th><th class="r">Any order, excl. Oct</th><th class="r">Same line, excl. Oct</th><th class="r">Any order, incl. Oct</th></tr></thead>
+        <tbody>
+<tr><td>Restaurant</td><td>1*</td><td class='r'>58,663</td><td class='r'><span class='nw'>24.8</span><br><span class='sub nw'>24.5–25.2</span></td><td class='r'><span class='nw'>24.7</span><br><span class='sub nw'>24.4–25.1</span></td><td class='r'>24.4</td></tr>
+<tr><td>Restaurant</td><td>2</td><td class='r'>54,440</td><td class='r'><span class='nw'>34.2</span><br><span class='sub nw'>33.8–34.6</span></td><td class='r'><span class='nw'>34.2</span><br><span class='sub nw'>33.8–34.6</span></td><td class='r'>32.1</td></tr>
+<tr><td>Restaurant</td><td>3</td><td class='r'>41,611</td><td class='r'><span class='nw'>31.8</span><br><span class='sub nw'>31.3–32.2</span></td><td class='r'><span class='nw'>31.7</span><br><span class='sub nw'>31.3–32.2</span></td><td class='r'>29.8</td></tr>
+<tr><td>Restaurant</td><td>4</td><td class='r'>32,494</td><td class='r'><span class='nw'>28.5</span><br><span class='sub nw'>28.0–29.0</span></td><td class='r'><span class='nw'>28.5</span><br><span class='sub nw'>28.0–28.9</span></td><td class='r'>26.5</td></tr>
+<tr><td>Restaurant</td><td>5</td><td class='r'>22,008</td><td class='r'><span class='nw'>27.4</span><br><span class='sub nw'>26.8–28.0</span></td><td class='r'><span class='nw'>27.4</span><br><span class='sub nw'>26.8–28.0</span></td><td class='r'>24.4</td></tr>
+<tr><td>Restaurant</td><td>6†</td><td class='r'>8,157</td><td class='r'><span class='nw'>27.0</span><br><span class='sub nw'>26.0–27.9</span></td><td class='r'><span class='nw'>26.9</span><br><span class='sub nw'>26.0–27.9</span></td><td class='r'>21.7</td></tr>
+<tr><td>Retail</td><td>1*</td><td class='r'>372</td><td class='r'><span class='nw'>36.8</span><br><span class='sub nw'>32.1–41.8</span></td><td class='r'><span class='nw'>17.7</span><br><span class='sub nw'>14.2–21.9</span></td><td class='r'>36.2</td></tr>
+<tr><td>Retail</td><td>2</td><td class='r'>326</td><td class='r'><span class='nw'>45.7</span><br><span class='sub nw'>40.4–51.1</span></td><td class='r'><span class='nw'>26.7</span><br><span class='sub nw'>22.2–31.7</span></td><td class='r'>43.4</td></tr>
+<tr><td>Retail</td><td>3</td><td class='r'>238</td><td class='r'><span class='nw'>37.4</span><br><span class='sub nw'>31.5–43.7</span></td><td class='r'><span class='nw'>17.6</span><br><span class='sub nw'>13.3–23.0</span></td><td class='r'>34.0</td></tr>
+<tr><td>Retail</td><td>4</td><td class='r'>179</td><td class='r'><span class='nw'>30.7</span><br><span class='sub nw'>24.4–37.8</span></td><td class='r'><span class='nw'>12.3</span><br><span class='sub nw'>8.3–17.9</span></td><td class='r'>28.2</td></tr>
+<tr><td>Retail</td><td>5</td><td class='r'>124</td><td class='r'><span class='nw'>33.1</span><br><span class='sub nw'>25.4–41.7</span></td><td class='r'><span class='nw'>12.1</span><br><span class='sub nw'>7.5–19.0</span></td><td class='r'>26.3</td></tr>
+<tr><td>Retail</td><td>6†</td><td class='r'>43</td><td class='r'><span class='nw'>27.9</span><br><span class='sub nw'>16.7–42.7</span></td><td class='r'><span class='nw'>14.0</span><br><span class='sub nw'>6.6–27.3</span></td><td class='r'>24.2</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">* Month 1 is likely a lower bound (see the month-1 section). † Month 6 rests on the March cohort only. Retail = the 435 users whose first recorded purchase is Retail.</p>
+    </section>
+    <section class="finding" data-claim="scratch/05_run_retention.py">
+      <h3>Retail-first cohorts: users ordering Retail again / cohort users</h3>
+      <div class="tbl-title">Retail same-line returners by cohort and month since first purchase (counts)</div>
+      <div class="scroll">
+      <table class="bridge compact tight">
+        <thead><tr><th>Cohort</th><th class='r'>M1</th><th class='r'>M2</th><th class='r'>M3</th><th class='r'>M4</th><th class='r'>M5</th><th class='r'>M6</th><th class='r'>M7</th></tr></thead>
+        <tbody>
+<tr><td>Mar 2020</td><td class='r'>n/a</td><td class='r'>14/43</td><td class='r'>11/43</td><td class='r'>4/43</td><td class='r'>7/43</td><td class='r'>6/43</td><td class='r'>1/43</td></tr>
+<tr><td>Apr 2020</td><td class='r'>13/81</td><td class='r'>12/81</td><td class='r'>8/81</td><td class='r'>8/81</td><td class='r'>8/81</td><td class='r'>4/81</td><td class='r'></td></tr>
+<tr><td>May 2020</td><td class='r'>8/55</td><td class='r'>20/55</td><td class='r'>11/55</td><td class='r'>10/55</td><td class='r'>0/55</td><td class='r'></td><td class='r'></td></tr>
+<tr><td>Jun 2020</td><td class='r'>14/59</td><td class='r'>19/59</td><td class='r'>12/59</td><td class='r'>7/59</td><td class='r'></td><td class='r'></td><td class='r'></td></tr>
+<tr><td>Jul 2020</td><td class='r'>16/88</td><td class='r'>22/88</td><td class='r'>12/88</td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr>
+<tr><td>Aug 2020</td><td class='r'>15/89</td><td class='r'>7/89</td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr>
+<tr><td>Sep 2020</td><td class='r'>3/20</td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="finding" data-claim="scratch/07_independent_recompute.py">
+      <h3>Checks that could have failed, and passed</h3>
+      <ul>
+        <li>An independent recompute in pandas, with separate parsing and joins, matches the SQL in all 56 cells (cohort sizes, any-line and same-line counts).</li>
+        <li>Counts are consistent: returners never exceed cohort size, same-line never exceeds any-line, and the cells add up to the 79,946 distinct user-month pairs.</li>
+        <li>One Retail cell (May cohort, month 2) traced through both paths: 30 of 55.</li>
+        <li>Dropping the partial March and September cohorts moves pooled Restaurant by at most 0.6 points.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="backmatter">
+    <h2>Methodology &amp; Technical Details</h2>
+    <div class="method">
+      <p><b>Sources:</b> first_purchases.csv (71,257 rows, one per user) and purchases.csv (227,457 rows, one per order, distinct purchase IDs), read as text and parsed in DuckDB with an explicit day-first date format. <b>SQL dialect: DuckDB SQL</b> (in-memory, via the Python client). The full script is below; it is also shipped as a separate file, retention_cohorts.sql.</p>
+      <p><b>Definitions:</b> cohort = calendar month of first purchase × first-purchase product line. Month k = calendar-month offset of a later purchase. Retention = distinct users with at least one purchase in month k ÷ cohort users. Pooled curves weight cohorts by users and use only fully observed, non-October cells, so the cohorts behind each month change as k grows (month 5 rests on the March and April cohorts).</p>
+      <p><b>Uncertainty:</b> 95% Wilson score intervals per cell and per pooled point, treating users as independent within a cell. Retail vs Restaurant was compared on matched cohort × month cells: 19/20 cells and 6/6 cohorts favour Retail on any order (one-sided sign test across cohorts p = 0.016); 2/20 cells favour Retail on same-line orders. Including October cells gives 25/27 cells and 7/7 cohorts.</p>
+      <p><b>Checks:</b> independent pandas recompute (56/56 cells match); invariants; day-of-month test for the month-1 gap; venue relabel sensitivity; complete-cohort sensitivity. Independent reviewers checked the analysis plan and code before the charts were built (three passes), and then checked this brief.</p>
+      <p><b>Not answerable from this data:</b> why October dropped; whether the unrecorded Retail buyers are older customers or missing first purchases; true month-1 retention.</p>
+      <pre class="sql">-- =====================================================================================
+-- Wolt cohort-based monthly customer retention, per product line
+-- SQL dialect: DuckDB SQL (tested with DuckDB 1.x via the Python client, in-memory DB)
+--
+-- Definitions
+--   Cohort            : users grouped by the calendar month of their FIRST EVER purchase
+--                       (first_purchases.csv) and by the product line of that first purchase.
+--   Month number k    : calendar-month offset between the cohort month and the month of a
+--                       later purchase (k = 1 is the calendar month after the first purchase).
+--   Retained in k     : the user made &gt;= 1 purchase (purchases.csv) in month k.
+--                       Main measure  = purchase in ANY product line (&quot;still uses Wolt&quot;).
+--                       Variant       = purchase in the SAME product line as the first purchase.
+--   Retention rate    : retained users / users in the cohort (all cohort users stay in the
+--                       denominator; zero-retention cells are kept, not dropped).
+--   Observability     : a cell is reported only when its whole calendar month lies inside
+--                       the purchases.csv observation window (computed from the data).
+--                       Partially observed cells are flagged, not silently mixed in.
+-- =====================================================================================
+
+-- 1. Load raw files as text and parse dates with an explicit format (dd.mm.yy, e.g. 21.04.20)
+CREATE OR REPLACE TEMP TABLE first_purchases AS
+SELECT
+    trim(user_id)                                          AS user_id,
+    trim(purchase_id)                                      AS purchase_id,
+    trim(venue_id)                                         AS venue_id,
+    trim(product_line)                                     AS product_line,
+    strptime(first_purchase_date, &#x27;%d.%m.%y&#x27;)::DATE        AS first_purchase_date
+FROM read_csv(&#x27;first_purchases.csv&#x27;,
+              header = true, all_varchar = true);
+
+CREATE OR REPLACE TEMP TABLE purchases AS
+SELECT
+    trim(user_id)                                          AS user_id,
+    trim(purchase_id)                                      AS purchase_id,
+    trim(venue_id)                                         AS venue_id,
+    trim(product_line)                                     AS product_line,
+    strptime(purchase_date, &#x27;%d.%m.%y&#x27;)::DATE              AS purchase_date
+FROM read_csv(&#x27;purchases.csv&#x27;,
+              header = true, all_varchar = true);
+
+-- 2. Observation windows, taken from the data rather than assumed
+CREATE OR REPLACE TEMP TABLE windows AS
+SELECT
+    (SELECT min(first_purchase_date) FROM first_purchases) AS fp_start,
+    (SELECT max(first_purchase_date) FROM first_purchases) AS fp_end,
+    (SELECT min(purchase_date) FROM purchases)             AS pu_start,
+    (SELECT max(purchase_date) FROM purchases)             AS pu_end;
+
+-- 3. One row per user (first_purchases is already unique per user; enforce it anyway)
+CREATE OR REPLACE TEMP TABLE cohorts AS
+SELECT
+    user_id,
+    arg_min(product_line, first_purchase_date)             AS cohort_product_line,
+    min(first_purchase_date)                               AS first_purchase_date,
+    date_trunc(&#x27;month&#x27;, min(first_purchase_date))::DATE    AS cohort_month
+FROM first_purchases
+GROUP BY user_id;
+
+-- 4. Distinct user x activity month for cohort users (users without a first-purchase
+--    record cannot be placed in a cohort and are excluded by the inner join).
+--    Purchases on or before the first-purchase date are not counted as returns.
+CREATE OR REPLACE TEMP TABLE user_month_activity AS
+SELECT
+    c.user_id,
+    c.cohort_product_line,
+    c.cohort_month,
+    date_trunc(&#x27;month&#x27;, p.purchase_date)::DATE             AS activity_month,
+    bool_or(p.product_line = c.cohort_product_line)        AS bought_same_line
+FROM cohorts c
+JOIN purchases p
+  ON p.user_id = c.user_id
+ AND p.purchase_date &gt; c.first_purchase_date
+GROUP BY ALL;
+
+-- 5. Full cohort x month-number grid (k = 1..7), so cells with zero returners stay visible
+CREATE OR REPLACE TEMP TABLE cohort_sizes AS
+SELECT cohort_product_line, cohort_month, count(*) AS cohort_users
+FROM cohorts
+GROUP BY ALL;
+
+CREATE OR REPLACE TEMP TABLE grid AS
+SELECT
+    s.cohort_product_line,
+    s.cohort_month,
+    s.cohort_users,
+    k.month_number,
+    (s.cohort_month + to_months(k.month_number))::DATE     AS activity_month
+FROM cohort_sizes s
+CROSS JOIN range(1, 8) AS k(month_number)
+WHERE (s.cohort_month + to_months(k.month_number))::DATE
+      &lt;= date_trunc(&#x27;month&#x27;, (SELECT pu_end FROM windows));
+
+-- 6. Retention cells
+CREATE OR REPLACE TEMP TABLE retention_cells AS
+SELECT
+    g.cohort_product_line,
+    g.cohort_month,
+    g.cohort_users,
+    g.month_number,
+    g.activity_month,
+    -- whole activity month inside the purchases window?
+    (g.activity_month &gt;= w.pu_start AND last_day(g.activity_month) &lt;= w.pu_end) AS month_fully_observed,
+    -- whole cohort month inside the first-purchase window?
+    (g.cohort_month &gt;= w.fp_start AND last_day(g.cohort_month) &lt;= w.fp_end)     AS cohort_month_complete,
+    -- October 2020: purchases/day fall ~48% vs September for every cohort at once
+    -- (a calendar-month effect, not ageing); flagged so the age curve can exclude it
+    (g.activity_month = DATE &#x27;2020-10-01&#x27;)                                     AS is_october_2020,
+    count(a.user_id)                                                            AS retained_any_line,
+    count(a.user_id) FILTER (WHERE a.bought_same_line)                          AS retained_same_line,
+    count(a.user_id) / g.cohort_users                                           AS retention_any_line,
+    count(a.user_id) FILTER (WHERE a.bought_same_line) / g.cohort_users         AS retention_same_line
+FROM grid g
+CROSS JOIN windows w
+LEFT JOIN user_month_activity a
+  ON a.cohort_product_line = g.cohort_product_line
+ AND a.cohort_month        = g.cohort_month
+ AND a.activity_month      = g.activity_month
+GROUP BY g.cohort_product_line, g.cohort_month, g.cohort_users, g.month_number, g.activity_month,
+         w.pu_start, w.pu_end, w.fp_start, w.fp_end;
+
+-- 7. Pooled retention curve per product line: users-weighted across cohorts,
+--    fully observed cells only (the set of contributing cohorts shrinks as k grows)
+CREATE OR REPLACE TEMP TABLE retention_pooled AS
+SELECT
+    cohort_product_line,
+    month_number,
+    count(*)                                       AS cohorts_contributing,
+    sum(cohort_users)                              AS users_at_risk,
+    sum(retained_any_line)                         AS retained_any_line,
+    sum(retained_same_line)                        AS retained_same_line,
+    sum(retained_any_line)  / sum(cohort_users)    AS retention_any_line,
+    sum(retained_same_line) / sum(cohort_users)    AS retention_same_line
+FROM retention_cells
+WHERE month_fully_observed
+GROUP BY ALL;
+
+-- 8. Same pooled curve without October cells: the age curve used for the headline numbers.
+--    (An October drop that hits every cohort at once would otherwise read as ageing,
+--     because month 7 is only observed in October and month 6 half in October.)
+CREATE OR REPLACE TEMP TABLE retention_pooled_excl_oct AS
+SELECT
+    cohort_product_line,
+    month_number,
+    count(*)                                       AS cohorts_contributing,
+    sum(cohort_users)                              AS users_at_risk,
+    sum(retained_any_line)                         AS retained_any_line,
+    sum(retained_same_line)                        AS retained_same_line,
+    sum(retained_any_line)  / sum(cohort_users)    AS retention_any_line,
+    sum(retained_same_line) / sum(cohort_users)    AS retention_same_line
+FROM retention_cells
+WHERE month_fully_observed AND NOT is_october_2020
+GROUP BY ALL;
+
+-- 9. Results
+SELECT * FROM retention_cells            ORDER BY cohort_product_line, cohort_month, month_number;
+SELECT * FROM retention_pooled           ORDER BY cohort_product_line, month_number;
+SELECT * FROM retention_pooled_excl_oct  ORDER BY cohort_product_line, month_number;
+</pre>
+      <p class="note">File paths in the read_csv calls are shortened to file names.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,179 @@
+
+================ AIRPORTS (Airport_Codes.csv) ================
+Total rows: 55,369 | Columns (8): ['TYPE', 'NAME', 'ELEVATION_FT', 'CONTINENT', 'ISO_COUNTRY', 'MUNICIPALITY', 'IATA_CODE', 'COORDINATES']
+  TYPE                : null=        0, blank=      0, distinct=         7
+  NAME                : null=        0, blank=      0, distinct=    52,426
+  ELEVATION_FT        : null=    7,015, blank=      0, distinct=     5,478
+  CONTINENT           : null=   27,843, blank=      0, distinct=         6
+  ISO_COUNTRY         : null=      247, blank=      0, distinct=       242
+  MUNICIPALITY        : null=    5,706, blank=      0, distinct=    27,221
+  IATA_CODE           : null=   46,187, blank=      0, distinct=     9,062
+  COORDINATES         : null=        0, blank=      0, distinct=    55,240
+
+================ FLIGHTS (Flights.csv) ================
+Total rows: 1,915,886 | Columns (16): ['FL_DATE', 'OP_CARRIER', 'TAIL_NUM', 'OP_CARRIER_FL_NUM', 'ORIGIN_AIRPORT_ID', 'ORIGIN', 'ORIGIN_CITY_NAME', 'DEST_AIRPORT_ID', 'DESTINATION', 'DEST_CITY_NAME', 'DEP_DELAY', 'ARR_DELAY', 'CANCELLED', 'AIR_TIME', 'DISTANCE', 'OCCUPANCY_RATE']
+  FL_DATE             : null=        0, blank=      0, distinct=       134
+  OP_CARRIER          : null=        0, blank=      0, distinct=        26
+  TAIL_NUM            : null=   12,156, blank=      0, distinct=     6,032
+  OP_CARRIER_FL_NUM   : null=        0, blank=      0, distinct=     6,935
+  ORIGIN_AIRPORT_ID   : null=        0, blank=      0, distinct=       361
+  ORIGIN              : null=        0, blank=      0, distinct=       361
+  ORIGIN_CITY_NAME    : null=        0, blank=      0, distinct=       355
+  DEST_AIRPORT_ID     : null=        0, blank=      0, distinct=       361
+  DESTINATION         : null=        0, blank=      0, distinct=       361
+  DEST_CITY_NAME      : null=        0, blank=      0, distinct=       355
+  DEP_DELAY           : null=   50,351, blank=      0, distinct=     1,358
+  ARR_DELAY           : null=   55,991, blank=      0, distinct=     1,393
+  CANCELLED           : null=        0, blank=      0, distinct=         2
+  AIR_TIME            : null=   56,551, blank=      0, distinct=       797
+  DISTANCE            : null=      630, blank=      0, distinct=     1,527
+  OCCUPANCY_RATE      : null=      310, blank=      0, distinct=       545
+
+================ TICKETS (Tickets.csv) ================
+Total rows: 1,167,285 | Columns (12): ['ITIN_ID', 'YEAR', 'QUARTER', 'ORIGIN', 'ORIGIN_COUNTRY', 'ORIGIN_STATE_ABR', 'ORIGIN_STATE_NM', 'ROUNDTRIP', 'REPORTING_CARRIER', 'PASSENGERS', 'ITIN_FARE', 'DESTINATION']
+  ITIN_ID             : null=        0, blank=      0, distinct= 1,094,911
+  YEAR                : null=        0, blank=      0, distinct=         1
+  QUARTER             : null=        0, blank=      0, distinct=         1
+  ORIGIN              : null=        0, blank=      0, distinct=       419
+  ORIGIN_COUNTRY      : null=        0, blank=      0, distinct=         1
+  ORIGIN_STATE_ABR    : null=        0, blank=      0, distinct=        52
+  ORIGIN_STATE_NM     : null=        0, blank=      0, distinct=        52
+  ROUNDTRIP           : null=        0, blank=      0, distinct=         2
+  REPORTING_CARRIER   : null=        0, blank=      0, distinct=        21
+  PASSENGERS          : null=    1,977, blank=      0, distinct=       286
+  ITIN_FARE           : null=      960, blank=      0, distinct=     3,791
+  DESTINATION         : null=        0, blank=      0, distinct=       410
+
+--- AIRPORTS: ISO_COUNTRY & TYPE ---
+ISO_COUNTRY           TYPE     n  non_null_iata  dist_iata
+         US  small_airport 13708           1058       1058
+         US       heliport  6268             17         17
+         US         closed  1392             63         62
+         US medium_airport   687            651        651
+         US  seaplane_base   566             73         73
+         US  large_airport   171            170        170
+         US    balloonport    18              0          0
+
+--- AIRPORTS: Duplicate IATA_CODE overall vs US vs US medium/large ---
+Overall duplicate IATA codes:
+ dup_codes  total_rows_in_dups
+        40               160.0
+US duplicate IATA codes (all types):
+IATA_CODE  n                                                                                       details
+      AHT  2                                 closed:Amchitka Army Airfield | closed:Amchitka Army Airfield
+      AUS  2 large_airport:Austin Bergstrom International Airport | closed:Austin Robert Mueller Municipal
+      CLG  2                        small_airport:New Coalinga Municipal Airport | closed:Coalinga Airport
+      ESP  2                    small_airport:Stroudsburg Pocono Airport | closed:Birchwood-Pocono Airport
+US medium/large duplicate IATA codes:
+Empty DataFrame
+Columns: [IATA_CODE, n, details]
+Index: []
+US medium/large with NULL/blank IATA_CODE:
+          TYPE  n
+ large_airport  1
+medium_airport 36
+Same IATA_CODE appearing in US and non-US:
+IATA_CODE  n                      details
+      AUS  2 US:large_airport | US:closed
+
+--- FLIGHTS: FL_DATE patterns ---
+   pattern       n    min_raw    max_raw
+DDDD-DD-DD 1910836 2019-01-01 2019-03-31
+   D/DD/DD    3500    1/12/19    3/31/19
+    D/D/DD    1550     1/1/19     3/9/19
+
+--- FLIGHTS: CANCELLED values ---
+CANCELLED       n
+      0.0 1864272
+      1.0   51614
+
+--- FLIGHTS: DEP_DELAY non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val   p01  p50   p99  max_val   n_neg  n_zero
+        50351              0    -63.0 -15.0 -2.0 203.0   2941.0 1134513   91189
+
+--- FLIGHTS: ARR_DELAY non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val   p01  p50   p99  max_val   n_neg  n_zero
+        55991              0    -94.0 -38.0 -6.0 202.0   2923.0 1161110   34815
+
+--- FLIGHTS: AIR_TIME non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val  p01  p50   p99  max_val  n_neg  n_zero
+        56551           1900   -121.0 23.0 91.0 346.0      NaN    110       0
+  Non-numeric samples:
+raw_val    n
+    $$$ 1890
+    Two   10
+
+--- FLIGHTS: DISTANCE non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val  p01   p50    p99  max_val  n_neg  n_zero
+          630           2090  -1947.0 89.0 606.0 2586.0      NaN    230       0
+  Non-numeric samples:
+raw_val    n
+   **** 2070
+ Twenty   10
+Hundred   10
+
+--- FLIGHTS: OCCUPANCY_RATE non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val  p01  p50  p99  max_val  n_neg  n_zero
+          310              0      0.3 0.31 0.65 0.99      1.0      0       0
+
+--- FLIGHTS: OP_CARRIER_FL_NUM non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val  p01    p50    p99  max_val  n_neg  n_zero
+            0             40      1.0 43.0 2269.0 6295.0  45645.0      0       0
+  Non-numeric samples:
+raw_val  n
+    DDD 10
+    ARD 10
+    YUD 10
+    ACA 10
+
+--- FLIGHTS: ORIGIN_AIRPORT_ID non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val     p01     p50     p99  max_val  n_neg  n_zero
+            0              0  10135.0 10299.0 12889.0 15370.0  16218.0      0       0
+
+--- FLIGHTS: DEST_AIRPORT_ID non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val     p01     p50     p99  max_val  n_neg  n_zero
+            0              0  10135.0 10299.0 12889.0 15370.0  16218.0      0       0
+
+--- FLIGHTS: OCCUPANCY_RATE > 1 or < 0 ---
+ gt_1  lt_0  eq_0  in_0_1
+    0     0     0 1915576
+
+--- FLIGHTS: Exact duplicates & business key duplicates (after date parse) ---
+ total_rows  parsed_dates   min_date   max_date  dist_dates
+    1915886       1915886 2019-01-01 2019-03-31          90
+Month breakdown of parsed_date:
+     ym      n
+2019-01 638739
+2019-02 583046
+2019-03 694101
+Exact full-row duplicates vs parsed-date natural key duplicates:
+ total_rows  exact_row_dups  natkey_6col_dups  natkey_5col_dups
+    1915886            4545              5028              5028
+Flights where ORIGIN == DESTINATION:
+ self_loops
+         10
+
+--- TICKETS: YEAR, QUARTER, ROUNDTRIP, ORIGIN_COUNTRY ---
+YEAR QUARTER ROUNDTRIP ORIGIN_COUNTRY      n
+2019       1       1.0             US 708600
+2019       1       0.0             US 458685
+
+--- TICKETS: PASSENGERS non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val  p01  p50  p99  p999  max_val  n_neg  n_zero
+         1977              0      1.0  1.0  1.0 20.0  73.0    769.0      0       0
+
+--- TICKETS: ITIN_FARE non-numeric / extreme / null check ---
+ n_null_blank  n_non_numeric  min_val  p01   p50    p99   p999  max_val  n_neg  n_zero
+          960           3176      0.0  0.0 348.0 1547.0 3039.0 377400.0      0   13276
+  Non-numeric samples:
+ raw_val    n
+   200 $ 1751
+$ 100.00 1085
+  820$$$  340
+
+--- TICKETS: Exact duplicates & ITIN_ID uniqueness ---
+ total_rows  dist_itin_id  exact_row_dups  rt_rows  rt_dist_itin_id
+    1167285       1094911           71898   708600           660878
+Sample duplicate ITIN_IDs in Tickets (aggregate check):
+ dup_itin_ids  rows_in_dup_itins  identical_all_key_cols  diff_od  diff_fare  diff_pax  diff_carrier
+        72310           144684.0                   71266      473          0         0             0

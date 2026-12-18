@@ -1,0 +1,34 @@
+-- fp: user_id quantiles by first-purchase month (is ID assignment chronological?) --
+    (datetime.date(2020, 3, 1), 8200, 1449493, 5520742, 9529080)
+    (datetime.date(2020, 4, 1), 13932, 1447048, 5512443, 9550269)
+    (datetime.date(2020, 5, 1), 10541, 1457685, 5538665, 9505171)
+    (datetime.date(2020, 6, 1), 9176, 1442695, 5499956, 9528726)
+    (datetime.date(2020, 7, 1), 12917, 1479173, 5511375, 9546152)
+    (datetime.date(2020, 8, 1), 12469, 1446015, 5524252, 9562808)
+    (datetime.date(2020, 9, 1), 4022, 1464500, 5521332, 9537627)
+rank corr(user_id, first purchase date) in fp: 0.003439471139791421
+-- orphans: user_id quantiles by month of first appearance in pu, split by product line of first pu row --
+    ('Restaurant', datetime.date(2020, 4, 1), 16, 2060607, 6405926, 9254902)
+    ('Restaurant', datetime.date(2020, 5, 1), 63, 1500680, 5916807, 9525940)
+    ('Restaurant', datetime.date(2020, 6, 1), 40, 2037801, 5079280, 7646667)
+    ('Restaurant', datetime.date(2020, 7, 1), 58, 1445132, 6845906, 9657511)
+    ('Restaurant', datetime.date(2020, 8, 1), 87, 1209592, 5717350, 9603528)
+    ('Restaurant', datetime.date(2020, 9, 1), 67, 1242469, 5850988, 9252783)
+    ('Restaurant', datetime.date(2020, 10, 1), 25, 1229517, 5158251, 9225155)
+    ('Retail store', datetime.date(2020, 4, 1), 283, 1287654, 4799209, 9508700)
+    ('Retail store', datetime.date(2020, 5, 1), 747, 1458396, 5556995, 9486877)
+    ('Retail store', datetime.date(2020, 6, 1), 473, 1557529, 5490592, 9524559)
+    ('Retail store', datetime.date(2020, 7, 1), 347, 1355604, 5923922, 9517169)
+    ('Retail store', datetime.date(2020, 8, 1), 453, 1441313, 5365312, 9555781)
+    ('Retail store', datetime.date(2020, 9, 1), 471, 1285881, 5319829, 9519318)
+    ('Retail store', datetime.date(2020, 10, 1), 181, 1516607, 6005488, 9606695)
+fp user_id overall [min, max]: (1000138, 9999858)
+orphans with user_id < min fp user_id: 0
+orphans with user_id > max fp user_id: 0
+
+-- venue coverage: retail venues in pu never seen in fp --
+[(55, 14)]
+retail pu rows at venues never in fp: (161, 128)
+restaurant venues in pu / never in fp: (1422, 82)
+orphan retail rows at venues present in fp as retail venues: 7569
+distinct retail venues in fp: 47

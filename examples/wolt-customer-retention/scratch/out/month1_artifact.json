@@ -1,0 +1,122 @@
+{
+ "month1_by_first_purchase_day_band": [
+  {
+   "line": "Restaurant",
+   "band": "01-10",
+   "users": 11147,
+   "month1": 0.330044
+  },
+  {
+   "line": "Restaurant",
+   "band": "11-20",
+   "users": 20403,
+   "month1": 0.242121
+  },
+  {
+   "line": "Restaurant",
+   "band": "21-31",
+   "users": 16405,
+   "month1": 0.160073
+  },
+  {
+   "line": "Retail store",
+   "band": "01-10",
+   "users": 74,
+   "month1": 0.540541
+  },
+  {
+   "line": "Retail store",
+   "band": "11-20",
+   "users": 136,
+   "month1": 0.330882
+  },
+  {
+   "line": "Retail store",
+   "band": "21-31",
+   "users": 101,
+   "month1": 0.257426
+  }
+ ],
+ "early_return_rows_by_calendar_side": {
+  "same_month_1_7d": 935,
+  "next_month_1_7d": 0,
+  "next_month_8_14d": 393,
+  "next_month_15_21d": 1716,
+  "next_month_22_28d": 3562
+ },
+ "late_month_starters_day24plus_return_within_7d": {
+  "users": 9980,
+  "rate": 0.0
+ },
+ "next_month_purchase_min_gap_days_and_p1": [
+  10,
+  14.0
+ ],
+ "month2_by_first_purchase_day_band_control": [
+  {
+   "line": "Restaurant",
+   "band": "01-10",
+   "users": 7296,
+   "month2": 0.335663
+  },
+  {
+   "line": "Restaurant",
+   "band": "11-20",
+   "users": 14711,
+   "month2": 0.333356
+  },
+  {
+   "line": "Restaurant",
+   "band": "21-31",
+   "users": 13568,
+   "month2": 0.336306
+  },
+  {
+   "line": "Retail store",
+   "band": "01-10",
+   "users": 43,
+   "month2": 0.44186
+  },
+  {
+   "line": "Retail store",
+   "band": "11-20",
+   "users": 100,
+   "month2": 0.5
+  },
+  {
+   "line": "Retail store",
+   "band": "21-31",
+   "users": 79,
+   "month2": 0.443038
+  }
+ ],
+ "return_rate_by_days_since_first_by_band": [
+  {
+   "band": "01-10",
+   "users": 11221,
+   "d1_7": 0.0,
+   "d8_14": 0.012298,
+   "d15_21": 0.078603,
+   "d29_35": 0.101595,
+   "month0": 0.135549
+  },
+  {
+   "band": "11-20",
+   "users": 20539,
+   "d1_7": 0.020741,
+   "d8_14": 0.05604,
+   "d15_21": 0.059789,
+   "d29_35": 0.072837,
+   "month0": 0.077901
+  },
+  {
+   "band": "21-31",
+   "users": 16506,
+   "d1_7": 0.015449,
+   "d8_14": 0.014419,
+   "d15_21": 0.016115,
+   "d29_35": 0.105901,
+   "month0": 0.019023
+  }
+ ]
+}

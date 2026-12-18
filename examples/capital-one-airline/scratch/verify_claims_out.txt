@@ -1,0 +1,19 @@
+[Document bottomline] Allocate the five dedicated $90M aircraft to four high-conviction non-fortress point-to-point routes — PHX–SAN, HNL–KOA,
+  numbers: $90M [weak match (<3 sig figs)]; $21.46M [unmatched/derived — check instrument]; $85.85M [unmatched/derived — check instrument]; 4.91 [matched scratch]; −32.2 [matched scratch]; 65.0 [matched scratch]; 1.49 [matched scratch]; 2.30 [matched scratch]; 65 [weak match (<3 sig figs)]; $240 [matched scratch]; $162 [matched scratch]; $266 [matched scratch]; $150 [matched scratch]; $395 [matched scratch]; 72.0 [matched scratch]; $3,000 [matched scratch]; 96.5 [matched scratch]; $11 [weak match (<3 sig figs)]; 5 [weak match (<3 sig figs)]
+  quantifiers: exact
+[Document rec] Recommendation Call Launch PHX–SAN , HNL–KOA , SMF–SNA , HNL–OGG (four firm picks) and MCI–PHX (labelled close call for 
+  numbers: 5 [weak match (<3 sig figs)]; 200 [matched scratch]; $450M [unmatched/derived — check instrument]; 3 [weak match (<3 sig figs)]; $21.46M [unmatched/derived — check instrument]; $85.85M [unmatched/derived — check instrument]; $0.62 [weak match (<3 sig figs)]; 85.3 [matched scratch]; 78.1 [matched scratch]; 1.04 [matched scratch]; 2.69 [matched scratch]; 3,732 [matched scratch]; 7,587 [matched scratch]; 5.02 [matched scratch]; $1.18 [matched scratch]; 4.91 [matched scratch]; 1 [weak match (<3 sig figs)]; 65.0 [matched scratch]; 2 [weak match (<3 sig figs)]; 2.30 [matched scratch]; 50 [weak match (<3 sig figs)]; 3 [weak match (<3 sig figs)]; −19 [weak match (<3 sig figs)]; −33 [weak match (<3 sig figs)]; 4 [weak match (<3 sig figs)]; 5 [weak match (<3 sig figs)]; $11 [weak match (<3 sig figs)]; $115M [unmatched/derived — check instrument]; 6.7 [weak match (<3 sig figs)]; $240 [matched scratch]; $162 [matched scratch]; $266 [matched scratch]; $150 [matched scratch]; $395 [matched scratch]; 46 [weak match (<3 sig figs)]; 60 [weak match (<3 sig figs)]; 72.0 [matched scratch]; $3,000 [matched scratch]; 96.5 [matched scratch]; $11 [weak match (<3 sig figs)]; 5 [weak match (<3 sig figs)]; 90 [weak match (<3 sig figs)]; 6 [weak match (<3 sig figs)]
+  quantifiers: all, firm, None
+[Document h2] Q1: High-frequency trunk corridors lead Q1 volume, but most deliver thin margins and weak punctuality
+  quantifiers: most
+[Document subclaim] Top 10 busiest routes flew 2,297–4,170 completed round trips in Q1 2019, yet averaged $8,382/RT profit and 75.9% on-time
+  numbers: 10 [weak match (<3 sig figs)]; 2,297 [matched scratch]; 4,170 [matched scratch]; $8,382 [matched scratch]; 75.9 [matched scratch]; 10 [weak match (<3 sig figs)]
+  quantifiers: most, only
+[Document caption] Top 10 busiest U.S. domestic round-trip routes, Q1 2019 (excluding canceled flights)
+  numbers: 10 [weak match (<3 sig figs)]
+[Document chart] Q1 2019 operating profit by route — Top 10 ($M)
+  numbers: 10 [weak match (<3 sig figs)]
+[Document chart] 1-aircraft quarterly profit ($M) vs. Q1 on-time performance (%)
+  numbers: 1 [weak match (<3 sig figs)]
+[Document chart] Calendar years to recover $90M upfront aircraft cost by scenario
+  numbers: $90M [weak match (<3 sig figs)]

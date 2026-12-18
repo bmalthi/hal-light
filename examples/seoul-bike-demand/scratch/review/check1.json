@@ -1,0 +1,121 @@
+{
+ "n_hours": 5938,
+ "WAPE": {
+  "B1": 0.2868,
+  "M3c": 0.1805,
+  "M3s": 0.2145,
+  "M2d_perfect": 0.2158,
+  "M2d_good": 0.2134,
+  "M2d_fair": 0.2306
+ },
+ "bias": {
+  "B1": -0.0342,
+  "M3c": -0.0505,
+  "M3s": -0.0679,
+  "M2d_perfect": -0.035,
+  "M2d_good": -0.05,
+  "M2d_fair": -0.0721
+ },
+ "weeks_beating_B1": {
+  "M3c": 36,
+  "M3s": 32,
+  "M2d_perfect": 31,
+  "M2d_good": 32,
+  "M2d_fair": 32
+ },
+ "n_weeks": 39,
+ "WAPE_workday_peak": {
+  "B1": 0.2698,
+  "M3c": 0.1839,
+  "M3s": 0.2165,
+  "M2d_perfect": 0.2029,
+  "M2d_good": 0.1962,
+  "M2d_fair": 0.2221
+ },
+ "WAPE_rainy_days": {
+  "B1": 0.5009,
+  "M3c": 0.3009,
+  "M3s": 0.3649,
+  "M2d_perfect": 0.4458,
+  "M2d_good": 0.4222,
+  "M2d_fair": 0.4238
+ },
+ "n_rainy_day_hours": 1865,
+ "workday18_by_month": {
+  "2017-12": {
+   "mean": 564,
+   "p90": 797,
+   "n": 19
+  },
+  "2018-01": {
+   "mean": 447,
+   "p90": 637,
+   "n": 22
+  },
+  "2018-02": {
+   "mean": 601,
+   "p90": 842,
+   "n": 18
+  },
+  "2018-03": {
+   "mean": 1386,
+   "p90": 1839,
+   "n": 21
+  },
+  "2018-04": {
+   "mean": 2039,
+   "p90": 2588,
+   "n": 20
+  },
+  "2018-05": {
+   "mean": 2425,
+   "p90": 3142,
+   "n": 20
+  },
+  "2018-06": {
+   "mean": 2710,
+   "p90": 3405,
+   "n": 20
+  },
+  "2018-07": {
+   "mean": 2390,
+   "p90": 3011,
+   "n": 22
+  },
+  "2018-08": {
+   "mean": 1989,
+   "p90": 2780,
+   "n": 22
+  },
+  "2018-09": {
+   "mean": 2709,
+   "p90": 3269,
+   "n": 15
+  },
+  "2018-10": {
+   "mean": 2340,
+   "p90": 2730,
+   "n": 19
+  },
+  "2018-11": {
+   "mean": 1750,
+   "p90": 2260,
+   "n": 20
+  }
+ },
+ "workday18_2017-12-01..14_mean": 644,
+ "workday18_2018-11-17..30_mean": 1632,
+ "temp_mean_dec2017_first2wk_vs_nov2018_last2wk": [
+  -2.5,
+  4.7
+ ],
+ "M3_backtest_days_evaluated": 242,
+ "M3_bias_trigger_breach_days": 14,
+ "M3_bias_trigger_episodes": 7,
+ "M3_wape_trigger_breach_days": 14,
+ "M3_wape_trigger_episodes": 6,
+ "M3_any_trigger_breach_days": 25,
+ "rolling7_windows_spanning_gt7_calendar_days": 60,
+ "rolling7_max_calendar_span": 15,
+ "days_with_lt24_hours_in_basis": 2
+}

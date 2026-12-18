@@ -1,0 +1,349 @@
+{
+ "a_retail_vs_restaurant_by_k": {
+  "1": {
+   "cells": 6,
+   "cells_retail_higher_any": 6,
+   "cells_retail_higher_same": 1,
+   "retail_std_to_restaurant_mix_any": 0.357267,
+   "restaurant_pooled_any": 0.244235,
+   "retail_std_to_restaurant_mix_same": 0.174435,
+   "restaurant_pooled_same": 0.243102,
+   "min_gap_any": 0.015432,
+   "max_gap_any": 0.160956
+  },
+  "2": {
+   "cells": 6,
+   "cells_retail_higher_any": 6,
+   "cells_retail_higher_same": 1,
+   "retail_std_to_restaurant_mix_any": 0.439201,
+   "restaurant_pooled_any": 0.321461,
+   "retail_std_to_restaurant_mix_same": 0.234029,
+   "restaurant_pooled_same": 0.320832,
+   "min_gap_any": 0.021587,
+   "max_gap_any": 0.200137
+  },
+  "3": {
+   "cells": 5,
+   "cells_retail_higher_any": 5,
+   "cells_retail_higher_same": 0,
+   "retail_std_to_restaurant_mix_any": 0.345598,
+   "restaurant_pooled_any": 0.297686,
+   "retail_std_to_restaurant_mix_same": 0.168178,
+   "restaurant_pooled_same": 0.297245,
+   "min_gap_any": 0.008664,
+   "max_gap_any": 0.123324
+  },
+  "4": {
+   "cells": 4,
+   "cells_retail_higher_any": 3,
+   "cells_retail_higher_same": 0,
+   "retail_std_to_restaurant_mix_any": 0.284859,
+   "restaurant_pooled_any": 0.26481,
+   "retail_std_to_restaurant_mix_same": 0.122925,
+   "restaurant_pooled_same": 0.264305,
+   "min_gap_any": -0.001639,
+   "max_gap_any": 0.078971
+  },
+  "5": {
+   "cells": 3,
+   "cells_retail_higher_any": 2,
+   "cells_retail_higher_same": 0,
+   "retail_std_to_restaurant_mix_any": 0.261325,
+   "restaurant_pooled_any": 0.244414,
+   "retail_std_to_restaurant_mix_same": 0.082966,
+   "restaurant_pooled_same": 0.244014,
+   "min_gap_any": -0.073152,
+   "max_gap_any": 0.133819
+  },
+  "6": {
+   "cells": 2,
+   "cells_retail_higher_any": 2,
+   "cells_retail_higher_same": 0,
+   "retail_std_to_restaurant_mix_any": 0.243292,
+   "restaurant_pooled_any": 0.216785,
+   "retail_std_to_restaurant_mix_same": 0.082797,
+   "restaurant_pooled_same": 0.216603,
+   "min_gap_any": 0.009485,
+   "max_gap_any": 0.036532
+  },
+  "7": {
+   "cells": 1,
+   "cells_retail_higher_any": 1,
+   "cells_retail_higher_same": 0,
+   "retail_std_to_restaurant_mix_any": 0.186047,
+   "restaurant_pooled_any": 0.179846,
+   "retail_std_to_restaurant_mix_same": 0.023256,
+   "restaurant_pooled_same": 0.179478,
+   "min_gap_any": 0.006201,
+   "max_gap_any": 0.006201
+  }
+ },
+ "a_sign_test_any": {
+  "cells": 27,
+  "retail_higher": 25,
+  "one_sided_p": 2.823770046234131e-06
+ },
+ "a_sign_test_same": {
+  "cells": 27,
+  "retail_higher": 2
+ },
+ "b_venue_relabel_pooled_k1_3": [
+  {
+   "line": "Restaurant",
+   "k": 1,
+   "users": 62667,
+   "retained": 15308,
+   "rate": 0.244275
+  },
+  {
+   "line": "Restaurant",
+   "k": 2,
+   "users": 66820,
+   "retained": 21480,
+   "rate": 0.321461
+  },
+  {
+   "line": "Restaurant",
+   "k": 3,
+   "users": 54440,
+   "retained": 16205,
+   "rate": 0.297667
+  },
+  {
+   "line": "Retail store",
+   "k": 1,
+   "users": 390,
+   "retained": 139,
+   "rate": 0.35641
+  },
+  {
+   "line": "Retail store",
+   "k": 2,
+   "users": 415,
+   "retained": 180,
+   "rate": 0.433735
+  },
+  {
+   "line": "Retail store",
+   "k": 3,
+   "users": 326,
+   "retained": 112,
+   "rate": 0.343558
+  }
+ ],
+ "b_users_relabelled": 12,
+ "b_retail_cohort_size_after_relabel": 435,
+ "c_rolling_30d": [
+  {
+   "line": "Restaurant",
+   "users": 36697,
+   "days_1_30": 0.12407,
+   "days_31_60": 0.308745
+  },
+  {
+   "line": "Retail store",
+   "users": 229,
+   "days_1_30": 0.135371,
+   "days_31_60": 0.462882
+  }
+ ],
+ "c_repeat_purchases_by_week_after_first": {
+  "1": 621,
+  "2": 1302,
+  "3": 2132,
+  "4": 3039,
+  "5": 4582,
+  "6": 6401,
+  "7": 6770,
+  "8": 7266,
+  "9": 7985,
+  "10": 8839
+ },
+ "d_sep_vs_oct": [
+  {
+   "line": "Restaurant",
+   "cohort": "2020-03-01",
+   "sep_k": 6,
+   "sep": 0.269584,
+   "oct": 0.179846
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-04-01",
+   "sep_k": 5,
+   "sep": 0.267706,
+   "oct": 0.185691
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-05-01",
+   "sep_k": 4,
+   "sep": 0.274366,
+   "oct": 0.182243
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-06-01",
+   "sep_k": 3,
+   "sep": 0.303499,
+   "oct": 0.192607
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-07-01",
+   "sep_k": 2,
+   "sep": 0.31686,
+   "oct": 0.232832
+  },
+  {
+   "line": "Restaurant",
+   "cohort": "2020-08-01",
+   "sep_k": 1,
+   "sep": 0.243538,
+   "oct": 0.230291
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-03-01",
+   "sep_k": 6,
+   "sep": 0.27907,
+   "oct": 0.186047
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-04-01",
+   "sep_k": 5,
+   "sep": 0.283951,
+   "oct": 0.222222
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-05-01",
+   "sep_k": 4,
+   "sep": 0.272727,
+   "oct": 0.109091
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-06-01",
+   "sep_k": 3,
+   "sep": 0.389831,
+   "oct": 0.20339
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-07-01",
+   "sep_k": 2,
+   "sep": 0.443182,
+   "oct": 0.25
+  },
+  {
+   "line": "Retail store",
+   "cohort": "2020-08-01",
+   "sep_k": 1,
+   "sep": 0.404494,
+   "oct": 0.348315
+  }
+ ],
+ "d_restaurant_cohorts_oct_below_sep": 6,
+ "d_restaurant_cohorts_with_both": 6,
+ "d_purchases_per_day_by_month": {
+  "2020-04-01": 387.5,
+  "2020-05-01": 620.4,
+  "2020-06-01": 1032.0,
+  "2020-07-01": 1211.7,
+  "2020-08-01": 1568.2,
+  "2020-09-01": 1887.0,
+  "2020-10-01": 987.2
+ },
+ "d_pooled_excl_october": {
+  "Restaurant|1": {
+   "users": 58663,
+   "rate": 0.2483
+  },
+  "Restaurant|2": {
+   "users": 54440,
+   "rate": 0.3422
+  },
+  "Restaurant|3": {
+   "users": 41611,
+   "rate": 0.3177
+  },
+  "Restaurant|4": {
+   "users": 32494,
+   "rate": 0.2851
+  },
+  "Restaurant|5": {
+   "users": 22008,
+   "rate": 0.274
+  },
+  "Restaurant|6": {
+   "users": 8157,
+   "rate": 0.2696
+  },
+  "Retail store|1": {
+   "users": 372,
+   "rate": 0.3683
+  },
+  "Retail store|2": {
+   "users": 326,
+   "rate": 0.4571
+  },
+  "Retail store|3": {
+   "users": 238,
+   "rate": 0.3739
+  },
+  "Retail store|4": {
+   "users": 179,
+   "rate": 0.3073
+  },
+  "Retail store|5": {
+   "users": 124,
+   "rate": 0.3306
+  },
+  "Retail store|6": {
+   "users": 43,
+   "rate": 0.2791
+  }
+ },
+ "e_retail_cell_users_min_max": [
+  20,
+  89
+ ],
+ "e_retail_ci_halfwidth_any_median_max": [
+  0.114378,
+  0.178422
+ ],
+ "e_restaurant_ci_halfwidth_any_median_max": [
+  0.008334,
+  0.012032
+ ],
+ "e_retail_mde_two_cohorts_n60_p35": 0.244,
+ "f_orphan_retail_first_seen_per_day": {
+  "2020-04-01": 28.3,
+  "2020-05-01": 24.1,
+  "2020-06-01": 15.8,
+  "2020-07-01": 11.3,
+  "2020-08-01": 14.7,
+  "2020-09-01": 16.0,
+  "2020-10-01": 6.0
+ },
+ "f_retail_first_purchases_per_day": {
+  "2020-03-01": 2.1,
+  "2020-04-01": 2.7,
+  "2020-05-01": 1.8,
+  "2020-06-01": 2.0,
+  "2020-07-01": 2.8,
+  "2020-08-01": 2.9,
+  "2020-09-01": 1.0
+ },
+ "f_orphan_retail_users_rows_totalretailrows": [
+  2976,
+  7690,
+  10358
+ ],
+ "f_orphan_users_rows_all": [
+  3311,
+  10145
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "n_hours_common": 5938,
+ "M3": {
+  "n_days_with_7d_value": 243,
+  "bias7_band": [
+   -0.19907930010435393,
+   0.09684938895922447
+  ],
+  "bias7_median": -0.05437073702157913,
+  "bias7_breach_days": 14,
+  "bias7_episodes": [
+   4,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "wape7_median": 0.18293157705962157,
+  "wape7_p95": 0.30978231684503654,
+  "wape7_max": 0.3858791687538638,
+  "wape7_breach_days": 13,
+  "wape7_episodes": [
+   3,
+   2,
+   1,
+   1,
+   1,
+   4,
+   1
+  ],
+  "cov28_median": 0.9345238095238095,
+  "cov28_p5": 0.8493589743589743,
+  "cov28_min": 0.8395061728395061,
+  "cov28_episodes_below_p5": [
+   4,
+   4,
+   1,
+   1,
+   1
+  ],
+  "rule": {
+   "bias_persist_days": 5,
+   "wape_persist_days": 5,
+   "backtest_false_alarms_under_rule": 0,
+   "note": "persistence = longest backtest breach episode + 1 day, so the rule never fired in the backtest by construction"
+  }
+ },
+ "B1": {
+  "n_days_with_7d_value": 243,
+  "bias7_band": [
+   -0.3738232557307386,
+   0.36244915899430363
+  ],
+  "bias7_median": -0.062242085448358436,
+  "bias7_breach_days": 14,
+  "bias7_episodes": [
+   7,
+   5,
+   1,
+   1
+  ],
+  "wape7_median": 0.2953308403616248,
+  "wape7_p95": 0.5228156089318068,
+  "wape7_max": 0.9352939718515416,
+  "wape7_breach_days": 13,
+  "wape7_episodes": [
+   1,
+   1,
+   2,
+   1,
+   1,
+   5,
+   2
+  ],
+  "cov28_median": 0.9535256410256411,
+  "cov28_p5": 0.8830128205128205,
+  "cov28_min": 0.8621794871794872,
+  "cov28_episodes_below_p5": [
+   1,
+   7,
+   2
+  ],
+  "rule": {
+   "bias_persist_days": 8,
+   "wape_persist_days": 6,
+   "backtest_false_alarms_under_rule": 0,
+   "note": "persistence = longest backtest breach episode + 1 day, so the rule never fired in the backtest by construction"
+  }
+ },
+ "half_boundary": "folds starting >= 2018-07-30",
+ "wape_selection": {
+  "B1": 0.3214499877751943,
+  "M1": 0.4105984089167363,
+  "M1a": 0.45630172046112355,
+  "M2": 0.1926314334028548,
+  "M2a": 0.2251253759147419,
+  "M3": 0.20457899372799845,
+  "M3a": 0.2890080484198238
+ },
+ "wape_confirmation": {
+  "B1": 0.23922485581702554,
+  "M1": 0.2715479561053405,
+  "M1a": 0.2890639096495037,
+  "M2": 0.15410430865349822,
+  "M2a": 0.15034872919971176,
+  "M3": 0.14736307245650232,
+  "M3a": 0.16424384372669212
+ },
+ "confirmation_fold_wins": {
+  "M3_beats_B1": 16,
+  "M3_beats_M3a": 13,
+  "n": 18
+ },
+ "p90_coverage_common": {
+  "B1": {
+   "n_common": 5938,
+   "n_banded": 5602,
+   "coverage_banded": 0.9534094966083542,
+   "coverage_workday_peak_banded": 0.9385416666666667,
+   "coverage_offpeak_banded": 0.9564842740198191
+  },
+  "M3": {
+   "n_common": 5938,
+   "n_banded": 5602,
+   "coverage_banded": 0.9302034987504463,
+   "coverage_workday_peak_banded": 0.8979166666666667,
+   "coverage_offpeak_banded": 0.9368806548901336
+  }
+ },
+ "fleet_signal": {
+  "trailing28_workday18_p90_asof_2018-11-30": 2171.3,
+  "trailing28_workday18_p90_asof_2018-02-28": 842.4000000000001,
+  "weekly_pct_change": {
+   "p5": -0.09216500823546601,
+   "p50": 0.001213590414607446,
+   "p95": 0.23702139284319962,
+   "abs_p90": 0.13516876091559643,
+   "n_weeks": 50
+  },
+  "monthly_workday18_p90": {
+   "2017-12": 797,
+   "2018-01": 637,
+   "2018-02": 842,
+   "2018-03": 1839,
+   "2018-04": 2588,
+   "2018-05": 3142,
+   "2018-06": 3405,
+   "2018-07": 3011,
+   "2018-08": 2780,
+   "2018-09": 3269,
+   "2018-10": 2730,
+   "2018-11": 2260
+  }
+ }
+}

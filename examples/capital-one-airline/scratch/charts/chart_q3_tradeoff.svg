@@ -1,0 +1,138 @@
+<svg class="viz-chart viz-q3-tradeoff" viewBox="0 0 680 410" width="100%" role="img" aria-label="1-aircraft quarterly profit versus Q1 on-time performance across 64 deep-O&amp;D routes" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .viz-q3-tradeoff { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .viz-q3-tradeoff .t { font-size: 13.5px; font-weight: 700; fill: #0b0b0b; }
+  .viz-q3-tradeoff .st { font-size: 11px; fill: #52514e; }
+  .viz-q3-tradeoff .ax { font-size: 10.5px; fill: #52514e; font-variant-numeric: tabular-nums; }
+  .viz-q3-tradeoff .ax-lbl { font-size: 11px; fill: #52514e; font-weight: 600; }
+  .viz-q3-tradeoff .lbl { font-size: 10.5px; fill: #0b0b0b; font-weight: 600; }
+  .viz-q3-tradeoff .lbl-m { font-size: 10px; fill: #52514e; }
+  .viz-q3-tradeoff .leg { font-size: 10.5px; fill: #52514e; }
+</style>
+<rect x="0" y="0" width="680" height="410" fill="#ffffff"/>
+<text x="16" y="20" class="t">1-aircraft quarterly profit ($M) vs. Q1 on-time performance (%)</text>
+<text x="16" y="36" class="st">64 deep-demand non-FAA-Level-3 routes (65% LF, challenger fares) plus hub &amp; scale contrasts</text>
+<circle cx="22" cy="53" r="5" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text x="31" y="56" class="leg">Recommended 5</text>
+<circle cx="142" cy="53" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="151" y="56" class="leg">Key swap-ins</text>
+<circle cx="244" cy="53" r="4" fill="#898781" fill-opacity="0.55"/>
+<text x="253" y="56" class="leg">Other eligible (n=55)</text>
+<circle cx="386" cy="53" r="4.5" fill="#ffffff" stroke="#898781" stroke-width="1.8"/>
+<text x="395" y="56" class="leg">Excluded contrast (pooled → challenger)</text>
+<line x1="58" y1="330.9" x2="652" y2="330.9" stroke="#c3c2b7" stroke-width="1.2"/>
+<text x="50" y="334.4" class="ax" text-anchor="end">$0M</text>
+<line x1="58" y1="268.7" x2="652" y2="268.7" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="272.2" class="ax" text-anchor="end">$2M</text>
+<line x1="58" y1="206.6" x2="652" y2="206.6" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="210.1" class="ax" text-anchor="end">$4M</text>
+<line x1="58" y1="144.4" x2="652" y2="144.4" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="147.9" class="ax" text-anchor="end">$6M</text>
+<line x1="58" y1="82.2" x2="652" y2="82.2" stroke="#e1e0d9" stroke-width="1"/>
+<text x="50" y="85.7" class="ax" text-anchor="end">$8M</text>
+<line x1="124.0" y1="362" x2="124.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="124.0" y="379" class="ax" text-anchor="middle">78%</text>
+<line x1="256.0" y1="362" x2="256.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="256.0" y="379" class="ax" text-anchor="middle">82%</text>
+<line x1="388.0" y1="362" x2="388.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="388.0" y="379" class="ax" text-anchor="middle">86%</text>
+<line x1="520.0" y1="362" x2="520.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="520.0" y="379" class="ax" text-anchor="middle">90%</text>
+<line x1="652.0" y1="362" x2="652.0" y2="366" stroke="#c3c2b7" stroke-width="1"/>
+<text x="652.0" y="379" class="ax" text-anchor="middle">94%</text>
+<line x1="58" y1="362" x2="652" y2="362" stroke="#c3c2b7" stroke-width="1"/>
+<text x="355.0" y="400" class="ax-lbl" text-anchor="middle">Q1 2019 On-Time Performance (% flights &lt;=15 min delay)</text>
+<text x="15" y="219.0" class="ax-lbl" text-anchor="middle" transform="rotate(-90 15 219.0)">1-Aircraft Qtr Profit ($M)</text>
+<line x1="127.3" y1="76" x2="127.3" y2="362" stroke="#898781" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="131.3" y="87" class="lbl-m" text-anchor="start">78.1% OTP screen</text>
+<circle cx="230.3" cy="302.4" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="265.3" cy="320.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="540.8" cy="226.4" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="182.3" cy="326.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="339.6" cy="326.4" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="363.7" cy="295.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="288.7" cy="323.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="338.4" cy="260.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="240.8" cy="268.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="243.1" cy="330.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.6" cy="328.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="331.2" cy="259.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="219.0" cy="319.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="227.0" cy="273.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="328.3" cy="296.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="310.2" cy="326.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="184.5" cy="310.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="205.0" cy="326.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="580.5" cy="221.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="194.1" cy="308.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="171.9" cy="319.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="297.0" cy="311.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="168.3" cy="294.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="159.0" cy="311.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.4" cy="277.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="231.5" cy="291.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="141.7" cy="308.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="148.5" cy="323.6" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.2" cy="314.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="338.1" cy="275.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="242.0" cy="310.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="385.4" cy="255.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="271.7" cy="272.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="261.6" cy="284.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="193.8" cy="287.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="161.9" cy="326.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.3" cy="275.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="127.7" cy="329.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="320.9" cy="316.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="138.3" cy="325.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="131.0" cy="255.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="276.1" cy="319.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="214.4" cy="317.7" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="349.0" cy="313.8" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="434.5" cy="304.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="323.8" cy="298.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="129.3" cy="302.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="289.5" cy="321.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="243.4" cy="327.5" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="146.3" cy="303.3" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="264.0" cy="299.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="220.2" cy="296.0" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="184.7" cy="280.9" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="169.4" cy="309.2" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<circle cx="158.4" cy="309.1" r="3.6" fill="#898781" fill-opacity="0.45" stroke="#ffffff" stroke-width="1"/>
+<line x1="421.7" y1="95.8" x2="421.7" y2="209.6" stroke="#898781" stroke-width="1.3" stroke-dasharray="3,2"/>
+<path d="M 418.5,206.6 L 421.7,211.1 L 424.9,206.6" fill="none" stroke="#898781" stroke-width="1.3"/>
+<circle cx="421.7" cy="91.8" r="4.2" fill="#ffffff" stroke="#898781" stroke-width="1.6"/>
+<circle cx="421.7" cy="214.6" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="244.8" y1="207.9" x2="244.8" y2="338.6" stroke="#898781" stroke-width="1.3" stroke-dasharray="3,2"/>
+<path d="M 241.6,335.6 L 244.8,340.1 L 248.0,335.6" fill="none" stroke="#898781" stroke-width="1.3"/>
+<circle cx="244.8" cy="203.9" r="4.2" fill="#ffffff" stroke="#898781" stroke-width="1.6"/>
+<circle cx="244.8" cy="343.6" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="137.8" y1="295.0" x2="137.8" y2="317.2" stroke="#898781" stroke-width="1.3" stroke-dasharray="3,2"/>
+<path d="M 134.6,314.2 L 137.8,318.7 L 141.0,314.2" fill="none" stroke="#898781" stroke-width="1.3"/>
+<circle cx="137.8" cy="291.0" r="4.2" fill="#ffffff" stroke="#898781" stroke-width="1.6"/>
+<circle cx="137.8" cy="322.2" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="1.5"/>
+<text x="429.7" y="94.8" class="lbl-m" text-anchor="start">ATL–RDU pooled ($7.7M)</text>
+<text x="413.7" y="217.6" class="lbl-m" text-anchor="end">ATL–RDU at WN ($3.7M)</text>
+<text x="240.8" y="194.9" class="lbl-m" text-anchor="end">ATL–MSP pooled ($4.1M)</text>
+<text x="252.8" y="347.1" class="lbl-m" text-anchor="start">ATL–MSP at WN (-$0.4M)</text>
+<text x="145.8" y="325.2" class="lbl-m" text-anchor="start">JFK–LAX ($0.3M / 80 yrs)</text>
+<circle cx="155.5" cy="246.5" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="163.5" y="249.5" class="lbl-m" text-anchor="start">OAK–SNA ($2.7M)</text>
+<circle cx="429.6" cy="252.1" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="437.6" y="255.6" class="lbl-m" text-anchor="start">ATL–TPA ($2.5M)</text>
+<circle cx="303.1" cy="253.0" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="311.1" y="246.0" class="lbl-m" text-anchor="start">AUS–PHX ($2.5M)</text>
+<circle cx="211.2" cy="258.5" r="5.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1.8"/>
+<text x="219.2" y="272.5" class="lbl-m" text-anchor="start">PHX–SNA ($2.3M; $5.1M paid)</text>
+<circle cx="261.1" cy="141.0" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="270.1" y="145.0" class="lbl" text-anchor="start">PHX–SAN ($6.1M)</text>
+<circle cx="574.5" cy="191.9" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="564.5" y="183.9" class="lbl" text-anchor="end">HNL–KOA ($4.5M)</text>
+<circle cx="274.1" cy="203.6" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="283.1" y="197.6" class="lbl" text-anchor="start">SMF–SNA ($4.1M)</text>
+<circle cx="567.1" cy="210.2" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="557.1" y="224.2" class="lbl" text-anchor="end">HNL–OGG ($3.9M)</text>
+<circle cx="145.7" cy="240.6" r="6.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="154.7" y="231.6" class="lbl" text-anchor="start">MCI–PHX ($2.9M*)</text>
+</svg>

@@ -1,0 +1,97 @@
+fp part1 [min,max] (1, 31) part2 (3, 9) part3 (20, 20) distinct parts (31, 7, 1)
+pu part1 [min,max] (1, 31) part2 (4, 10) part3 (20, 20) distinct parts (31, 7, 1)
+fp parse failures dd.mm.yy: 0
+fp range: (datetime.date(2020, 3, 12), datetime.date(2020, 9, 21))
+fp rows & distinct days per month:
+    (datetime.date(2020, 3, 1), 8200, 20, datetime.date(2020, 3, 12), datetime.date(2020, 3, 31))
+    (datetime.date(2020, 4, 1), 13932, 30, datetime.date(2020, 4, 1), datetime.date(2020, 4, 30))
+    (datetime.date(2020, 5, 1), 10541, 31, datetime.date(2020, 5, 1), datetime.date(2020, 5, 31))
+    (datetime.date(2020, 6, 1), 9176, 30, datetime.date(2020, 6, 1), datetime.date(2020, 6, 30))
+    (datetime.date(2020, 7, 1), 12917, 31, datetime.date(2020, 7, 1), datetime.date(2020, 7, 31))
+    (datetime.date(2020, 8, 1), 12469, 31, datetime.date(2020, 8, 1), datetime.date(2020, 8, 31))
+    (datetime.date(2020, 9, 1), 4022, 21, datetime.date(2020, 9, 1), datetime.date(2020, 9, 21))
+pu parse failures dd.mm.yy: 0
+pu range: (datetime.date(2020, 4, 21), datetime.date(2020, 10, 31))
+pu rows & distinct days per month:
+    (datetime.date(2020, 4, 1), 3875, 10, datetime.date(2020, 4, 21), datetime.date(2020, 4, 30))
+    (datetime.date(2020, 5, 1), 19231, 31, datetime.date(2020, 5, 1), datetime.date(2020, 5, 31))
+    (datetime.date(2020, 6, 1), 30960, 30, datetime.date(2020, 6, 1), datetime.date(2020, 6, 30))
+    (datetime.date(2020, 7, 1), 37563, 31, datetime.date(2020, 7, 1), datetime.date(2020, 7, 31))
+    (datetime.date(2020, 8, 1), 48615, 31, datetime.date(2020, 8, 1), datetime.date(2020, 8, 31))
+    (datetime.date(2020, 9, 1), 56611, 30, datetime.date(2020, 9, 1), datetime.date(2020, 9, 30))
+    (datetime.date(2020, 10, 1), 30602, 31, datetime.date(2020, 10, 1), datetime.date(2020, 10, 31))
+
+-- key overlap --
+fp purchase_id found in pu: 0
+pu users present in fp: 36433 of 39744
+pu rows whose user not in fp: 10145
+purchase_id overlap fp vs pu:  0
+fp users with >=1 pu row: 36433
+pu rows dated before user's first purchase: 0
+pu rows dated same day as first purchase: 39
+pu rows same day AND same venue as first purchase: 6
+pu rows same month as first purchase: 7247
+pu dup (user,date,venue,product_line) groups >1: (3803, 3980)
+venues with >1 product line in pu: 0
+venues with >1 product line across fp+pu: 11
+purchase_id contains user_id: 0
+fp product line x pu product line (user-level any):
+    ('Restaurant', 'Restaurant', 212934, 36107)
+    ('Restaurant', 'Retail store', 2048, 906)
+    ('Retail store', 'Restaurant', 1710, 217)
+    ('Retail store', 'Retail store', 620, 168)
+
+-- orphan purchase users (not in fp): first pu date by month --
+    (datetime.date(2020, 4, 1), 299)
+    (datetime.date(2020, 5, 1), 810)
+    (datetime.date(2020, 6, 1), 513)
+    (datetime.date(2020, 7, 1), 405)
+    (datetime.date(2020, 8, 1), 540)
+    (datetime.date(2020, 9, 1), 538)
+    (datetime.date(2020, 10, 1), 206)
+orphan users whose first pu is after 2020-09-21: 409
+
+-- daily pu rows around 2020-04-21 start, and daily fp rows around 2020-03-12 / 2020-09-21 --
+   pu (datetime.date(2020, 4, 21), 397)
+   pu (datetime.date(2020, 4, 22), 351)
+   pu (datetime.date(2020, 4, 23), 396)
+   pu (datetime.date(2020, 4, 24), 409)
+   pu (datetime.date(2020, 4, 25), 359)
+   pu (datetime.date(2020, 4, 26), 411)
+   pu (datetime.date(2020, 4, 27), 351)
+   pu (datetime.date(2020, 4, 28), 409)
+   pu (datetime.date(2020, 4, 29), 388)
+   pu (datetime.date(2020, 4, 30), 404)
+   fp (datetime.date(2020, 3, 12), 433)
+   fp (datetime.date(2020, 3, 13), 388)
+   fp (datetime.date(2020, 3, 14), 424)
+   fp (datetime.date(2020, 3, 15), 424)
+   fp (datetime.date(2020, 3, 16), 396)
+   fp (datetime.date(2020, 3, 17), 406)
+   fp (datetime.date(2020, 3, 18), 400)
+   fp (datetime.date(2020, 3, 19), 383)
+   fp (datetime.date(2020, 9, 13), 208)
+   fp (datetime.date(2020, 9, 14), 186)
+   fp (datetime.date(2020, 9, 15), 215)
+   fp (datetime.date(2020, 9, 16), 184)
+   fp (datetime.date(2020, 9, 17), 175)
+   fp (datetime.date(2020, 9, 18), 183)
+   fp (datetime.date(2020, 9, 19), 192)
+   fp (datetime.date(2020, 9, 20), 164)
+   fp (datetime.date(2020, 9, 21), 207)
+pu daily rows, last 10 days:
+   pu (datetime.date(2020, 10, 22), 946)
+   pu (datetime.date(2020, 10, 23), 964)
+   pu (datetime.date(2020, 10, 24), 946)
+   pu (datetime.date(2020, 10, 25), 933)
+   pu (datetime.date(2020, 10, 26), 939)
+   pu (datetime.date(2020, 10, 27), 924)
+   pu (datetime.date(2020, 10, 28), 897)
+   pu (datetime.date(2020, 10, 29), 939)
+   pu (datetime.date(2020, 10, 30), 939)
+   pu (datetime.date(2020, 10, 31), 895)
+
+-- venues whose product line differs between fp and pu: rows affected --
+[(893, 3312)]
+venues with >1 product line within fp: 11
+first-purchase same-day repeats per user (max pu rows on first day): 3

@@ -1,0 +1,132 @@
+=== 1. EXACT <$50 ROWS ON PHX-SNA, OAK-SNA, ATL-TPA, MCI-PHX ===
+
+PHX-SNA top <$50 rows:
+     ITIN_ID ORIGIN DESTINATION carr   pax  fare
+201914800545    PHX         SNA   WN 210.0  11.0
+201914933429    SNA         PHX   WN  23.0  11.0
+201914800543    PHX         SNA   WN  19.0  11.0
+201914800542    PHX         SNA   WN  11.0  11.0
+201911045407    SNA         PHX   AA   6.0  11.0
+201911045408    SNA         PHX   AA   5.0  11.0
+201911044589    SNA         PHX   AA   1.0  11.0
+201914800537    PHX         SNA   WN   1.0  11.0
+
+OAK-SNA top <$50 rows:
+     ITIN_ID ORIGIN DESTINATION carr   pax  fare
+201914931978    SNA         OAK   WN 170.0  11.0
+201914730798    OAK         SNA   WN   1.0  11.0
+201914737724    OAK         SNA   WN   1.0   5.0
+201914737652    OAK         SNA   WN   1.0  11.0
+201914931974    SNA         OAK   WN   1.0   5.0
+
+ATL-TPA top <$50 rows:
+     ITIN_ID ORIGIN DESTINATION carr   pax  fare
+201911610266    ATL         TPA   DL 227.0  11.0
+201912417688    TPA         ATL   DL  68.0  11.0
+201911610263    ATL         TPA   DL  17.0  11.0
+201912972921    TPA         ATL   NK  16.0  45.0
+201912853088    ATL         TPA   NK   9.0  42.0
+201912853095    ATL         TPA   NK   8.0  49.0
+201914955439    TPA         ATL   WN   6.0  11.0
+201912853080    ATL         TPA   NK   4.0  32.0
+
+MCI-PHX top <$50 rows:
+     ITIN_ID ORIGIN DESTINATION carr  pax  fare
+ 20191617205    MCI         PHX   AA 18.0  11.0
+201914629929    MCI         PHX   WN  3.0  11.0
+201914795840    PHX         MCI   WN  3.0  11.0
+ 20191617206    MCI         PHX   AA  3.0  11.0
+201914792059    PHX         MCI   WN  2.0  11.0
+ 20191617201    MCI         PHX   AA  2.0  11.0
+201914628444    MCI         PHX   WN  2.0  11.0
+201914632106    MCI         PHX   WN  1.0  11.0
+
+PHX-SAN top <$50 rows:
+     ITIN_ID ORIGIN DESTINATION carr  pax  fare
+201914797493    PHX         SAN   WN 21.0  11.0
+ 20191959325    SAN         PHX   AA  4.0  11.0
+ 20191959321    SAN         PHX   AA  2.0  11.0
+ 20191959319    SAN         PHX   AA  1.0  11.0
+ 20191959323    SAN         PHX   AA  1.0  11.0
+
+SMF-SNA top <$50 rows:
+     ITIN_ID ORIGIN DESTINATION carr  pax  fare
+201914935446    SNA         SMF   WN  9.0  11.0
+201914927033    SMF         SNA   WN  3.0  11.0
+201914915609    SMF         SNA   WN  1.0  11.0
+201914921448    SMF         SNA   WN  1.0  11.0
+
+System-wide <$50 RT ticket share by carrier (top 10 carriers):
+carr  tot_pax  pax_lt50  pax_award_exact  pct_lt50  pct_eq11
+  WN 295374.0   38926.0          38918.0     13.18     13.17
+  DL 186194.0   19555.0          18025.0     10.50      9.64
+  AA 176161.0   11727.0          11670.0      6.66      6.58
+  UA 124193.0   10286.0          10271.0      8.28      0.06
+  OO  68337.0    5066.0           4788.0      7.41      4.47
+  AS  55847.0    4883.0           4499.0      8.74      7.21
+  B6  55643.0    3781.0           3712.0      6.80      6.61
+  NK  50554.0   15573.0            290.0     30.80      0.57
+  G4  34884.0     685.0              NaN      1.96      0.00
+  F9  33777.0    5748.0            219.0     17.02      0.63
+  YX  28833.0    1635.0           1609.0      5.67      3.26
+  MQ  24533.0    1318.0           1315.0      5.37      5.30
+  OH  22273.0    1026.0           1025.0      4.61      4.58
+  9E  20290.0    1519.0           1400.0      7.49      6.88
+  YV  18114.0    1194.0           1193.0      6.59      3.37
+  HA  18073.0     789.0            789.0      4.37      4.12
+  QX  12951.0    1211.0           1132.0      9.35      8.00
+  EV   9214.0     607.0            607.0      6.59      0.16
+  CP   7611.0     595.0            559.0      7.82      7.28
+  G7   7342.0     443.0            423.0      6.03      3.39
+  SY   6474.0       5.0              NaN      0.08      0.00
+
+Check largest single-row PAX counts on PHX-SNA (all fares):
+     ITIN_ID ORIGIN DESTINATION carr   pax  fare
+201914800545    PHX         SNA   WN 210.0  11.0
+201914800794    PHX         SNA   WN 100.0 571.0
+201914800551    PHX         SNA   WN  70.0 167.0
+ 20191884830    PHX         SNA   AA  60.0 570.0
+201911045633    SNA         PHX   AA  53.0 570.0
+201914933532    SNA         PHX   WN  45.0 319.0
+201914933479    SNA         PHX   WN  38.0 243.0
+201914800709    PHX         SNA   WN  37.0 383.0
+201914800620    PHX         SNA   WN  35.0 270.0
+201914800563    PHX         SNA   WN  31.0 194.0
+201914933454    SNA         PHX   WN  28.0 205.0
+ 20191884639    PHX         SNA   AA  23.0 242.0
+
+=== 2. EXCLUDING SNA (SETTLEMENT AGREEMENT ADD SLOTS + CURFEW + 5,700FT RUNWAY) ===
+Base excluding SNA: ['PHX-SAN', 'HNL-KOA', 'HNL-OGG', 'MCI-PHX', 'ATL-TPA']
+S5 Commercial ($50-$5k) excluding SNA: ['PHX-SAN', 'HNL-KOA', 'HNL-OGG', 'ATL-AUS', 'MCI-PHX']
+Base excluding ALL 100% monopolies (n_carriers >= 2): ['PHX-SAN', 'MCI-PHX', 'OAK-SNA', 'ATL-TPA', 'ATL-AUS']
+S5 Commercial excluding ALL 100% monopolies (n_carriers >= 2): ['PHX-SAN', 'PHX-SNA', 'OAK-SNA', 'ATL-AUS', 'ATL-BWI']
+
+HNL-KOA max RTs inside <=50% O&D @2.30%: 332.3 RTs/qtr (payback 4.65 yrs vs 5.03 base vs 3.68 unfeas. 420 RTs)
+Portfolio payback: Base=5.24 yrs | OGG-only@420=4.99 yrs | OGG@420 + KOA@50%cap=4.91 yrs | Claimed both@420=4.65 yrs
+
+=== 3. SHORT-HAUL (100-500 MI) MONOPOLY P2P VS NON-ULCC COMPETITIVE P2P ===
+                          n  med_dist  med_fare  med_fpm
+grp                                                     
+HA:100% Monopoly          5     163.0    209.35     1.34
+Legacy/Other            214     345.5    377.42     1.10
+P2P Non-ULCC Comp (2+)   33     342.0    238.25     0.78
+P2P w/ ULCC Comp (2+)    17     369.0    215.66     0.63
+WN:100% Monopoly         45     327.0    323.87     0.87
+
+=== 4. VERIFY REC 5 METRICS & CHECK FOR ANY SUBTLE BUGS ===
+  PHX-SAN: rev_diff=0.0000 | prof_diff=0.0000 | be=3732 | yrs=3.68 | f_10yr=240.0 | lf_10yr=45.6% | diverted_legs=1 (max_180m_impact=$10.2/RT)
+  HNL-KOA: rev_diff=0.0000 | prof_diff=0.0000 | be=6182 | yrs=5.03 | f_10yr=162.4 | lf_10yr=50.7% | diverted_legs=0 (max_180m_impact=$0.0/RT)
+  SMF-SNA: rev_diff=0.0000 | prof_diff=0.0000 | be=4900 | yrs=5.49 | f_10yr=265.6 | lf_10yr=53.6% | diverted_legs=2 (max_180m_impact=$47.1/RT)
+  HNL-OGG: rev_diff=0.0000 | prof_diff=0.0000 | be=7587 | yrs=5.80 | f_10yr=150.1 | lf_10yr=53.8% | diverted_legs=1 (max_180m_impact=$5.6/RT)
+  MCI-PHX: rev_diff=0.0000 | prof_diff=0.0000 | be=4633 | yrs=7.74 | f_10yr=395.3 | lf_10yr=60.3% | diverted_legs=2 (max_180m_impact=$53.4/RT)
+
+PHX-SNA comparison: Base (incl 26.3% $11 awards): fare_chall=$252.25, prof/RT=$9475, qtr=$2.33M, payback=9.66 yrs
+PHX-SNA Commercial ($50-$5k, ex-$11 awards):      fare_chall=$338.20, prof/RT=$20649, qtr=$5.07M, payback=4.43 yrs, BE=4359 RTs
+MCI-PHX at AA all-fare ($372.33): prof/RT=$12060, payback=12.47 yrs (AA comm $430.68 -> 7.66 yrs)
+
+Check map.md:14 '<=$9/RT' diverted-leg bound on Rec 5 (assuming 180 min penalty):
+  PHX-SAN: diverted_legs=1, q1_rts=1328.0, 180m_penalty/RT=$10.17
+  HNL-KOA: diverted_legs=0, q1_rts=1509.0, 180m_penalty/RT=$0.00
+  SMF-SNA: diverted_legs=2, q1_rts=573.0, 180m_penalty/RT=$47.12
+  HNL-OGG: diverted_legs=1, q1_rts=2397.0, 180m_penalty/RT=$5.63
+  MCI-PHX: diverted_legs=2, q1_rts=506.0, 180m_penalty/RT=$53.36
